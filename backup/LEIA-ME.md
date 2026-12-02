@@ -16,4 +16,5 @@ Peça ao Claude: **"restaure o backup 1"**. Ele pode:
 - voltar o código do app para esta versão (e gerar o APK de novo);
 - regravar os dados no banco do app.
 
-Também dá para ver esta versão no GitHub: branch e tag `backup-1`.
+Também dá para ver esta versão no GitHub, no branch `backup-1`:
+https://github.com/TwoFive00/novafluxo-app/tree/backup-1
