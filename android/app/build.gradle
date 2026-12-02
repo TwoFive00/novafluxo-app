@@ -16,10 +16,24 @@ android {
         versionName "1.${runNumber}"
     }
 
+    // Chave fixa: todo APK sai com a mesma assinatura, então o app pode se atualizar.
+    signingConfigs {
+        release {
+            storeFile file('../novafluxo.jks')
+            storePassword 'novafluxo-tcc'
+            keyAlias 'novafluxo'
+            keyPassword 'novafluxo-tcc'
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
         }
     }
 
@@ -31,4 +45,5 @@ android {
 
 dependencies {
     implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.core:core:1.13.1'
 }

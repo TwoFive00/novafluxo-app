@@ -1,6 +1,28 @@
 package br.com.novafluxo.app;
 
 import android.Manifest;
+import android.app.AlertDialog;
+import android.os.Build;
+import android.provider.Settings;
+import android.view.Gravity;
+import android.webkit.JavascriptInterface;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.core.content.FileProvider;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -28,6 +50,13 @@ public class MainActivity extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
     private PermissionRequest pendingPermission;
+
+    /* ---------- atualização automática ---------- */
+    private static final String RELEASES_API =
+            "https://api.github.com/repos/TwoFive00/novafluxo-app/releases/latest";
+    private String pendingApkUrl;
+    private boolean waitingInstallPermission;
+    private boolean downloading;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -92,10 +121,206 @@ public class MainActivity extends Activity {
             }
         });
 
+        web.addJavascriptInterface(new Bridge(), "NovaApp");
+
         if (savedInstanceState != null) {
             web.restoreState(savedInstanceState);
         } else {
             web.loadUrl(HOME);
+            web.postDelayed(() -> checkUpdate(false), 1500);
+        }
+    }
+
+    /** Funções que a página do app pode chamar (Configurações → Atualizações). */
+    private class Bridge {
+        @JavascriptInterface
+        public String version() {
+            return BuildConfig.VERSION_NAME;
+        }
+
+        @JavascriptInterface
+        public void checkUpdate() {
+            runOnUiThread(() -> MainActivity.this.checkUpdate(true));
+        }
+    }
+
+    private void toast(String msg) {
+        Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+    }
+
+    private static String readAll(InputStream in) throws Exception {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buf = new byte[8192];
+        int n;
+        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+        in.close();
+        return out.toString("UTF-8");
+    }
+
+    /** Consulta a última versão publicada no GitHub e avisa se for mais nova. */
+    private void checkUpdate(final boolean manual) {
+        if (manual) toast("Verificando atualizações…");
+        new Thread(() -> {
+            try {
+                HttpURLConnection c = (HttpURLConnection) new URL(RELEASES_API).openConnection();
+                c.setRequestProperty("Accept", "application/vnd.github+json");
+                c.setRequestProperty("User-Agent", "NovaFluxoApp");
+                c.setConnectTimeout(10000);
+                c.setReadTimeout(10000);
+                if (c.getResponseCode() != 200) throw new Exception("HTTP " + c.getResponseCode());
+                JSONObject release = new JSONObject(readAll(c.getInputStream()));
+                String tag = release.optString("tag_name", "");
+                final int latest = Integer.parseInt(tag.substring(tag.lastIndexOf('.') + 1).trim());
+                final String notes = release.optString("body", "").trim();
+                String url = null;
+                JSONArray assets = release.optJSONArray("assets");
+                if (assets != null) {
+                    for (int i = 0; i < assets.length(); i++) {
+                        JSONObject a = assets.getJSONObject(i);
+                        if (a.optString("name").endsWith(".apk")) {
+                            url = a.optString("browser_download_url");
+                            break;
+                        }
+                    }
+                }
+                final String apkUrl = url;
+                runOnUiThread(() -> {
+                    if (isFinishing()) return;
+                    if (latest > BuildConfig.VERSION_CODE && apkUrl != null) {
+                        showUpdateDialog(latest, notes, apkUrl);
+                    } else if (manual) {
+                        toast("Você já está na versão mais recente (" + BuildConfig.VERSION_NAME + ").");
+                    }
+                });
+            } catch (Exception e) {
+                if (manual) runOnUiThread(() -> toast("Não foi possível verificar agora. Confira a internet."));
+            }
+        }).start();
+    }
+
+    private void showUpdateDialog(int latest, String notes, String apkUrl) {
+        String msg = "A versão 1." + latest + " do Nova Fluxo está disponível."
+                + "\nVocê está na versão " + BuildConfig.VERSION_NAME + "."
+                + (notes.isEmpty() ? "" : "\n\nNovidades:\n" + notes);
+        new AlertDialog.Builder(this)
+                .setTitle("Atualização disponível")
+                .setMessage(msg)
+                .setPositiveButton("Atualizar agora", (d, w) -> startUpdate(apkUrl))
+                .setNegativeButton("Depois", null)
+                .show();
+    }
+
+    private void startUpdate(String apkUrl) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !getPackageManager().canRequestPackageInstalls()) {
+            pendingApkUrl = apkUrl;
+            waitingInstallPermission = true;
+            toast("Ative \"Permitir desta fonte\" para o Nova Fluxo e volte ao app.");
+            startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:" + getPackageName())));
+            return;
+        }
+        download(apkUrl);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (waitingInstallPermission) {
+            waitingInstallPermission = false;
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || getPackageManager().canRequestPackageInstalls()) {
+                download(pendingApkUrl);
+            } else {
+                toast("Sem essa permissão o app não consegue se atualizar.");
+            }
+        }
+    }
+
+    /** Baixa o APK novo mostrando o progresso e abre o instalador do Android. */
+    private void download(final String apkUrl) {
+        if (downloading || apkUrl == null) return;
+        downloading = true;
+        final ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        bar.setMax(100);
+        final TextView label = new TextView(this);
+        label.setText("Baixando atualização…");
+        label.setGravity(Gravity.CENTER_HORIZONTAL);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (24 * getResources().getDisplayMetrics().density);
+        box.setPadding(pad, pad, pad, pad / 2);
+        box.addView(bar);
+        box.addView(label);
+        final AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("Atualizando o Nova Fluxo")
+                .setView(box)
+                .setCancelable(false)
+                .show();
+        new Thread(() -> {
+            try {
+                File dir = new File(getCacheDir(), "updates");
+                dir.mkdirs();
+                File apk = new File(dir, "NovaFluxo.apk");
+                URL url = new URL(apkUrl);
+                HttpURLConnection c = null;
+                for (int hop = 0; hop < 5; hop++) {
+                    c = (HttpURLConnection) url.openConnection();
+                    c.setInstanceFollowRedirects(false);
+                    c.setRequestProperty("User-Agent", "NovaFluxoApp");
+                    c.setConnectTimeout(15000);
+                    c.setReadTimeout(30000);
+                    int code = c.getResponseCode();
+                    if (code >= 300 && code < 400) {
+                        url = new URL(url, c.getHeaderField("Location"));
+                        c.disconnect();
+                        continue;
+                    }
+                    if (code != 200) throw new Exception("HTTP " + code);
+                    break;
+                }
+                final long total = c.getContentLengthLong();
+                try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(apk)) {
+                    byte[] buf = new byte[16384];
+                    long done = 0;
+                    int n, last = -1;
+                    while ((n = in.read(buf)) > 0) {
+                        out.write(buf, 0, n);
+                        done += n;
+                        if (total > 0) {
+                            final int pct = (int) (done * 100 / total);
+                            if (pct != last) {
+                                last = pct;
+                                runOnUiThread(() -> {
+                                    bar.setProgress(pct);
+                                    label.setText("Baixando atualização… " + pct + "%");
+                                });
+                            }
+                        }
+                    }
+                }
+                runOnUiThread(() -> {
+                    dialog.dismiss();
+                    downloading = false;
+                    install(apk);
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    dialog.dismiss();
+                    downloading = false;
+                    toast("Falha ao baixar a atualização. Tente de novo com internet.");
+                });
+            }
+        }).start();
+    }
+
+    private void install(File apk) {
+        Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".files", apk);
+        Intent i = new Intent(Intent.ACTION_VIEW);
+        i.setDataAndType(uri, "application/vnd.android.package-archive");
+        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            startActivity(i);
+        } catch (Exception e) {
+            toast("Não foi possível abrir o instalador.");
         }
     }
 

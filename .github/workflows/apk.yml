@@ -49,7 +49,8 @@ jobs:
         run: |
           mkdir -p out
           cp android/app/build/outputs/apk/release/app-release.apk out/NovaFluxo.apk
-          ls -la out
+          git log -1 --pretty=%s > out/notas.txt
+          ls -la out && cat out/notas.txt
 
       - uses: actions/upload-artifact@v4
         with:
@@ -61,9 +62,7 @@ jobs:
         with:
           tag_name: v1.${{ github.run_number }}
           name: Nova Fluxo v1.${{ github.run_number }}
-          body: |
-            APK do app Nova Fluxo (TCC de Logística).
-            Baixe o arquivo NovaFluxo.apk no celular Android e abra para instalar.
+          body_path: out/notas.txt
           files: out/NovaFluxo.apk
           make_latest: true
 
@@ -73,6 +72,7 @@ jobs:
           git init -q -b apk
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          rm -f notas.txt
           git add NovaFluxo.apk
           git commit -qm "APK v1.${{ github.run_number }}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" apk
