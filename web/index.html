@@ -156,6 +156,19 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .fab{bottom:calc(78px + env(safe-area-inset-bottom))}
 @media(max-width:600px){#ai{top:0;bottom:calc(61px + env(safe-area-inset-bottom))}.aih{padding-top:max(12px,env(safe-area-inset-top))}.fab{bottom:calc(74px + env(safe-area-inset-bottom))}}
 @media(display-mode:standalone){body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}}
+.kx{width:100%;border-collapse:collapse;font-size:14px}.kx th{text-align:left;font-size:12.5px;color:var(--mut);font-weight:600;padding:6px;border-bottom:1px solid var(--ln);white-space:nowrap}.kx td{padding:8px 6px;border-bottom:1px solid var(--ln);white-space:nowrap}.kx .n{text-align:right;font-variant-numeric:tabular-nums}.kx tr[data-pp]:hover td{background:var(--sf)}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kpi .v.sm{font-size:clamp(26px,3.2vw,36px);white-space:nowrap;line-height:1.15}
+.kxfig{min-height:220px;background:var(--sf);border-radius:14px;margin-top:4px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:8px}.leg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.abcc{display:block;width:100%;text-align:left;border:0;margin-top:12px}.abcc:hover{background:var(--sf2)}
+.abcbar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:10px 0}.abcbar i{display:block;height:100%}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.stop{display:grid;grid-template-columns:34px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.nb{width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--pri)}
+.eco{background:rgb(20 137 90/.1);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.seq{list-style:none;margin:8px 0 16px;padding:0;display:flex;flex-direction:column;gap:10px}.seq li{display:flex;gap:10px;align-items:center}.seq small{display:block;color:var(--mut);font-size:13px}
 .tiles-on .land,.tiles-on .land2,.tiles-on .st{fill:none}.tiles-on .stn{display:none}
 .grat{stroke:light-dark(#9dbbdc,#22304a);stroke-width:.6}
 .city circle{fill:var(--ink)}.city text{font-size:11.5px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;font-weight:600}
@@ -299,7 +312,7 @@ const seedProducts=()=>[
 ['Rolamento 6205','Peças','Rolamento rígido de esferas',0,25,'un','Sala P · Gaveta 12',0],
 ['Correia transportadora','Peças','Correia de PVC 3 m',5,4,'un','Sala P · Prat. 02',1],
 ['Óleo hidráulico 20L','Peças','Para empilhadeiras e paleteiras',12,10,'un','Área Q · Prat. 05',1]
-].map((r,i)=>({id:i+1,sku:'SKU-'+(1001+i),nome:r[0],cat:r[1],desc:r[2],qtd:r[3],min:r[4],un:r[5],loc:r[6],perigo:r[7]}));
+].map((r,i)=>({id:i+1,sku:'SKU-'+(1001+i),nome:r[0],cat:r[1],desc:r[2],qtd:r[3],min:r[4],un:r[5],loc:r[6],perigo:r[7],custo:SEED_EXTRA['SKU-'+(1001+i)][0],lt:LT_CAT[r[1]]}));
 const P=(n,lat,lon)=>({nome:n,lat,lon});
 const seedDeliveries=()=>[
 {id:1,cod:'ENT-0001',o:{...DEPOTS[0]},d:P('Supermercado Bom Preço – Aldeota, Fortaleza',-3.7365,-38.4967),mot:'m1',itens:[{pid:1,q:20},{pid:4,q:40}],prazo:addD(0),status:'andamento',criado:Date.now()-5*36e5},
@@ -308,7 +321,8 @@ const seedDeliveries=()=>[
 {id:4,cod:'ENT-0004',o:{...DEPOTS[0]},d:P('Hospital Regional do Cariri – Juazeiro do Norte',-7.2131,-39.3151),mot:'m4',itens:[{pid:8,q:10},{pid:7,q:6}],prazo:addD(-2),status:'pendente',criado:Date.now()-60*36e5},
 {id:5,cod:'ENT-0005',o:{...DEPOTS[2]},d:P('Loja Feira Center – Feira de Santana',-12.2664,-38.9663),mot:'m2',itens:[{pid:1,q:15}],prazo:addD(-3),status:'entregue',criado:Date.now()-90*36e5},
 {id:6,cod:'ENT-0006',o:{...DEPOTS[0]},d:P('Indústria Mossoró Têxtil',-5.1878,-37.3442),mot:'m1',itens:[{pid:14,q:10},{pid:15,q:12}],prazo:addD(1),status:'andamento',criado:Date.now()-8*36e5},
-{id:7,cod:'ENT-0007',o:{...DEPOTS[1]},d:P('Distribuidora Petrolina',-9.3891,-40.503),mot:'m3',itens:[{pid:4,q:60}],prazo:addD(3),status:'pendente',criado:Date.now()-1*36e5}];
+{id:7,cod:'ENT-0007',o:{...DEPOTS[1]},d:P('Distribuidora Petrolina',-9.3891,-40.503),mot:'m3',itens:[{pid:4,q:60}],prazo:addD(3),status:'pendente',criado:Date.now()-1*36e5},
+{id:8,cod:'ENT-0008',o:{...DEPOTS[0]},d:P('Supermercado Tianguá',-3.7322,-40.9917),ps:[P('Atacarejo Caucaia',-3.7361,-38.6531),P('Mercantil Itapipoca',-3.4944,-39.5786),P('Distribuidora Sobral',-3.6861,-40.3497),P('Supermercado Tianguá',-3.7322,-40.9917)],psIn:[P('Distribuidora Sobral',-3.6861,-40.3497),P('Atacarejo Caucaia',-3.7361,-38.6531),P('Supermercado Tianguá',-3.7322,-40.9917),P('Mercantil Itapipoca',-3.4944,-39.5786)],ret:true,mot:'m2',itens:[{pid:1,q:30},{pid:2,q:20},{pid:4,q:50}],prazo:addD(1),status:'pendente',criado:Date.now()-3*36e5}];
 const seedLog=()=>[
 {uid:3,txt:'Cadastrou o produto Óleo hidráulico 20L (SKU-1018)',t:Date.now()-26*36e5},
 {uid:4,txt:'Criou a entrega ENT-0007 para Distribuidora Petrolina',t:Date.now()-1*36e5},
@@ -317,6 +331,24 @@ const seedLog=()=>[
 {uid:1,txt:'Concluiu a revisão do inventário mensal',t:Date.now()-50*36e5},
 {uid:2,txt:'Marcou ENT-0005 como entregue',t:Date.now()-40*36e5}];
 
+/* custo unitário (R$) e consumo médio/dia usado para simular o histórico de exemplo */
+const SEED_EXTRA={'SKU-1001':[150,25],'SKU-1002':[75,18],'SKU-1003':[160,9],'SKU-1004':[12,60],'SKU-1005':[48,16],'SKU-1006':[52,12],'SKU-1007':[14,7],'SKU-1008':[96,5],'SKU-1009':[18,2],'SKU-1010':[320,1.2],'SKU-1011':[420,.3],'SKU-1012':[1850,.15],'SKU-1013':[2.4,90],'SKU-1014':[38,3],'SKU-1015':[65,5],'SKU-1016':[32,1.5],'SKU-1017':[480,.1],'SKU-1018':[290,.6]};
+/* prazo de reposição do fornecedor (dias) por categoria */
+const LT_CAT={Alimentos:5,Bebidas:4,Limpeza:7,Químicos:10,Eletrônicos:15,Embalagens:7,Peças:20};
+const rngOf=seed=>()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hashS=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+/* histórico de exemplo (60 dias) que termina exatamente no saldo atual do produto */
+function genKardex(p){
+  const ex=SEED_EXTRA[p.sku],d=ex?ex[1]:Math.max(.2,(p.min||10)/8),L=p.lt||LT_CAT[p.cat]||7;
+  const day0=new Date();day0.setHours(0,0,0,0);const R=rngOf(hashS(p.sku+ymd(day0)));
+  const gap=d>=5?1:d>=1?2:d>=.4?4:9,ev=[];let s=p.qtd,nextIn=Math.round(L+4+R()*6);
+  for(let k=0;k<60;k++){const base=day0.getTime()-k*864e5;
+    if(k%gap===0){const q=Math.max(1,Math.round(d*gap*(.55+R()*.9)));ev.push({t:Math.round(base+(9+R()*8)*36e5),tp:'S',q,s,u:[2,3,5][Math.floor(R()*3)],r:'Expedição pedido #'+(48000-k*7-Math.floor(R()*6))});s+=q}
+    if(k===nextIn){const q=Math.max(1,Math.round(d*(L+18)*(.8+R()*.4)));if(s>=q){ev.push({t:Math.round(base+(7+R()*1.5)*36e5),tp:'E',q,s,u:[2,3][Math.floor(R()*2)],r:'Recebimento NF '+(10000+Math.floor(R()*89999))});s-=q}nextIn=k+Math.round(L+8+R()*8)}}
+  if(s>0)ev.push({t:day0.getTime()-60*864e5+8*36e5,tp:'E',q:s,s,u:1,r:'Saldo inicial (inventário)'});
+  ev.sort((a,b)=>a.t-b.t);
+  return{id:'p'+p.id,pid:p.id,l:ev};
+}
 const KEY='novafluxo-v1';
 let S;
 const load=()=>{try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);return}}catch(e){}S={prods:seedProducts(),dels:seedDeliveries(),log:seedLog(),uid:null}};
@@ -325,15 +357,17 @@ load();
 S.cfg??={notif:true,tema:''};
 const applyTheme=()=>{const t=S.cfg.tema,r=document.documentElement;if(t){r.dataset.appTheme=t;r.style.setProperty('color-scheme',t,'important')}else{delete r.dataset.appTheme;r.style.removeProperty('color-scheme')}};applyTheme();
 /* ---------- dados compartilhados entre todos os perfis (banco do app) ---------- */
-const COLS=[['prods','nf_prods',p=>'p'+p.id],['dels','nf_dels',d=>'d'+d.id],['log','nf_log',l=>l.id]];
+const COLS=[['prods','nf_prods',p=>'p'+p.id],['dels','nf_dels',d=>'d'+d.id],['log','nf_log',l=>l.id],['kx','nf_kardex',k=>k.id]];
 const lid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 S.log.forEach(l=>{if(!l.id)l.id=lid()});
 let DB=null,pendingRender=false,dbErr=false,wq=Promise.resolve();
-const dbReady={},synced={prods:new Map(),dels:new Map(),log:new Map()};
+const dbReady={},synced={prods:new Map(),dels:new Map(),log:new Map(),kx:new Map()};
+/* completa dados antigos: custo, prazo de reposição e histórico de exemplo */
+const migrate=()=>{let ch=false;S.kx??=[];for(const p of S.prods){if(p.custo==null){p.custo=SEED_EXTRA[p.sku]?.[0]??0;ch=true}if(p.lt==null){p.lt=LT_CAT[p.cat]||7;ch=true}if(!S.kx.some(k=>k.pid===p.id)){S.kx.push(genKardex(p));ch=true}}return ch};
 const wErr=e=>{if(!dbErr){dbErr=true;toast(e?.code==='quota_exceeded'?'Limite de dados do app atingido.':'Não foi possível salvar para a equipe. Seu acesso pode ser só de leitura.')}};
 const sync=()=>{if(!DB||COLS.some(([k])=>!dbReady[k]))return;
   for(const[k,c,key]of COLS){const m=synced[k],seen=new Set();
-    for(const it of S[k]){if(k==='log'&&!it.id)it.id=lid();const id=key(it);seen.add(id);const j=JSON.stringify(it);if(m.get(id)!==j){m.set(id,j);const body=JSON.parse(j);wq=wq.then(()=>DB.collection(c).doc(id).set(body)).catch(wErr)}}
+    for(const it of S[k]||[]){if(k==='log'&&!it.id)it.id=lid();const id=key(it);seen.add(id);const j=JSON.stringify(it);if(m.get(id)!==j){m.set(id,j);const body=JSON.parse(j);wq=wq.then(()=>DB.collection(c).doc(id).set(body)).catch(wErr)}}
     for(const id of [...m.keys()])if(!seen.has(id)){m.delete(id);wq=wq.then(()=>DB.collection(c).doc(id).delete()).catch(wErr)}}};
 const softRender=()=>{if(!me())return;const a=document.activeElement;if(a&&a.closest&&a.closest('#view')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){pendingRender=true;return}render()};
 document.addEventListener('focusout',()=>{if(pendingRender){pendingRender=false;setTimeout(softRender,0)}});
@@ -342,13 +376,14 @@ document.addEventListener('focusout',()=>{if(pendingRender){pendingRender=false;
   for(const[k,c,key]of COLS)db.collection(c).onSnapshot(snap=>{
     if(snap.metadata.hasPendingWrites)return;
     const arr=snap.docs.map(d=>({...d.data()}));
-    if(k==='log')arr.sort((a,b)=>b.t-a.t);else arr.sort((a,b)=>a.id-b.id);
+    if(k==='log')arr.sort((a,b)=>b.t-a.t);else if(k==='kx')arr.sort((a,b)=>a.pid-b.pid);else arr.sort((a,b)=>a.id-b.id);
     S[k]=arr;synced[k]=new Map(arr.map(it=>[key(it),JSON.stringify(it)]));
     if(!snap.metadata.fromCache)dbReady[k]=true;
     try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-    if(COLS.every(([x])=>dbReady[x]))clearTimeout(tm);
+    if(COLS.every(([x])=>dbReady[x])){clearTimeout(tm);if(migrate())save()}
     softRender()},()=>{});
 })();
+if(migrate())save();
 
 const me=()=>USERS.find(u=>u.id===S.uid);
 const can=p=>!!me()?.p.includes(p);
@@ -363,6 +398,51 @@ const dst=d=>late(d)?'atrasada':d.status;
 const DST={pendente:['Pendente','t-pri'],andamento:['Em andamento','t-acc'],atrasada:['Atrasada','t-bad'],entregue:['Entregue','t-ok'],cancelada:['Cancelada','']};
 const km=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r;const x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const rota=(a,b)=>{const k=km(a,b)*1.3;const h=k/55;return{k,txt:`${fmt(Math.round(k))} km por estrada (est.) · ${h<1?Math.max(5,Math.round(h*60))+' min':(Math.floor(h)+' h '+pad(Math.round(h%1*60))+' min')}`}};
+/* ---------- reposição (kardex), curva ABC e roteirização ---------- */
+const Z95=1.65;
+const fmt1=v=>Number(v).toLocaleString('pt-BR',{maximumFractionDigits:1});
+const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:Math.abs(v)>=1000?0:2});
+const brlC=v=>v>=1e6?'R$ '+fmt1(v/1e6)+' mi':v>=1e4?'R$ '+fmt(Math.round(v/1e3))+' mil':brl(v);
+const kxOf=p=>{S.kx??=[];let k=S.kx.find(x=>x.pid===p.id);if(!k){k={id:'p'+p.id,pid:p.id,l:[]};S.kx.push(k)}return k};
+/* toda mudança de saldo passa por aqui e fica registrada no histórico */
+const mov=(p,delta,ref)=>{delta=Math.round(delta);if(!p||!delta)return;p.qtd+=delta;const k=kxOf(p);k.l.push({t:Date.now(),tp:delta>0?'E':'S',q:Math.abs(delta),s:p.qtd,u:S.uid,r:ref});if(k.l.length>400)k.l.splice(0,k.l.length-400)};
+const ltOf=p=>p.lt||LT_CAT[p.cat]||7;
+function anal(p){
+  const k=(S.kx||[]).find(x=>x.pid===p.id),l=k?k.l:[],D=30,day0=new Date();day0.setHours(0,0,0,0);
+  const start=day0.getTime()-(D-1)*864e5,daily=new Array(D).fill(0);
+  for(const e of l)if(e.tp==='S'&&e.t>=start){const i=Math.floor((e.t-start)/864e5);if(i>=0&&i<D)daily[i]+=e.q}
+  const tot=daily.reduce((a,b)=>a+b,0),dm=tot/D,sd=Math.sqrt(daily.reduce((a,b)=>a+(b-dm)**2,0)/D);
+  const L=ltOf(p),es=Math.ceil(Z95*sd*Math.sqrt(L)),pp=Math.ceil(dm*L+es),emax=Math.ceil(es+dm*(L+30));
+  return{dm,sd,L,es,pp,emax,cob:dm>0?p.qtd/dm:Infinity,sug:dm>0&&p.qtd<=pp?Math.max(0,emax-p.qtd):0,consumo30:tot,l};
+}
+const belowPP=p=>{const a=anal(p);return a.dm>0&&p.qtd<=a.pp};
+function abc(){
+  const rows=S.prods.map(p=>{const a=anal(p);return{p,q:a.consumo30,v:a.consumo30*(p.custo||0),est:p.qtd*(p.custo||0)}}).sort((a,b)=>b.v-a.v);
+  const T=rows.reduce((s,r)=>s+r.v,0)||1;let acc=0;
+  rows.forEach(r=>{const before=acc/T*100;acc+=r.v;r.pct=r.v/T*100;r.acc=acc/T*100;r.cl=r.v<=0?'C':before<80?'A':before<95?'B':'C'});
+  return{rows,T,est:rows.reduce((s,r)=>s+r.est,0)};
+}
+const ABCC={A:'#7a1426',B:'#e8701a',C:'#8a93a3'};
+let CLS={};
+const clsTag=p=>CLS[p.id]?`<span class="tag" style="background:${ABCC[CLS[p.id]]};color:#fff">Classe ${CLS[p.id]}</span>`:'';
+const cobTxt=a=>a.dm<=0?'Sem consumo':a.cob>365?'+1 ano':fmt(Math.floor(a.cob))+' dias';
+
+/* roteirização: vizinho mais próximo + melhoria 2-opt */
+const ROAD=1.3,VEL=55,CUSTO_KM=3.2;
+const stops=d=>d.ps&&d.ps.length?d.ps:[d.d];
+const pathKm=(o,ps,ret)=>{let k=0,a=o;for(const p of ps){k+=km(a,p);a=p}if(ret&&ps.length)k+=km(a,o);return k*ROAD};
+const durTxt=k=>{const h=k/VEL;return h<1?Math.max(5,Math.round(h*60))+' min':Math.floor(h)+' h '+pad(Math.round(h%1*60))+' min'};
+function optRoute(o,ps,ret){
+  if(ps.length<2)return ps.slice();
+  const left=ps.slice(),out=[];let cur=o;
+  while(left.length){let bi=0,bd=Infinity;left.forEach((p,i)=>{const dd=km(cur,p);if(dd<bd){bd=dd;bi=i}});cur=left.splice(bi,1)[0];out.push(cur)}
+  let best=out,bk=pathKm(o,best,ret),imp=true,guard=0;
+  while(imp&&guard++<50){imp=false;for(let i=0;i<best.length-1;i++)for(let j=i+1;j<best.length;j++){const c=best.slice(0,i).concat(best.slice(i,j+1).reverse(),best.slice(j+1)),ck=pathKm(o,c,ret);if(ck<bk-1e-6){best=c;bk=ck;imp=true}}}
+  return best;
+}
+const rInfo=d=>{const ps=stops(d),k=pathKm(d.o,ps,d.ret),k0=d.psIn?pathKm(d.o,d.psIn,d.ret):k;return{k,k0,eco:Math.max(0,k0-k),n:ps.length,txt:`${fmt(Math.round(k))} km${d.ret?' com retorno':''} · ${durTxt(k)}`,custo:k*CUSTO_KM}};
+const routeSegs=(d,col,dash)=>{const ps=stops(d),out=[];let a=d.o;for(const p of ps){out.push([a,p,col,dash]);a=p}if(d.ret&&ps.length)out.push([a,d.o,col,true]);return out};
+const nearName=g=>{let b=null,bd=Infinity;for(const c of CITIES){const dd=km(g,{lat:c[1],lon:c[2]});if(dd<bd){bd=dd;b=c}}return b&&bd<25?b[0]:null};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)};
 
 /* ---------- base geográfica real (países + estados do Brasil) ---------- */
@@ -445,13 +525,13 @@ function mAlerts(){const a=alerts();
 let BIP=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e});
 window.addEventListener('appinstalled',()=>{BIP=null;toast('App instalado na tela inicial')});
 const IN_APK=/NovaFluxoApp/.test(navigator.userAgent);
-if(!IN_APK&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!IN_APK&&!window.claude&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 function mCfg(){
   const tm=S.cfg.tema||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
   open(`${head('Configurações')}<div class="card" style="margin-top:14px;padding:4px 16px">
   <div class="perm" style="padding:14px 0"><span class="ico" style="width:40px;height:40px">${ic('bell',20)}</span><span class="sp"><b>Notificações</b><br><small style="color:var(--mut)">Alertas de itens críticos e entregas atrasadas</small></span><button class="sw" id="swn" role="switch" aria-checked="${S.cfg.notif}" aria-label="Ativar notificações"><i></i></button></div>
   <div class="perm" style="padding:14px 0;flex-wrap:wrap"><span class="ico" style="width:40px;height:40px">${ic(tm==='dark'?'moon':'sun',20)}</span><span class="sp"><b>Tema</b><br><small style="color:var(--mut)">Aparência do aplicativo</small></span><div class="seg" style="min-width:220px"><button type="button" data-tm="light" aria-pressed="${tm==='light'}">${ic('sun',18)} Claro</button><button type="button" data-tm="dark" aria-pressed="${tm==='dark'}">${ic('moon',18)} Escuro</button></div></div>
-  ${matchMedia('(display-mode: standalone)').matches||IN_APK?'':`<div class="perm" style="padding:14px 0"><span class="ico" style="width:40px;height:40px">${ic('box',20)}</span><span class="sp"><b>Instalar no celular</b><br><small style="color:var(--mut)">${BIP?'Adiciona o Nova Fluxo à tela inicial':/iphone|ipad/i.test(navigator.userAgent)?'No Safari: Compartilhar → Adicionar à Tela de Início':'No navegador: menu ⋮ → Instalar app'}</small></span>${BIP?'<button class="btn p" id="binst" type="button">Instalar</button>':''}</div>`}</div>`);
+  ${matchMedia('(display-mode: standalone)').matches||IN_APK||window.claude?'':`<div class="perm" style="padding:14px 0"><span class="ico" style="width:40px;height:40px">${ic('box',20)}</span><span class="sp"><b>Instalar no celular</b><br><small style="color:var(--mut)">${BIP?'Adiciona o Nova Fluxo à tela inicial':/iphone|ipad/i.test(navigator.userAgent)?'No Safari: Compartilhar → Adicionar à Tela de Início':'No navegador: menu ⋮ → Instalar app'}</small></span>${BIP?'<button class="btn p" id="binst" type="button">Instalar</button>':''}</div>`}</div>`);
   if(IN_APK&&window.NovaApp){const c=$('#sheet .card');const r=document.createElement('div');r.className='perm';r.style.padding='14px 0';r.innerHTML=`<span class="ico" style="width:40px;height:40px">${ic('box',20)}</span><span class="sp"><b>Atualizações</b><br><small style="color:var(--mut)"></small></span><button class="btn p" type="button">Verificar</button>`;r.querySelector('small').textContent='Versão '+NovaApp.version()+' · o app confere sozinho ao abrir';r.querySelector('button').onclick=()=>NovaApp.checkUpdate();c.appendChild(r)}
   $('#binst')?.addEventListener('click',async()=>{BIP.prompt();await BIP.userChoice.catch(()=>{});BIP=null;mCfg()});
   $('#swn').onclick=()=>{S.cfg.notif=!S.cfg.notif;save();log(`${S.cfg.notif?'Ativou':'Desativou'} as notificações`);render();mCfg();toast(S.cfg.notif?'Notificações ativadas':'Notificações desativadas')};
@@ -465,6 +545,7 @@ function render(){
   const na=alerts().length;$('#bell').hidden=!S.cfg.notif;$('#bell').innerHTML=ic('bell',22)+(na?`<b class="badge">${na}</b>`:'');$('#gear').innerHTML=ic('gear',22);
   $('#me').innerHTML=`<div class="av" style="background:${u.cor}">${ini(u.nome)}</div><span><b>${esc(u.nome.split(' ')[0])}</b><br>${esc(u.cargo)}</span>`;
   $('#ttl').textContent=TABS.find(t=>t[0]===cur)[1];
+  CLS=Object.fromEntries(abc().rows.map(r=>[r.p.id,r.cl]));
   ({dashboard:vDash,estoque:vEst,entregas:vEnt,perfil:vPerf})[cur]();
 }
 
@@ -473,33 +554,116 @@ function vDash(){
   const ps=S.prods,ds=S.dels,u=me();
   const baixo=ps.filter(p=>pst(p)==='baixo').length,crit=ps.filter(p=>pst(p)==='crit').length;
   const ativas=ds.filter(d=>d.status==='pendente'||d.status==='andamento'),atr=ativas.filter(late).length,and=ds.filter(d=>d.status==='andamento').length;
-  const K=(v,l,s,c,go,ar)=>`<button class="kpi" style="--c:${c}" data-go="${go}" data-ar="${ar||''}"><span class="v num">${fmt(v)}</span><span class="l">${l}</span><span class="s">${s}</span></button>`;
+  const K=(v,l,s,c,go,ar)=>`<button class="kpi" style="--c:${c}" data-go="${go}" data-ar="${ar||''}"><span class="v num${typeof v==='string'?' sm':''}">${typeof v==='string'?esc(v):fmt(v)}</span><span class="l">${l}</span><span class="s">${s}</span></button>`;
   const h=new Date().getHours(),sau=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
   const alerts=ps.filter(p=>pst(p)!=='ok').sort((a,b)=>a.qtd/a.min-b.qtd/b.min).slice(0,5);
+  const A=abc(),cnt=c=>A.rows.filter(r=>r.cl===c),share=c=>cnt(c).reduce((s,r)=>s+r.v,0)/A.T*100;
+  const pp=ps.filter(belowPP).length,cobs=ps.map(anal).filter(a=>a.dm>0).map(a=>Math.min(a.cob,180)),cobM=cobs.length?Math.round(cobs.reduce((a,b)=>a+b,0)/cobs.length):0;
   $('#view').innerHTML=`
   <div class="row"><div class="sp"><h3 style="margin:4px 0 2px">${sau}, ${esc(u.nome.split(' ')[0])}</h3><span style="color:var(--mut)">Resumo da operação em ${brD(hoje())}</span></div></div>
   <div class="kgrp">Estoque</div>
   <div class="kpis">${K(ps.length,'SKUs em estoque','produtos cadastrados','#7a1426','estoque','todos')}${K(ps.reduce((a,p)=>a+p.qtd,0),'Unidades totais','soma de todas as quantidades','#7a1426','estoque','todos')}${K(baixo,'Estoque baixo','no mínimo ou abaixo','#c98a00','estoque','baixo')}${K(crit,'Itens críticos','abaixo de 50% do mínimo','#d42a3a','estoque','crit')}</div>
+  <div class="kgrp">Análise de estoque</div>
+  <div class="kpis">${K(brlC(A.est),'Valor em estoque','saldo × custo unitário','#7a1426','estoque','todos')}${K(pp,'Abaixo do ponto de pedido','pelo consumo real dos últimos 30 dias','#d42a3a','estoque','pp')}${K(cnt('A').length,'Itens classe A',`${fmt(Math.round(share('A')))}% do valor consumido`,'#7a1426','estoque','A')}${K(cobM,'Cobertura média (dias)','quanto o estoque dura no ritmo atual','#14895a','estoque','todos')}</div>
+  <button class="card abcc" id="babc" type="button"><div class="row"><b class="sp">Curva ABC</b><span style="color:var(--pri2);font-weight:600;font-size:14px">Ver análise completa →</span></div>
+    <div class="abcbar">${['A','B','C'].map(c=>`<i style="width:${share(c)}%;background:${ABCC[c]}"></i>`).join('')}</div>
+    <div class="row" style="font-size:14px;gap:16px">${['A','B','C'].map(c=>`<span><i class="dot" style="background:${ABCC[c]}"></i><b>${c}</b> · ${cnt(c).length} itens · ${fmt(Math.round(share(c)))}% do valor</span>`).join('')}</div></button>
   <div class="kgrp">Entregas</div>
   <div class="kpis">${K(ativas.length,'Entregas ativas','pendentes + em andamento','#7a1426','entregas','ativas')}${K(atr,'Entregas atrasadas','prazo vencido','#d42a3a','entregas','atrasada')}${K(and,'Em andamento','veículos em rota','#e8701a','entregas','andamento')}</div>
   <div class="dash2">
     <div><h3>Alertas de estoque</h3><div class="list">${alerts.map(itemP).join('')||'<div class="empty">Nenhum produto abaixo do mínimo.</div>'}</div></div>
     <div><h3>Entregas ativas no mapa</h3><div id="dmap"></div><div class="list" style="margin-top:10px">${ativas.slice(0,4).map(itemD).join('')}</div></div>
   </div>`;
-  const m=MapView($('#dmap'),{points:()=>ativas.map(d=>({...d.d,col:late(d)?'#d42a3a':d.status==='andamento'?'#e8701a':'#7a1426'})).concat(DEPOTS.filter(dp=>ativas.some(d=>d.o.nome===dp.nome)).map(dp=>({...dp,col:'#525453'}))),lines:()=>ativas.map(d=>[d.o,d.d,late(d)?'#d42a3a':d.status==='andamento'?'#e8701a':'#7a1426',d.status==='pendente'])});
-  m.fit(ativas.flatMap(d=>[d.o,d.d]));
+  const colOf=d=>late(d)?'#d42a3a':d.status==='andamento'?'#e8701a':'#7a1426';
+  const m=MapView($('#dmap'),{points:()=>ativas.flatMap(d=>stops(d).map(p=>({...p,col:colOf(d)}))).concat(DEPOTS.filter(dp=>ativas.some(d=>d.o.nome===dp.nome)).map(dp=>({...dp,col:'#525453'}))),lines:()=>ativas.flatMap(d=>routeSegs(d,colOf(d),d.status==='pendente'))});
+  m.fit(ativas.flatMap(d=>[d.o,...stops(d)]));
   bindLists();
+  $('#babc').onclick=mABC;
   $('#view').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='estoque'){F.st=b.dataset.ar;F.cat='Todas';F.q=''}else F.dcat=b.dataset.ar;go(b.dataset.go)});
 }
 const dng=n=>`<span class="danger" title="Perigo: ${DNG[n][0]}">${[0,1,2].map(i=>`<i style="${i<n?'background:'+DNG[n][1]:''}"></i>`).join('')}</span>`;
-const itemP=p=>{const s=PST[pst(p)],pc=Math.min(100,p.qtd/Math.max(1,p.min*2)*100);return`<button class="item" data-p="${p.id}"><div class="ico">${ic('box')}</div><div><b>${esc(p.nome)}</b><small>${esc(p.sku)} · ${esc(p.cat)} · ${esc(p.loc)}</small><small style="margin-top:3px"><span class="tag ${s[1]}">${s[0]}</span> ${p.perigo?dng(p.perigo)+' <span style="font-size:12.5px">perigo '+DNG[p.perigo][0].toLowerCase()+'</span>':''}</small><div class="bar"><i style="width:${pc}%;background:${s[2]}"></i></div></div><div class="qty"><span class="num">${fmt(p.qtd)}</span><small>${esc(p.un)} · mín ${fmt(p.min)}</small></div></button>`};
-const itemD=d=>{const s=DST[dst(d)],m=drv(d.mot);return`<button class="item" data-d="${d.id}"><div class="ico">${ic('truck')}</div><div><b>${esc(d.d.nome)}</b><small>${esc(d.cod)} · ${esc(d.o.nome)} → destino</small><small>${esc(m?.nome||'Sem motorista')} · prazo ${brD(d.prazo)}</small></div><div><span class="tag ${s[1]}">${s[0]}</span></div></button>`};
+const itemP=p=>{const s=PST[pst(p)],pc=Math.min(100,p.qtd/Math.max(1,p.min*2)*100);return`<button class="item" data-p="${p.id}"><div class="ico">${ic('box')}</div><div><b>${esc(p.nome)}</b><small>${esc(p.sku)} · ${esc(p.cat)} · ${esc(p.loc)}</small><small style="margin-top:3px"><span class="tag ${s[1]}">${s[0]}</span> ${clsTag(p)} ${belowPP(p)?'<span class="tag t-bad">Repor</span>':''} ${p.perigo?dng(p.perigo)+' <span style="font-size:12.5px">perigo '+DNG[p.perigo][0].toLowerCase()+'</span>':''}</small><div class="bar"><i style="width:${pc}%;background:${s[2]}"></i></div></div><div class="qty"><span class="num">${fmt(p.qtd)}</span><small>${esc(p.un)} · mín ${fmt(p.min)}</small></div></button>`};
+const itemD=d=>{const s=DST[dst(d)],m=drv(d.mot),ps=stops(d);return`<button class="item" data-d="${d.id}"><div class="ico">${ic('truck')}</div><div><b>${ps.length>1?`${ps.length} paradas · ${esc(ps[0].nome)}…`:esc(d.d.nome)}</b><small>${esc(d.cod)} · ${esc(d.o.nome)} → ${ps.length>1?'rota com '+ps.length+' paradas':'destino'}</small><small>${esc(m?.nome||'Sem motorista')} · prazo ${brD(d.prazo)}</small></div><div><span class="tag ${s[1]}">${s[0]}</span></div></button>`};
+
+/* gráfico do saldo (dente de serra) com ponto de pedido e estoque de segurança */
+function kxChart(el,p,a){
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;
+    const now=Date.now(),t0=now-60*864e5,l=a.l;let s0=null;for(const e of l){if(e.t<t0)s0=e.s;else break}
+    const pts=[];if(s0!=null)pts.push([t0,s0]);for(const e of l)if(e.t>=t0)pts.push([e.t,e.s]);if(!pts.length)pts.push([t0,p.qtd]);pts.push([now,p.qtd]);
+    const ymax=Math.max(1,...pts.map(x=>x[1]),a.pp)*1.12,L=44,Rr=W<520?14:40,T=12,B=26;
+    const X=t=>L+(t-t0)/(now-t0)*(W-L-Rr),Y=v=>T+(1-v/ymax)*(H-T-B);
+    let d=`M${X(pts[0][0])},${Y(pts[0][1])}`;for(let i=1;i<pts.length;i++)d+=`H${X(pts[i][0]).toFixed(1)}V${Y(pts[i][1]).toFixed(1)}`;
+    const ticks=[0,.5,1].map(f=>Math.round(ymax/1.12*f));
+    let h=ticks.map(v=>`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ln)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${fmt(v)}</text>`).join('');
+    for(let k=60;k>=0;k-=W<520?30:15){const t=now-k*864e5;h+=`<text x="${X(t)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mut)">${k?'-'+k+'d':'hoje'}</text>`}
+    if(a.pp>0)h+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(a.pp)}" y2="${Y(a.pp)}" stroke="#e8701a" stroke-width="1.6" stroke-dasharray="6 4"/>`+(W>=520?`<text x="${W-Rr+4}" y="${Y(a.pp)+4}" font-size="11" font-weight="700" fill="#e8701a">PP</text>`:'');
+    if(a.es>0)h+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(a.es)}" y2="${Y(a.es)}" stroke="#d42a3a" stroke-width="1.6" stroke-dasharray="2 4"/>`+(W>=520?`<text x="${W-Rr+4}" y="${Y(a.es)+4}" font-size="11" font-weight="700" fill="#d42a3a">ES</text>`:'');
+    h+=`<path d="${d}" fill="none" stroke="var(--pri2)" stroke-width="2.2" stroke-linejoin="round"/>`;
+    el.querySelector('svg').innerHTML=h};
+  const ro=new ResizeObserver(draw);ro.observe(el);draw();return ro;
+}
+
+function mProd(id){
+  const p=prod(id);if(!p)return;const s=PST[pst(p)],a=anal(p),un=esc(p.un);
+  const rows=a.l.slice().reverse();let showAll=false;
+  const kxRows=()=>(showAll?rows:rows.slice(0,12)).map(e=>`<tr><td>${new Date(e.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td><span class="tag ${e.tp==='E'?'t-ok':'t-bad'}">${e.tp==='E'?'Entrada':'Saída'}</span></td><td class="n">${e.tp==='E'?'+':'−'}${fmt(e.q)}</td><td class="n">${fmt(e.s)}</td><td>${esc(e.r||'')}</td><td>${esc(USERS.find(u=>u.id===e.u)?.nome.split(' ')[0]||'—')}</td></tr>`).join('');
+  open(`${head(esc(p.nome))}
+  <div class="row" style="margin-top:8px"><span class="tag ${s[1]}">${s[0]}</span>${clsTag(p)}<span class="tag">${esc(p.cat)}</span>${p.perigo?`<span class="tag" style="color:${DNG[p.perigo][1]}">${dng(p.perigo)} Perigo ${DNG[p.perigo][0].toLowerCase()}</span>`:''}</div>
+  <p style="color:var(--mut)">${esc(p.desc)||'Sem descrição.'}</p>
+  <div class="info"><div><small>Quantidade</small><b class="num" style="font-size:28px">${fmt(p.qtd)}</b> ${un}</div><div><small>Mínimo</small><b class="num" style="font-size:28px">${fmt(p.min)}</b> ${un}</div><div><small>Localização</small><b>${esc(p.loc)}</b></div><div><small>SKU</small><b>${esc(p.sku)}</b></div></div>
+  ${can('ajustarEstoque')?`<div class="card"><b>Ajustar quantidade</b><div class="row" style="margin-top:8px"><input class="in" id="aq" type="number" min="1" value="1" style="width:110px" aria-label="Quantidade"><button class="btn" data-a="-1">Saída</button><button class="btn p" data-a="1">Entrada</button></div></div>`:`<p style="color:var(--mut);font-size:14px">Seu cargo não permite ajustar quantidades.</p>`}
+  <h3 style="font-size:17px">Reposição</h3>
+  ${a.dm>0?`<p style="margin:0 0 4px;color:var(--mut);font-size:14px">Calculado pelas saídas dos últimos 30 dias, com nível de serviço de 95% (Z = 1,65).</p>`:'<p style="margin:0;color:var(--mut);font-size:14px">Ainda não há saídas registradas para calcular o consumo.</p>'}
+  <div class="info">
+    <div><small>Consumo médio</small><b>${fmt1(a.dm)} ${un}/dia</b><small>desvio ${fmt1(a.sd)}/dia</small></div>
+    <div><small>Prazo de reposição</small><b>${a.L} dias</b><small>do pedido à chegada</small></div>
+    <div><small>Estoque de segurança</small><b>${fmt(a.es)} ${un}</b><small>Z × desvio × √prazo</small></div>
+    <div><small>Ponto de pedido</small><b>${fmt(a.pp)} ${un}</b><small>${a.dm>0?`${fmt1(a.dm)} × ${a.L} + ${fmt(a.es)}`:'—'}</small></div>
+    <div><small>Cobertura</small><b>${cobTxt(a)}</b><small>no ritmo atual</small></div>
+    <div style="${a.sug?'background:rgb(212 42 58/.1)':''}"><small>Sugestão de compra</small><b>${a.sug?fmt(a.sug)+' '+un:'Não precisa agora'}</b><small>${a.sug?'repõe até '+fmt(a.emax)+' '+un:''}</small></div>
+    <div><small>Custo unitário</small><b>${brl(p.custo||0)}</b><small>em estoque: ${brl(p.qtd*(p.custo||0))}</small></div>
+    <div><small>Curva ABC</small><b>Classe ${CLS[p.id]||'C'}</b><small>pelo valor consumido</small></div>
+  </div>
+  <div class="fig kxfig" id="kxc"><svg aria-label="Saldo nos últimos 60 dias"></svg></div>
+  <div class="leg"><span><i style="background:var(--pri2)"></i>Saldo</span><span><i style="background:#e8701a"></i>Ponto de pedido</span><span><i style="background:#d42a3a"></i>Estoque de segurança</span></div>
+  ${can('ajustarEstoque')?`<div class="card" style="margin-top:12px"><b>Parâmetros do produto</b><div class="g3" style="margin-top:8px"><label class="f">Custo unitário (R$)<input class="in" id="pc" type="number" min="0" step="0.01" value="${p.custo||0}"></label><label class="f">Prazo de reposição (dias)<input class="in" id="pl" type="number" min="1" step="1" value="${a.L}"></label><label class="f">Mínimo<input class="in" id="pm" type="number" min="0" step="1" value="${p.min}"></label></div><div class="row" style="margin-top:10px">${a.dm>0&&a.pp!==p.min?`<button class="btn" type="button" id="usepp">Usar ponto de pedido (${fmt(a.pp)}) como mínimo</button>`:''}<span class="sp"></span><button class="btn p" type="button" id="savep">Salvar</button></div></div>`:''}
+  <h3 style="font-size:17px">Histórico de movimentações</h3>
+  ${rows.length?`<div class="scroll"><table class="kx"><thead><tr><th>Data</th><th>Mov.</th><th class="n">Qtd</th><th class="n">Saldo</th><th>Referência</th><th>Por</th></tr></thead><tbody id="kxb">${kxRows()}</tbody></table></div>${rows.length>12?`<button class="btn" type="button" id="kxall" style="margin-top:8px">Ver todas as ${rows.length} movimentações</button>`:''}`:'<p style="color:var(--mut)">Nenhuma movimentação ainda.</p>'}
+  <h3 style="font-size:17px">Etiqueta QR do produto</h3><div style="background:#fff;border:1px solid var(--ln);border-radius:14px;width:max-content;margin:auto;padding:10px;text-align:center;color:#222"><img src="emblema.jpg" alt="Nova Fluxo" style="height:40px;display:block;margin:0 auto 4px"><div id="qrbox"><span style="color:#333;font-size:13px">Gerando…</span></div><b style="font-size:13px">${esc(p.sku)}</b></div><p style="text-align:center;color:var(--mut);font-size:13px;margin:8px 0 0">Conteúdo: ${esc(p.sku)} · imprima e cole na prateleira</p>`,()=>ro.disconnect());
+  const ro=kxChart($('#kxc'),p,a);
+  const qb=$('#qrbox');try{if(window.QRCode){qb.innerHTML='';new QRCode(qb,{text:p.sku,width:300,height:300,correctLevel:QRCode.CorrectLevel.M})}else qb.innerHTML='<span style="color:#333;font-size:13px">Gerador de QR indisponível offline</span>'}catch(e){}
+  $('#kxall')?.addEventListener('click',e=>{showAll=true;$('#kxb').innerHTML=kxRows();e.target.remove()});
+  $('#usepp')?.addEventListener('click',()=>{$('#pm').value=a.pp});
+  $('#savep')?.addEventListener('click',()=>{p.custo=Math.max(0,Math.round(+$('#pc').value*100)/100||0);p.lt=Math.max(1,+$('#pl').value|0||ltOf(p));p.min=Math.max(0,+$('#pm').value|0);log(`Atualizou custo, prazo e mínimo de ${p.nome}`);save();toast('Parâmetros salvos');mProd(id);render()});
+  $('#sheet').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const q=Math.max(1,+$('#aq').value|0),sg=+b.dataset.a;if(sg<0&&q>p.qtd){toast('Quantidade maior que o saldo');return}mov(p,sg*q,sg>0?'Entrada manual':'Saída manual');log(`${sg>0?'Entrada':'Saída'} de ${q} ${p.un} em ${p.nome}`);save();toast('Estoque atualizado');mProd(id);render()});
+}
+
+/* tela da Curva ABC com gráfico de Pareto */
+function mABC(){
+  const A=abc(),cnt=c=>A.rows.filter(r=>r.cl===c),share=c=>cnt(c).reduce((s,r)=>s+r.v,0)/A.T*100;
+  open(`${head('Curva ABC')}
+  <p style="color:var(--mut);margin:6px 0 0">Classificação pelo <b>valor consumido nos últimos 30 dias</b> (saídas × custo unitário). Classe A soma até 80% do valor, B até 95%, C o restante.</p>
+  <div class="info">${['A','B','C'].map(c=>`<div style="border-left:5px solid ${ABCC[c]}"><small>Classe ${c}</small><b>${cnt(c).length} itens · ${fmt(Math.round(share(c)))}% do valor</b><small>${brl(cnt(c).reduce((s,r)=>s+r.v,0))} em 30 dias</small></div>`).join('')}<div><small>Valor em estoque hoje</small><b>${brl(A.est)}</b><small>consumo de 30 dias: ${brl(A.T)}</small></div></div>
+  <div class="fig" id="abcf" style="min-height:280px"><svg aria-label="Gráfico de Pareto"></svg></div>
+  <div class="leg"><span><i style="background:${ABCC.A}"></i>A</span><span><i style="background:${ABCC.B}"></i>B</span><span><i style="background:${ABCC.C}"></i>C</span><span><i style="background:var(--ink)"></i>% acumulado</span></div>
+  <div class="scroll" style="margin-top:12px"><table class="kx"><thead><tr><th>#</th><th>Produto</th><th class="n">Saídas 30d</th><th class="n">Valor</th><th class="n">%</th><th class="n">% acum.</th><th>Classe</th></tr></thead><tbody>${A.rows.map((r,i)=>`<tr data-pp="${r.p.id}" style="cursor:pointer"><td>${i+1}</td><td>${esc(r.p.nome)}</td><td class="n">${fmt(r.q)} ${esc(r.p.un)}</td><td class="n">${brl(r.v)}</td><td class="n">${fmt1(r.pct)}%</td><td class="n">${fmt1(r.acc)}%</td><td><span class="tag" style="background:${ABCC[r.cl]};color:#fff">${r.cl}</span></td></tr>`).join('')}</tbody></table></div>
+  <div class="card" style="margin-top:14px;font-size:15px"><b>Como usar</b><br>• <b>A</b>: controle rigoroso, inventário semanal, reposição frequente e negociação com fornecedores.<br>• <b>B</b>: controle intermediário, inventário mensal.<br>• <b>C</b>: compras maiores e menos frequentes, controle simplificado.</div>`,()=>ro.disconnect());
+  const el=$('#abcf'),draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const n=A.rows.length,L=W<520?8:56,R=W<520?30:40,T=14,B=28,bw=(W-L-R)/n,max=Math.max(1,...A.rows.map(r=>r.v));
+    const Y=v=>T+(1-v/max)*(H-T-B),YP=p=>T+(1-p/100)*(H-T-B);
+    let h=[80,95].map(p=>`<line x1="${L}" x2="${W-R}" y1="${YP(p)}" y2="${YP(p)}" stroke="var(--ln)" stroke-dasharray="4 4"/><text x="${W-R+4}" y="${YP(p)+4}" font-size="11" fill="var(--mut)">${p}%</text>`).join('');
+    A.rows.forEach((r,i)=>{const x=L+i*bw+bw*.12,w=bw*.76;h+=`<rect x="${x}" y="${Y(r.v)}" width="${w}" height="${Math.max(0,H-B-Y(r.v))}" rx="3" fill="${ABCC[r.cl]}"/>`;if(bw>=14)h+=`<text x="${x+w/2}" y="${H-10}" text-anchor="middle" font-size="11" fill="var(--mut)">${i+1}</text>`});
+    h+=`<path d="${A.rows.map((r,i)=>`${i?'L':'M'}${(L+i*bw+bw/2).toFixed(1)},${YP(r.acc).toFixed(1)}`).join('')}" fill="none" stroke="var(--ink)" stroke-width="2"/>`+A.rows.map((r,i)=>`<circle cx="${L+i*bw+bw/2}" cy="${YP(r.acc)}" r="2.6" fill="var(--ink)"/>`).join('');
+    if(W>=520)h+=`<text x="${L-6}" y="${T+8}" text-anchor="end" font-size="11" fill="var(--mut)">${brlC(max)}</text><text x="${L-6}" y="${H-B}" text-anchor="end" font-size="11" fill="var(--mut)">0</text>`;
+    el.querySelector('svg').innerHTML=h};
+  const ro=new ResizeObserver(draw);ro.observe(el);draw();
+  $('#sheet').querySelectorAll('[data-pp]').forEach(t=>t.onclick=()=>mProd(+t.dataset.pp));
+}
 const bindLists=()=>{$('#view').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>mProd(+b.dataset.p));$('#view').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>mDel(+b.dataset.d))};
 
 /* ---------- estoque ---------- */
 function vEst(){
   $('#view').innerHTML=`
-  <div class="row"><button class="btn a" id="bscan">${ic('qr',20)} Ler QR Code</button><button class="btn p" id="bnew" ${can('criarProduto')?'':'disabled title="Seu cargo não tem permissão para cadastrar"'}>${ic('plus',20)} Novo produto</button></div>
+  <div class="row"><button class="btn a" id="bscan">${ic('qr',20)} Ler QR Code</button><button class="btn p" id="bnew" ${can('criarProduto')?'':'disabled title="Seu cargo não tem permissão para cadastrar"'}>${ic('plus',20)} Novo produto</button><button class="btn" id="babc2">${ic('dash',20)} Curva ABC</button></div>
   <div style="position:relative;margin-top:14px"><span style="position:absolute;left:12px;top:11px;color:var(--mut)">${ic('search',22)}</span><input class="in" id="q" type="search" placeholder="Pesquisar por nome, SKU, descrição ou local" style="padding-left:44px" value="${esc(F.q)}"></div>
   <div class="chips" id="cats" style="margin-top:10px"></div>
   <div class="chips" id="sts"></div>
@@ -509,8 +673,8 @@ function vEst(){
     const base=S.prods.filter(p=>!q||[p.nome,p.sku,p.desc,p.loc,p.cat].join(' ').toLowerCase().includes(q));
     $('#cats').innerHTML=['Todas',...CATS].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${F.cat===c}">${c}<i>${c==='Todas'?base.length:base.filter(p=>p.cat===c).length}</i></button>`).join('');
     const b2=base.filter(p=>F.cat==='Todas'||p.cat===F.cat);
-    $('#sts').innerHTML=[['todos','Todos os status'],['baixo','Estoque baixo'],['crit','Críticos'],['ok','Normais'],['perigo','Com perigo']].map(([k,l])=>`<button class="chip" data-s="${k}" aria-pressed="${F.st===k}">${l}</button>`).join('');
-    const list=b2.filter(p=>F.st==='todos'||(F.st==='perigo'?p.perigo>0:pst(p)===F.st));
+    $('#sts').innerHTML=[['todos','Todos os status'],['baixo','Estoque baixo'],['crit','Críticos'],['ok','Normais'],['pp','Abaixo do ponto de pedido'],['A','Classe A'],['B','Classe B'],['C','Classe C'],['perigo','Com perigo']].map(([k,l])=>`<button class="chip" data-s="${k}" aria-pressed="${F.st===k}">${l}</button>`).join('');
+    const list=b2.filter(p=>F.st==='todos'||(F.st==='perigo'?p.perigo>0:F.st==='pp'?belowPP(p):/^[ABC]$/.test(F.st)?CLS[p.id]===F.st:pst(p)===F.st));
     $('#plist').innerHTML=list.map(itemP).join('')||`<div class="empty">Nenhum produto encontrado${q?` para “${esc(F.q)}”`:''}.</div>`;
     bindLists();
   };
@@ -518,7 +682,7 @@ function vEst(){
   $('#q').oninput=e=>{F.q=e.target.value;draw()};
   $('#cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){F.cat=b.dataset.c;draw()}};
   $('#sts').onclick=e=>{const b=e.target.closest('[data-s]');if(b){F.st=b.dataset.s;draw()}};
-  $('#bscan').onclick=mScan;$('#bnew').onclick=()=>mNewProd();
+  $('#bscan').onclick=mScan;$('#babc2').onclick=mABC;$('#bnew').onclick=()=>mNewProd();
 }
 
 /* ---------- modal ---------- */
@@ -539,28 +703,18 @@ function mNewProd(pre={}){
   <div class="g3"><label class="f">Quantidade<input class="in" name="qtd" type="number" min="0" step="1" required value="0"></label>
   <label class="f">Mínimo<input class="in" name="min" type="number" min="0" step="1" required value="10"></label>
   <label class="f">Unidade<select class="in" name="un">${UNS.map(u=>`<option>${u}</option>`).join('')}</select></label></div>
+  <div class="g2"><label class="f">Custo unitário (R$)<input class="in" name="custo" type="number" min="0" step="0.01" value="0"></label><label class="f">Prazo de reposição (dias)<input class="in" name="lt" type="number" min="1" step="1" value="${LT_CAT[CATS[0]]}"></label></div>
   <label class="f">Localização no armazém<input class="in" name="loc" required placeholder="Ex.: Rua B · Prat. 03 · Nív. 2"></label>
   <div class="f" style="font-size:14px;font-weight:600">Nível de perigo<div class="lvl" id="lvl" style="margin-top:5px">${DNG.map(([l,c],i)=>`<button type="button" data-l="${i}" style="--c:${c}" aria-pressed="${i===0}">${l}</button>`).join('')}</div></div>
   <p class="err" id="perr" hidden></p>
   <div class="row"><span class="sp"></span><button type="button" class="btn x2">Cancelar</button><button class="btn p">Salvar produto</button></div></form>`);
   $('#lvl').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;lv=+b.dataset.l;$('#lvl').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
   $('#sheet .x2').onclick=close;
+  $('#fp [name=cat]').onchange=e=>{$('#fp [name=lt]').value=LT_CAT[e.target.value]||7};
   $('#fp').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),g=k=>String(f.get(k)||'').trim();
     if(S.prods.some(p=>p.sku.toLowerCase()===g('sku').toLowerCase())){$('#perr').hidden=false;$('#perr').textContent='Já existe um produto com este SKU.';return}
-    const p={id:1+Math.max(0,...S.prods.map(p=>p.id)),sku:g('sku')||'SKU-'+Date.now(),nome:g('nome'),cat:g('cat'),desc:g('desc'),qtd:Math.max(0,+g('qtd')|0),min:Math.max(0,+g('min')|0),un:g('un'),loc:g('loc'),perigo:lv};
-    S.prods.push(p);log(`Cadastrou o produto ${p.nome} (${p.sku})`);save();close();toast('Produto cadastrado');F.q='';F.cat='Todas';F.st='todos';if(cur==='estoque')vEst();else go('estoque')};
-}
-
-function mProd(id){
-  const p=prod(id);if(!p)return;const s=PST[pst(p)];
-  open(`${head(esc(p.nome))}
-  <div class="row" style="margin-top:8px"><span class="tag ${s[1]}">${s[0]}</span><span class="tag">${esc(p.cat)}</span>${p.perigo?`<span class="tag" style="color:${DNG[p.perigo][1]}">${dng(p.perigo)} Perigo ${DNG[p.perigo][0].toLowerCase()}</span>`:''}</div>
-  <p style="color:var(--mut)">${esc(p.desc)||'Sem descrição.'}</p>
-  <div class="info"><div><small>Quantidade</small><b class="num" style="font-size:28px">${fmt(p.qtd)}</b> ${esc(p.un)}</div><div><small>Mínimo</small><b class="num" style="font-size:28px">${fmt(p.min)}</b> ${esc(p.un)}</div><div><small>Localização</small><b>${esc(p.loc)}</b></div><div><small>SKU</small><b>${esc(p.sku)}</b></div></div>
-  ${can('ajustarEstoque')?`<div class="card"><b>Ajustar quantidade</b><div class="row" style="margin-top:8px"><input class="in" id="aq" type="number" min="1" value="1" style="width:110px"><button class="btn" data-a="-1">Saída</button><button class="btn p" data-a="1">Entrada</button></div></div>`:`<p style="color:var(--mut);font-size:14px">Seu cargo não permite ajustar quantidades.</p>`}
-  <h3 style="font-size:17px">Etiqueta QR do produto</h3><div style="background:#fff;border:1px solid var(--ln);border-radius:14px;width:max-content;margin:auto;padding:10px;text-align:center;color:#222"><img src="emblema.jpg" alt="Nova Fluxo" style="height:40px;display:block;margin:0 auto 4px"><div id="qrbox"><span style="color:#333;font-size:13px">Gerando…</span></div><b style="font-size:13px">${esc(p.sku)}</b></div><p style="text-align:center;color:var(--mut);font-size:13px;margin:8px 0 0">Conteúdo: ${esc(p.sku)} · imprima e cole na prateleira</p>`);
-  const qb=$('#qrbox');try{if(window.QRCode){qb.innerHTML='';new QRCode(qb,{text:p.sku,width:300,height:300,correctLevel:QRCode.CorrectLevel.M})}else qb.innerHTML='<span style="color:#333;font-size:13px">Gerador de QR indisponível offline</span>'}catch(e){}
-  $('#sheet').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const q=Math.max(1,+$('#aq').value|0),sg=+b.dataset.a;if(sg<0&&q>p.qtd){toast('Quantidade maior que o saldo');return}p.qtd+=sg*q;log(`${sg>0?'Entrada':'Saída'} de ${q} ${p.un} em ${p.nome}`);save();toast('Estoque atualizado');mProd(id);render()});
+    const p={id:1+Math.max(0,...S.prods.map(p=>p.id)),sku:g('sku')||'SKU-'+Date.now(),nome:g('nome'),cat:g('cat'),desc:g('desc'),qtd:0,min:Math.max(0,+g('min')|0),un:g('un'),loc:g('loc'),perigo:lv,custo:Math.max(0,Math.round(+g('custo')*100)/100||0),lt:Math.max(1,+g('lt')|0||LT_CAT[g('cat')]||7)};
+    S.prods.push(p);kxOf(p);mov(p,Math.max(0,+g('qtd')|0),'Cadastro (saldo inicial)');log(`Cadastrou o produto ${p.nome} (${p.sku})`);save();close();toast('Produto cadastrado');F.q='';F.cat='Todas';F.st='todos';if(cur==='estoque')vEst();else go('estoque')};
 }
 
 /* ---------- leitor de QR ---------- */
@@ -595,26 +749,42 @@ function vEnt(){
 }
 
 function mNewDel(){
-  const st={o:{...DEPOTS[0]},d:null,mode:'d',itens:[{pid:S.prods.find(p=>p.qtd>0)?.id,q:1}]};
+  const st={o:{...DEPOTS[0]},ps:[],mode:'d',ret:true,itens:[{pid:S.prods.find(p=>p.qtd>0)?.id,q:1}]};
   open(`${head('Nova entrega')}<form class="form" id="fd">
   <label class="f">Origem<select class="in" id="osel">${DEPOTS.map((d,i)=>`<option value="${i}">${esc(d.nome)}</option>`).join('')}<option value="m">Outro ponto (marcar no mapa)</option></select></label>
-  <label class="f">Nome do destino<input class="in" id="dnome" required placeholder="Ex.: Cliente, loja ou endereço"></label>
-  <div class="seg" role="group" aria-label="O que marcar no mapa"><button type="button" data-m="o" aria-pressed="false">${'Marcar origem'}</button><button type="button" data-m="d" aria-pressed="true">Marcar destino</button></div>
+  <div class="seg" role="group" aria-label="O que marcar no mapa"><button type="button" data-m="o" aria-pressed="false">Marcar origem</button><button type="button" data-m="d" aria-pressed="true">Adicionar parada</button></div>
   <div id="nmap"></div>
-  <div class="g2"><label class="f">Latitude do destino<input class="in" id="dlat" type="number" step="any" min="-90" max="90" required placeholder="-3.7319"></label><label class="f">Longitude do destino<input class="in" id="dlon" type="number" step="any" min="-180" max="180" required placeholder="-38.5267"></label></div>
-  <div class="row" style="font-size:14px;color:var(--mut)"><span id="orig"></span><span class="sp"></span><b id="dist"></b></div>
+  <div class="f" style="font-size:14px;font-weight:600">Paradas da rota <small style="font-weight:400;color:var(--mut)">toque no mapa ou digite as coordenadas</small><div class="list" id="stl" style="margin-top:6px;gap:8px"></div></div>
+  <div class="g3"><label class="f">Nome da parada<input class="in" id="dnome" placeholder="Ex.: Cliente, loja"></label><label class="f">Latitude<input class="in" id="dlat" type="number" step="any" min="-90" max="90" placeholder="-3.7319"></label><label class="f">Longitude<input class="in" id="dlon" type="number" step="any" min="-180" max="180" placeholder="-38.5267"></label></div>
+  <button type="button" class="btn" id="addst" style="align-self:flex-start">${ic('plus',20)} Adicionar parada pelas coordenadas</button>
+  <label class="chk"><input type="checkbox" id="ret" checked> Incluir retorno ao CD no fim da rota</label>
+  <div id="rsum"></div>
   <div class="g2"><label class="f">Motorista<select class="in" name="mot" required>${DRIVERS.map(d=>`<option value="${d.id}">${esc(d.nome)} · ${d.veic} ${d.placa}</option>`).join('')}</select></label>
   <label class="f">Prazo de entrega<input class="in" name="prazo" type="date" required value="${addD(1)}" min="${hoje()}"></label></div>
   <div class="f" style="font-size:14px;font-weight:600">Produtos da entrega<div class="list" id="its" style="margin-top:6px;gap:8px"></div><button type="button" class="btn" id="addi" style="margin-top:8px;align-self:flex-start">${ic('plus',20)} Adicionar produto</button></div>
   <p class="err" id="derr" hidden></p>
   <div class="row"><span class="sp"></span><button type="button" class="btn x2">Cancelar</button><button class="btn a">Criar entrega</button></div></form>`,()=>m?.ro.disconnect());
-  const upd=()=>{$('#orig').textContent='Origem: '+st.o.nome+` (${st.o.lat.toFixed(4)}, ${st.o.lon.toFixed(4)})`;$('#dist').textContent=st.d?rota(st.o,st.d).txt:'';m.draw()};
-  const m=MapView($('#nmap'),{lat:-4.5,lon:-38.8,z:6,hint:'Toque no mapa para marcar · arraste para mover',points:()=>[{...st.o,k:'o',label:'Origem'},st.d&&{...st.d,k:'d',label:'Destino'}].filter(Boolean),lines:()=>st.d?[[st.o,st.d,'#7a1426',true]]:[],onPick:g=>{g={lat:+g.lat.toFixed(5),lon:+g.lon.toFixed(5)};if(st.mode==='o'){st.o={nome:'Ponto marcado no mapa',...g};$('#osel').value='m'}else{st.d=g;$('#dlat').value=g.lat;$('#dlon').value=g.lon}upd()}});
+  const opt=()=>optRoute(st.o,st.ps,st.ret);
+  const upd=()=>{
+    const o=opt(),num=new Map(o.map((p,i)=>[p,i+1]));
+    $('#stl').innerHTML=st.ps.map((p,i)=>`<div class="stop"><span class="nb" title="Posição na rota otimizada">${num.get(p)}</span><div><input class="in" data-sn="${i}" value="${esc(p.nome)}" aria-label="Nome da parada"><small style="color:var(--mut);font-size:12.5px">${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}</small></div><button type="button" class="x" data-sr="${i}" aria-label="Remover parada" style="border-radius:12px">×</button></div>`).join('')||'<small style="color:var(--mut)">Nenhuma parada ainda.</small>';
+    if(st.ps.length){const k=pathKm(st.o,o,st.ret),k0=pathKm(st.o,st.ps,st.ret),eco=k0-k;
+      $('#rsum').innerHTML=`<div class="eco"><b>Rota otimizada:</b> ${fmt(Math.round(k))} km · ${durTxt(k)} · custo estimado ${brl(k*CUSTO_KM)}<br>Sequência: ${esc(st.o.nome)} → ${o.map(p=>esc(p.nome)).join(' → ')}${st.ret?' → CD':''}${st.ps.length>1?`<br>${eco>.5?`<b style="color:var(--ok)">Economia de ${fmt(Math.round(eco))} km (${fmt1(eco/k0*100)}%) e ${brl(eco*CUSTO_KM)}</b> em relação à ordem digitada (${fmt(Math.round(k0))} km).`:'A ordem digitada já é a melhor.'}`:''}</div>`}
+    else $('#rsum').innerHTML='';
+    m.draw()};
+  const m=MapView($('#nmap'),{lat:-4.5,lon:-38.8,z:6,hint:'Toque no mapa para adicionar paradas · arraste para mover',
+    points:()=>{const o=opt();return[{...st.o,k:'o',label:'CD'},...o.map((p,i)=>({...p,k:'d',label:String(i+1)}))]},
+    lines:()=>{const o=opt(),out=[];let a=st.o;for(const p of o){out.push([a,p,'#7a1426',false]);a=p}if(st.ret&&o.length)out.push([a,st.o,'#7a1426',true]);return out},
+    onPick:g=>{g={lat:+g.lat.toFixed(5),lon:+g.lon.toFixed(5)};if(st.mode==='o'){st.o={nome:'Ponto marcado no mapa',...g};$('#osel').value='m'}else{const nm=nearName(g);st.ps.push({nome:nm?'Cliente em '+nm:'Parada '+(st.ps.length+1),...g})}upd()}});
   upd();
   $('#sheet').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;$('#sheet').querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-  $('#osel').onchange=e=>{if(e.target.value==='m'){st.mode='o';$('#sheet').querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='o'));toast('Toque no mapa para marcar a origem')}else{st.o={...DEPOTS[+e.target.value]}}upd();m.fit([st.o,st.d])};
-  const coord=()=>{const la=parseFloat($('#dlat').value),lo=parseFloat($('#dlon').value);if(Number.isFinite(la)&&Number.isFinite(lo)&&Math.abs(la)<=85&&Math.abs(lo)<=180){st.d={lat:la,lon:lo};upd();m.fit([st.o,st.d])}};
-  $('#dlat').onchange=coord;$('#dlon').onchange=coord;
+  $('#osel').onchange=e=>{if(e.target.value==='m'){st.mode='o';$('#sheet').querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='o'));toast('Toque no mapa para marcar a origem')}else{st.o={...DEPOTS[+e.target.value]}}upd();m.fit([st.o,...st.ps])};
+  $('#ret').onchange=e=>{st.ret=e.target.checked;upd()};
+  const addCoord=()=>{const la=parseFloat($('#dlat').value),lo=parseFloat($('#dlon').value);if(!(Number.isFinite(la)&&Number.isFinite(lo)&&Math.abs(la)<=85&&Math.abs(lo)<=180))return false;const g={lat:la,lon:lo},nm=$('#dnome').value.trim()||(nearName(g)?'Cliente em '+nearName(g):'Parada '+(st.ps.length+1));st.ps.push({nome:nm,...g});$('#dnome').value=$('#dlat').value=$('#dlon').value='';upd();m.fit([st.o,...st.ps]);return true};
+  $('#addst').onclick=()=>{if(!addCoord())toast('Informe latitude e longitude válidas')};
+  $('#stl').addEventListener('input',e=>{const t=e.target;if(t.dataset.sn)st.ps[+t.dataset.sn].nome=t.value});
+  $('#stl').addEventListener('change',()=>upd());
+  $('#stl').addEventListener('click',e=>{const b=e.target.closest('[data-sr]');if(b){st.ps.splice(+b.dataset.sr,1);upd()}});
   const avail=S.prods.filter(p=>p.qtd>0);
   const di=()=>{$('#its').innerHTML=st.itens.map((it,i)=>`<div class="pitem"><select class="in" data-i="${i}" aria-label="Produto">${avail.map(p=>`<option value="${p.id}" ${p.id===it.pid?'selected':''}>${esc(p.nome)} (${fmt(p.qtd)} ${esc(p.un)})</option>`).join('')}</select><input class="in" type="number" min="1" value="${it.q}" data-q="${i}" aria-label="Quantidade"><button type="button" class="x" data-r="${i}" aria-label="Remover" style="border-radius:12px">×</button></div>`).join('')||'<small style="color:var(--mut)">Nenhum produto adicionado.</small>'};
   di();
@@ -623,27 +793,34 @@ function mNewDel(){
   $('#addi').onclick=()=>{st.itens.push({pid:avail[0]?.id,q:1});di()};
   $('#sheet .x2').onclick=close;
   $('#fd').onsubmit=e=>{e.preventDefault();const err=t=>{$('#derr').hidden=false;$('#derr').textContent=t};
-    coord();if(!st.d)return err('Marque o destino no mapa ou informe as coordenadas.');
+    if($('#dlat').value||$('#dlon').value)addCoord();
+    if(!st.ps.length)return err('Adicione ao menos uma parada: toque no mapa ou informe as coordenadas.');
+    if(st.ps.some(p=>!p.nome.trim()))return err('Dê um nome para cada parada.');
     const its=st.itens.filter(i=>i.pid);if(!its.length)return err('Adicione ao menos um produto.');
     const tot={};its.forEach(i=>tot[i.pid]=(tot[i.pid]||0)+i.q);
     for(const k in tot){const p=prod(+k);if(tot[k]>p.qtd)return err(`Saldo insuficiente de ${p.nome}: disponível ${fmt(p.qtd)} ${p.un}.`)}
-    for(const k in tot)prod(+k).qtd-=tot[k];
-    const f=new FormData(e.target),id=1+Math.max(0,...S.dels.map(d=>d.id));
-    const d={id,cod:'ENT-'+String(id).padStart(4,'0'),o:{...st.o},d:{nome:$('#dnome').value.trim(),...st.d},mot:f.get('mot'),itens:Object.entries(tot).map(([pid,q])=>({pid:+pid,q})),prazo:f.get('prazo'),status:'pendente',criado:Date.now()};
-    S.dels.push(d);log(`Criou a entrega ${d.cod} para ${d.d.nome}`);save();close();toast(`Entrega ${d.cod} criada`);F.dcat='todas';vEnt()};
+    const f=new FormData(e.target),id=1+Math.max(0,...S.dels.map(d=>d.id)),cod='ENT-'+String(id).padStart(4,'0');
+    for(const k in tot)mov(prod(+k),-tot[k],'Expedição '+cod);
+    const o=opt().map(p=>({nome:p.nome.trim(),lat:p.lat,lon:p.lon}));
+    const d={id,cod,o:{...st.o},d:{...o[o.length-1]},ps:o,psIn:st.ps.map(p=>({nome:p.nome.trim(),lat:p.lat,lon:p.lon})),ret:st.ret,mot:f.get('mot'),itens:Object.entries(tot).map(([pid,q])=>({pid:+pid,q})),prazo:f.get('prazo'),status:'pendente',criado:Date.now()};
+    S.dels.push(d);log(`Criou a entrega ${d.cod} com ${o.length} parada${o.length>1?'s':''} (${o.map(p=>p.nome).join(', ')})`);save();close();toast(`Entrega ${d.cod} criada`);F.dcat='todas';vEnt()};
 }
 
 function mDel(id){
-  const d=S.dels.find(x=>x.id===id);if(!d)return;const s=DST[dst(d)],mo=drv(d.mot),r=rota(d.o,d.d);
+  const d=S.dels.find(x=>x.id===id);if(!d)return;const s=DST[dst(d)],mo=drv(d.mot),r=rInfo(d),ps=stops(d);
   const nx={pendente:[['andamento','Iniciar rota','a'],['cancelada','Cancelar','d']],andamento:[['entregue','Confirmar entrega','p']]}[d.status]||[];
+  let a=d.o;const legs=ps.map(p=>{const k=km(a,p)*ROAD;a=p;return k});
   open(`${head(esc(d.cod))}
   <div class="row" style="margin-top:8px"><span class="tag ${s[1]}">${s[0]}</span><span style="color:var(--mut);font-size:14px">Criada ${ago(d.criado)}</span></div>
   <div id="dm" style="margin-top:12px"></div>
-  <div class="info"><div><small>Origem</small><b>${esc(d.o.nome)}</b></div><div><small>Destino</small><b>${esc(d.d.nome)}</b><small>${d.d.lat.toFixed(4)}, ${d.d.lon.toFixed(4)}</small></div><div><small>Motorista</small><b>${esc(mo?.nome||'—')}</b><small>${mo?esc(mo.veic+' · '+mo.placa):''}</small></div><div><small>Prazo</small><b>${brD(d.prazo)}</b><small>${esc(r.txt)}</small></div></div>
+  <div class="info"><div><small>Origem</small><b>${esc(d.o.nome)}</b></div><div><small>${ps.length>1?'Paradas':'Destino'}</small><b>${ps.length>1?ps.length+' paradas':esc(d.d.nome)}</b>${ps.length>1?'':`<small>${d.d.lat.toFixed(4)}, ${d.d.lon.toFixed(4)}</small>`}</div><div><small>Motorista</small><b>${esc(mo?.nome||'—')}</b><small>${mo?esc(mo.veic+' · '+mo.placa):''}</small></div><div><small>Prazo</small><b>${brD(d.prazo)}</b></div><div><small>Rota</small><b>${fmt(Math.round(r.k))} km · ${durTxt(r.k)}</b><small>${d.ret?'inclui retorno ao CD':'só ida'}</small></div><div><small>Custo estimado</small><b>${brl(r.custo)}</b><small>R$ ${fmt1(CUSTO_KM)}/km</small></div></div>
+  ${ps.length>1&&r.eco>.5?`<div class="eco" style="margin-bottom:12px"><b style="color:var(--ok)">Rota otimizada: economia de ${fmt(Math.round(r.eco))} km (${fmt1(r.eco/r.k0*100)}%) e ${brl(r.eco*CUSTO_KM)}</b> em relação à ordem em que as paradas foram informadas (${fmt(Math.round(r.k0))} km).</div>`:''}
+  <b>${ps.length>1?'Sequência de paradas':'Trajeto'}</b>
+  <ol class="seq">${ps.map((p,i)=>`<li><span class="nb">${i+1}</span><div><b>${esc(p.nome)}</b><small>${fmt(Math.round(legs[i]))} km desde ${i?'a parada anterior':'o CD'}</small></div></li>`).join('')}${d.ret?`<li><span class="nb" style="background:var(--mut)">↩</span><div><b>Retorno ao ${esc(d.o.nome)}</b><small>${fmt(Math.round(km(ps[ps.length-1],d.o)*ROAD))} km</small></div></li>`:''}</ol>
   <b>Produtos</b><ul style="margin:6px 0 16px;padding-left:20px">${d.itens.map(i=>{const p=prod(i.pid);return`<li>${fmt(i.q)} ${esc(p?.un||'')} · ${esc(p?.nome||'Produto removido')}</li>`}).join('')}</ul>
   ${nx.length?(can('atualizarEntrega')?`<div class="row">${nx.map(([k,l,c])=>`<button class="btn ${c}" data-ns="${k}">${l}</button>`).join('')}</div>`:'<p style="color:var(--mut);font-size:14px">Seu cargo não permite atualizar esta entrega.</p>'):''}`,()=>mm.ro.disconnect());
-  const mm=MapView($('#dm'),{points:()=>[{...d.o,k:'o',label:'Origem'},{...d.d,k:'d',label:'Destino'}],lines:()=>[[d.o,d.d,'#7a1426',d.status==='pendente']]});mm.fit([d.o,d.d]);
-  $('#sheet').querySelectorAll('[data-ns]').forEach(b=>b.onclick=()=>{const k=b.dataset.ns;if(k==='cancelada')d.itens.forEach(i=>{const p=prod(i.pid);if(p)p.qtd+=i.q});d.status=k;log(`${{andamento:'Iniciou a rota da entrega',entregue:'Confirmou a entrega',cancelada:'Cancelou a entrega'}[k]} ${d.cod}`);save();toast('Status atualizado');mDel(id);render()});
+  const mm=MapView($('#dm'),{points:()=>[{...d.o,k:'o',label:'CD'},...ps.map((p,i)=>({...p,k:'d',label:ps.length>1?String(i+1):'Destino'}))],lines:()=>routeSegs(d,'#7a1426',d.status==='pendente')});mm.fit([d.o,...ps]);
+  $('#sheet').querySelectorAll('[data-ns]').forEach(b=>b.onclick=()=>{const k=b.dataset.ns;if(k==='cancelada')d.itens.forEach(i=>mov(prod(i.pid),i.q,'Estorno '+d.cod));d.status=k;log(`${{andamento:'Iniciou a rota da entrega',entregue:'Confirmou a entrega',cancelada:'Cancelou a entrega'}[k]} ${d.cod}`);save();toast('Status atualizado');mDel(id);render()});
 }
 
 /* ---------- perfil ---------- */
@@ -662,7 +839,7 @@ function vPerf(){
   <div class="foot"><img src="logo.jpg" alt="Nova Fluxo"><span>Nova Fluxo · Sistema de gestão de estoque e entregas<br>Versão de demonstração do TCC</span></div>`;
   $('#bcfg').onclick=()=>mCfg();
   $('#bout').onclick=()=>{log('Saiu do sistema');S.uid=null;save();render();window.scrollTo(0,0)};
-  if($('#brst'))$('#brst').onclick=()=>{open(`${head('Restaurar dados?')}<p>Todos os produtos, entregas e ações voltam ao exemplo inicial <b>para todos os perfis</b>. O que foi cadastrado durante os testes será apagado.</p><div class="row"><span class="sp"></span><button class="btn x2">Cancelar</button><button class="btn d" id="cfr">Restaurar</button></div>`);$('#sheet .x2').onclick=close;$('#cfr').onclick=()=>{const uid=S.uid;S={prods:seedProducts(),dels:seedDeliveries(),log:seedLog().map(l=>({id:lid(),...l})),uid,cfg:S.cfg};save();close();toast('Dados restaurados');render()}};
+  if($('#brst'))$('#brst').onclick=()=>{open(`${head('Restaurar dados?')}<p>Todos os produtos, entregas e ações voltam ao exemplo inicial <b>para todos os perfis</b>. O que foi cadastrado durante os testes será apagado.</p><div class="row"><span class="sp"></span><button class="btn x2">Cancelar</button><button class="btn d" id="cfr">Restaurar</button></div>`);$('#sheet .x2').onclick=close;$('#cfr').onclick=()=>{const uid=S.uid;S={prods:seedProducts(),dels:seedDeliveries(),log:seedLog().map(l=>({id:lid(),...l})),uid,cfg:S.cfg,kx:[]};migrate();save();close();toast('Dados restaurados');render()}};
 }
 
 /* ---------- assistente de IA ---------- */
@@ -688,39 +865,46 @@ const bySku=s=>S.prods.find(p=>p.sku.toLowerCase()===String(s||'').toLowerCase()
 const deny=p=>{if(!can(p))throw new Error(`O cargo ${me().cargo} não tem a permissão "${PERMS.find(x=>x[0]===p)[1]}".`)};
 let aiActs=[];
 const done=txt=>{aiActs.push(txt);log(txt+' (via assistente IA)');save();render()};
+const repInfo=p=>{const a=anal(p);return{consumo_medio_dia:+a.dm.toFixed(2),prazo_reposicao_dias:a.L,estoque_seguranca:a.es,ponto_pedido:a.pp,cobertura_dias:Number.isFinite(a.cob)?Math.floor(a.cob):null,sugestao_compra:a.sug,custo_unitario:p.custo||0,classe_abc:CLS[p.id]||'C'}};
 const TOOLS=[
-{name:'resumo_operacao',description:'Indicadores atuais: SKUs, unidades, estoque baixo, críticos, entregas ativas/atrasadas/em andamento.',inputSchema:{type:'object',properties:{}},execute:()=>{const a=S.dels.filter(d=>d.status==='pendente'||d.status==='andamento');return{skus:S.prods.length,unidades:S.prods.reduce((s,p)=>s+p.qtd,0),estoque_baixo:S.prods.filter(p=>pst(p)==='baixo').length,criticos:S.prods.filter(p=>pst(p)==='crit').length,entregas_ativas:a.length,atrasadas:a.filter(late).length,em_andamento:S.dels.filter(d=>d.status==='andamento').length}}},
-{name:'buscar_produtos',description:'Lista produtos do estoque. Filtros opcionais: texto (nome/SKU/local), categoria, status (ok|baixo|crit).',inputSchema:{type:'object',properties:{texto:{type:'string'},categoria:{type:'string'},status:{type:'string',enum:['ok','baixo','crit']}}},
- execute:({texto,categoria,status}={})=>{const q=(texto||'').toLowerCase();return S.prods.filter(p=>(!q||[p.nome,p.sku,p.loc,p.desc].join(' ').toLowerCase().includes(q))&&(!categoria||p.cat.toLowerCase()===categoria.toLowerCase())&&(!status||pst(p)===status)).slice(0,40).map(p=>({sku:p.sku,nome:p.nome,categoria:p.cat,qtd:p.qtd,minimo:p.min,unidade:p.un,local:p.loc,perigo:DNG[p.perigo][0],status:pst(p)}))}},
-{name:'criar_produto',description:'Cadastra um novo produto no estoque.',inputSchema:{type:'object',required:['nome','categoria','quantidade','minimo','unidade','localizacao'],properties:{nome:{type:'string'},categoria:{type:'string',enum:CATS},descricao:{type:'string'},quantidade:{type:'integer',minimum:0},minimo:{type:'integer',minimum:0},unidade:{type:'string',enum:UNS},localizacao:{type:'string'},nivel_perigo:{type:'integer',minimum:0,maximum:3,description:'0 Nenhum, 1 Baixo, 2 Médio, 3 Alto'}}},
- execute:i=>{deny('criarProduto');const id=1+Math.max(0,...S.prods.map(p=>p.id));const p={id,sku:'SKU-'+(1000+id),nome:String(i.nome).slice(0,80),cat:CATS.includes(i.categoria)?i.categoria:'Embalagens',desc:i.descricao||'',qtd:Math.max(0,i.quantidade|0),min:Math.max(0,i.minimo|0),un:UNS.includes(i.unidade)?i.unidade:'un',loc:i.localizacao||'A definir',perigo:Math.max(0,Math.min(3,i.nivel_perigo|0))};while(S.prods.some(x=>x.sku===p.sku))p.sku+='A';S.prods.push(p);done(`Cadastrou o produto ${p.nome} (${p.sku})`);return{ok:true,sku:p.sku}}},
-{name:'ajustar_estoque',description:'Entrada (quantidade positiva) ou saída (negativa) de um produto pelo SKU.',inputSchema:{type:'object',required:['sku','quantidade'],properties:{sku:{type:'string'},quantidade:{type:'integer'}}},
- execute:({sku,quantidade})=>{deny('ajustarEstoque');const p=bySku(sku);if(!p)throw new Error('SKU não encontrado');if(p.qtd+quantidade<0)throw new Error(`Saldo insuficiente: ${p.qtd} ${p.un}`);p.qtd+=quantidade;done(`${quantidade>0?'Entrada':'Saída'} de ${Math.abs(quantidade)} ${p.un} em ${p.nome}`);return{ok:true,nova_quantidade:p.qtd}}},
+{name:'resumo_operacao',description:'Indicadores atuais: SKUs, unidades, valor em estoque, estoque baixo, críticos, abaixo do ponto de pedido, entregas ativas/atrasadas/em andamento.',inputSchema:{type:'object',properties:{}},execute:()=>{const a=S.dels.filter(d=>d.status==='pendente'||d.status==='andamento');return{skus:S.prods.length,unidades:S.prods.reduce((s,p)=>s+p.qtd,0),valor_em_estoque_reais:Math.round(abc().est),estoque_baixo:S.prods.filter(p=>pst(p)==='baixo').length,criticos:S.prods.filter(p=>pst(p)==='crit').length,abaixo_ponto_pedido:S.prods.filter(belowPP).length,entregas_ativas:a.length,atrasadas:a.filter(late).length,em_andamento:S.dels.filter(d=>d.status==='andamento').length}}},
+{name:'buscar_produtos',description:'Lista produtos com saldo, mínimo, custo, classe ABC e indicadores de reposição (consumo médio, estoque de segurança, ponto de pedido, cobertura, sugestão de compra). Filtros opcionais: texto, categoria, status (ok|baixo|crit|repor).',inputSchema:{type:'object',properties:{texto:{type:'string'},categoria:{type:'string'},status:{type:'string',enum:['ok','baixo','crit','repor']}}},
+ execute:({texto,categoria,status}={})=>{const q=(texto||'').toLowerCase();return S.prods.filter(p=>(!q||[p.nome,p.sku,p.loc,p.desc].join(' ').toLowerCase().includes(q))&&(!categoria||p.cat.toLowerCase()===categoria.toLowerCase())&&(!status||(status==='repor'?belowPP(p):pst(p)===status))).slice(0,40).map(p=>({sku:p.sku,nome:p.nome,categoria:p.cat,qtd:p.qtd,minimo:p.min,unidade:p.un,local:p.loc,perigo:DNG[p.perigo][0],status:pst(p),...repInfo(p)}))}},
+{name:'curva_abc',description:'Classificação ABC pelo valor consumido nos últimos 30 dias (saídas × custo).',inputSchema:{type:'object',properties:{}},
+ execute:()=>{const A=abc();return{valor_consumido_30d:Math.round(A.T),valor_em_estoque:Math.round(A.est),itens:A.rows.map(r=>({nome:r.p.nome,sku:r.p.sku,classe:r.cl,valor_30d:Math.round(r.v),pct:+r.pct.toFixed(1),pct_acumulado:+r.acc.toFixed(1)}))}}},
+{name:'historico_produto',description:'Últimas movimentações (kardex) de um produto pelo SKU ou nome.',inputSchema:{type:'object',required:['sku'],properties:{sku:{type:'string'},limite:{type:'integer'}}},
+ execute:({sku,limite})=>{const p=bySku(sku)||matchProd(sku);if(!p)throw new Error('Produto não encontrado');return{produto:p.nome,saldo:p.qtd,movimentos:anal(p).l.slice(-(limite||15)).reverse().map(e=>({data:new Date(e.t).toLocaleString('pt-BR'),tipo:e.tp==='E'?'entrada':'saída',qtd:e.q,saldo:e.s,ref:e.r}))}}},
+{name:'criar_produto',description:'Cadastra um novo produto no estoque.',inputSchema:{type:'object',required:['nome','categoria','quantidade','minimo','unidade','localizacao'],properties:{nome:{type:'string'},categoria:{type:'string',enum:CATS},descricao:{type:'string'},quantidade:{type:'integer',minimum:0},minimo:{type:'integer',minimum:0},unidade:{type:'string',enum:UNS},localizacao:{type:'string'},nivel_perigo:{type:'integer',minimum:0,maximum:3,description:'0 Nenhum, 1 Baixo, 2 Médio, 3 Alto'},custo_unitario:{type:'number',minimum:0},prazo_reposicao_dias:{type:'integer',minimum:1}}},
+ execute:i=>{deny('criarProduto');const id=1+Math.max(0,...S.prods.map(p=>p.id)),cat=CATS.includes(i.categoria)?i.categoria:'Embalagens';const p={id,sku:'SKU-'+(1000+id),nome:String(i.nome).slice(0,80),cat,desc:i.descricao||'',qtd:0,min:Math.max(0,i.minimo|0),un:UNS.includes(i.unidade)?i.unidade:'un',loc:i.localizacao||'A definir',perigo:Math.max(0,Math.min(3,i.nivel_perigo|0)),custo:Math.max(0,+i.custo_unitario||0),lt:Math.max(1,i.prazo_reposicao_dias|0||LT_CAT[cat]||7)};while(S.prods.some(x=>x.sku===p.sku))p.sku+='A';S.prods.push(p);kxOf(p);mov(p,Math.max(0,i.quantidade|0),'Cadastro (saldo inicial)');done(`Cadastrou o produto ${p.nome} (${p.sku})`);return{ok:true,sku:p.sku}}},
+{name:'ajustar_estoque',description:'Entrada (quantidade positiva) ou saída (negativa) de um produto pelo SKU. Fica registrada no histórico.',inputSchema:{type:'object',required:['sku','quantidade'],properties:{sku:{type:'string'},quantidade:{type:'integer'},motivo:{type:'string'}}},
+ execute:({sku,quantidade,motivo})=>{deny('ajustarEstoque');const p=bySku(sku);if(!p)throw new Error('SKU não encontrado');if(p.qtd+quantidade<0)throw new Error(`Saldo insuficiente: ${p.qtd} ${p.un}`);mov(p,quantidade,motivo||(quantidade>0?'Entrada (assistente)':'Saída (assistente)'));done(`${quantidade>0?'Entrada':'Saída'} de ${Math.abs(quantidade)} ${p.un} em ${p.nome}`);return{ok:true,nova_quantidade:p.qtd}}},
 {name:'listar_entregas',description:'Lista entregas. status opcional: pendente|andamento|atrasada|entregue|cancelada.',inputSchema:{type:'object',properties:{status:{type:'string'}}},
- execute:({status}={})=>S.dels.filter(d=>!status||dst(d)===status).slice(-40).map(d=>({codigo:d.cod,status:dst(d),origem:d.o.nome,destino:d.d.nome,motorista:drv(d.mot)?.nome,prazo:d.prazo,distancia_km:Math.round(km(d.o,d.d)*1.3),itens:d.itens.map(i=>`${i.q} ${prod(i.pid)?.un} ${prod(i.pid)?.nome}`)}))},
+ execute:({status}={})=>S.dels.filter(d=>!status||dst(d)===status).slice(-40).map(d=>{const r=rInfo(d);return{codigo:d.cod,status:dst(d),origem:d.o.nome,paradas:stops(d).map(p=>p.nome),motorista:drv(d.mot)?.nome,prazo:d.prazo,distancia_km:Math.round(r.k),economia_km:Math.round(r.eco),itens:d.itens.map(i=>`${i.q} ${prod(i.pid)?.un} ${prod(i.pid)?.nome}`)}})},
 {name:'localizar_cidade',description:'Coordenadas de uma cidade da base do app. Se não encontrar, use coordenadas aproximadas que você conhece.',inputSchema:{type:'object',required:['nome'],properties:{nome:{type:'string'}}},
  execute:({nome})=>{const n=String(nome).toLowerCase();const c=CITIES.find(c=>c[0].toLowerCase()===n)||CITIES.find(c=>c[0].toLowerCase().includes(n)||n.includes(c[0].toLowerCase()));return c?{cidade:c[0],lat:c[1],lon:c[2]}:{encontrado:false}}},
-{name:'criar_entrega',description:'Cria uma entrega/rota. Desconta os produtos do estoque. Origem: nome de um CD da lista ou coordenadas.',inputSchema:{type:'object',required:['destino_nome','destino_lat','destino_lon','itens'],properties:{origem_cd:{type:'string'},origem_lat:{type:'number'},origem_lon:{type:'number'},destino_nome:{type:'string'},destino_lat:{type:'number'},destino_lon:{type:'number'},motorista:{type:'string'},prazo:{type:'string',description:'AAAA-MM-DD'},itens:{type:'array',items:{type:'object',required:['sku','quantidade'],properties:{sku:{type:'string'},quantidade:{type:'integer',minimum:1}}}}}},
+{name:'criar_entrega',description:'Cria uma entrega/rota com uma ou várias paradas. Com várias paradas, o app calcula a ordem otimizada (menor distância). Desconta os produtos do estoque. Origem: nome de um CD da lista ou coordenadas.',inputSchema:{type:'object',required:['itens'],properties:{origem_cd:{type:'string'},origem_lat:{type:'number'},origem_lon:{type:'number'},destino_nome:{type:'string'},destino_lat:{type:'number'},destino_lon:{type:'number'},paradas:{type:'array',description:'Use para rotas com várias paradas.',items:{type:'object',required:['nome','lat','lon'],properties:{nome:{type:'string'},lat:{type:'number'},lon:{type:'number'}}}},retorno_ao_cd:{type:'boolean'},motorista:{type:'string'},prazo:{type:'string',description:'AAAA-MM-DD'},itens:{type:'array',items:{type:'object',required:['sku','quantidade'],properties:{sku:{type:'string'},quantidade:{type:'integer',minimum:1}}}}}},
  execute:i=>{deny('criarEntrega');let o=findCD(i.origem_cd);if(!o&&Number.isFinite(i.origem_lat))o={nome:i.origem_cd||'Origem informada',lat:i.origem_lat,lon:i.origem_lon};o=o||DEPOTS[0];
-  if(!Number.isFinite(i.destino_lat)||!Number.isFinite(i.destino_lon)||Math.abs(i.destino_lat)>85)throw new Error('Coordenadas de destino inválidas');
+  let ps=(i.paradas||[]).filter(p=>Number.isFinite(+p.lat)&&Number.isFinite(+p.lon)&&Math.abs(p.lat)<=85).map(p=>({nome:String(p.nome||'Parada').slice(0,90),lat:+p.lat,lon:+p.lon}));
+  if(!ps.length){if(!Number.isFinite(i.destino_lat)||!Number.isFinite(i.destino_lon)||Math.abs(i.destino_lat)>85)throw new Error('Informe o destino ou as paradas com coordenadas válidas');ps=[{nome:String(i.destino_nome||'Destino').slice(0,90),lat:+i.destino_lat,lon:+i.destino_lon}]}
   const tot={};for(const it of i.itens||[]){const p=bySku(it.sku);if(!p)throw new Error(`Produto ${it.sku} não encontrado`);tot[p.id]=(tot[p.id]||0)+Math.max(1,it.quantidade|0)}
   if(!Object.keys(tot).length)throw new Error('Informe ao menos um produto');
   for(const k in tot){const p=prod(+k);if(tot[k]>p.qtd)throw new Error(`Saldo insuficiente de ${p.nome}: ${p.qtd} ${p.un}`)}
-  for(const k in tot)prod(+k).qtd-=tot[k];
-  const dv=findDrv(i.motorista)||DRIVERS[S.dels.length%DRIVERS.length],id=1+Math.max(0,...S.dels.map(d=>d.id));
+  const dv=findDrv(i.motorista)||DRIVERS[S.dels.length%DRIVERS.length],id=1+Math.max(0,...S.dels.map(d=>d.id)),cod='ENT-'+String(id).padStart(4,'0');
+  for(const k in tot)mov(prod(+k),-tot[k],'Expedição '+cod);
+  const ret=i.retorno_ao_cd??ps.length>1,opt=optRoute(o,ps,ret);
   const pz=/^\d{4}-\d{2}-\d{2}$/.test(i.prazo||'')&&i.prazo>=hoje()?i.prazo:addD(2);
-  const d={id,cod:'ENT-'+String(id).padStart(4,'0'),o:{nome:o.nome,lat:o.lat,lon:o.lon},d:{nome:String(i.destino_nome).slice(0,90),lat:+i.destino_lat,lon:+i.destino_lon},mot:dv.id,itens:Object.entries(tot).map(([pid,q])=>({pid:+pid,q})),prazo:pz,status:'pendente',criado:Date.now()};
-  S.dels.push(d);done(`Criou a entrega ${d.cod} para ${d.d.nome}`);return{ok:true,codigo:d.cod,motorista:dv.nome,prazo:pz,rota:rota(d.o,d.d).txt}}},
+  const d={id,cod,o:{nome:o.nome,lat:o.lat,lon:o.lon},d:{...opt[opt.length-1]},ps:opt,psIn:ps,ret,mot:dv.id,itens:Object.entries(tot).map(([pid,q])=>({pid:+pid,q})),prazo:pz,status:'pendente',criado:Date.now()};
+  S.dels.push(d);done(`Criou a entrega ${d.cod} com ${opt.length} parada${opt.length>1?'s':''}`);const r=rInfo(d);return{ok:true,codigo:d.cod,motorista:dv.nome,prazo:pz,ordem_otimizada:opt.map(p=>p.nome),rota:r.txt,custo_estimado:Math.round(r.custo),economia_km:Math.round(r.eco)}}},
 {name:'atualizar_entrega',description:'Muda o status de uma entrega: andamento (iniciar rota), entregue ou cancelada.',inputSchema:{type:'object',required:['codigo','status'],properties:{codigo:{type:'string'},status:{type:'string',enum:['andamento','entregue','cancelada']}}},
- execute:({codigo,status})=>{deny('atualizarEntrega');const d=S.dels.find(x=>x.cod.toLowerCase()===String(codigo).toLowerCase());if(!d)throw new Error('Entrega não encontrada');if(status==='cancelada'&&d.status!=='cancelada')d.itens.forEach(i=>{const p=prod(i.pid);if(p)p.qtd+=i.q});d.status=status;done(`Atualizou ${d.cod} para ${DST[status][0]}`);return{ok:true}}}];
+ execute:({codigo,status})=>{deny('atualizarEntrega');const d=S.dels.find(x=>x.cod.toLowerCase()===String(codigo).toLowerCase());if(!d)throw new Error('Entrega não encontrada');if(status==='cancelada'&&d.status!=='cancelada')d.itens.forEach(i=>mov(prod(i.pid),i.q,'Estorno '+d.cod));d.status=status;done(`Atualizou ${d.cod} para ${DST[status][0]}`);return{ok:true}}}];
 const SYS=()=>{const u=me();return`Você é a Nova IA, assistente do Nova Fluxo, app de gestão logística (estoque e entregas) apresentado num TCC de Logística. Responda em português do Brasil, curto e prático, sem tabelas largas.
 Hoje: ${brD(hoje())} (${hoje()}). Usuário: ${u.nome}, ${u.cargo}. Permissões: ${u.p.map(k=>PERMS.find(x=>x[0]===k)[1]).join('; ')}.
 Use as ferramentas para consultar e alterar dados; nunca invente quantidades ou códigos. Se faltar permissão, diga que o cargo não permite.
 CDs (origens): ${DEPOTS.map(d=>`${d.nome} (${d.lat}, ${d.lon})`).join('; ')}.
 Motoristas: ${DRIVERS.map(d=>`${d.nome} – ${d.veic} ${d.placa}`).join('; ')}.
 Categorias: ${CATS.join(', ')}. Unidades: ${UNS.join(', ')}. Perigo: 0 Nenhum, 1 Baixo, 2 Médio, 3 Alto (inflamáveis/corrosivos = 3).
-Para criar rota: descubra coordenadas do destino (localizar_cidade ou seu conhecimento de coordenadas aproximadas) e os SKUs (buscar_produtos). Escolha o CD mais próximo se a origem não for dita. Se faltarem produtos ou quantidades, pergunte. Se faltar motorista ou prazo, escolha e informe. Depois de criar, diga código, distância e tempo estimado.
-Para cadastrar produto sem localização, sugira uma no padrão "Rua X · Prat. NN · Nív. N". Pode dar dicas de logística (ponto de pedido, estoque de segurança, curva ABC, roteirização) usando os dados reais.`};
+Rotas podem ter várias paradas (use o campo paradas): o app calcula a ordem de menor distância e a economia. Para criar rota: descubra coordenadas do destino (localizar_cidade ou seu conhecimento de coordenadas aproximadas) e os SKUs (buscar_produtos). Escolha o CD mais próximo se a origem não for dita. Se faltarem produtos ou quantidades, pergunte. Se faltar motorista ou prazo, escolha e informe. Depois de criar, diga código, distância e tempo estimado.
+Para cadastrar produto sem localização, sugira uma no padrão "Rua X · Prat. NN · Nív. N". Pode dar dicas de logística usando os dados reais: buscar_produtos traz consumo médio, estoque de segurança (Z=1,65, 95%), ponto de pedido, cobertura e sugestão de compra calculados pelo histórico de 30 dias; curva_abc traz a classificação ABC pelo valor consumido; historico_produto traz o kardex. Custo por km usado nas rotas: R$ 3,20.`};
 /* ---------- Nova IA: assistente próprio do app (funciona offline, sem Claude) ---------- */
 const NX=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const STOPW=new Set('de do da dos das o a os as e com para pra um uma no na nos nas em ao aos por que me crie criar cria cadastre cadastrar adicione adicionar registre novo nova produto produtos rota entrega quero preciso faca fazer favor unidade unidades un cx caixa caixas fardo fardos kg quilo quilos l litro litros pallet pallets palete paletes pacote pacotes'.split(' '));['pallet','pallets','palete','paletes'].forEach(w=>STOPW.delete(w));
@@ -752,23 +936,32 @@ const iaCard=(html,onOk,okLbl='Confirmar')=>{const d=aiAdd('msg a','',html+`<div
   d.querySelector('[data-ok]').onclick=()=>{d.querySelectorAll('button').forEach(b=>b.disabled=true);iaPend=null;aiActs=[];try{const r=onOk();aiActs.forEach(a=>aiAdd('act','✓ '+a));if(r)iaSay(r)}catch(e){aiAdd('act no','✕ '+e.message)}};
   d.querySelector('[data-no]').onclick=()=>{d.querySelectorAll('button').forEach(b=>b.disabled=true);iaPend=null;iaSay('Tudo bem, cancelei.')}};
 
+const findCities=t=>{const n=' '+NX(t).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ')+' ',taken=[],out=[];
+  for(const c of ALLC()){const w=' '+NX(c[0])+' ';let i=n.indexOf(w);while(i>=0){const a=i,b=i+w.length;if(!taken.some(([x,y])=>a+1<y-1&&b-1>x+1)){taken.push([a,b]);out.push([a,c])}i=n.indexOf(w,i+1)}}
+  return out.sort((x,y)=>x[0]-y[0]).map(x=>x[1])};
 function iaRota(text,prev){
   const d=prev||{};const n=NX(text);
   const cut=n.search(/\s(para|pra|ate|destino)\s/);
   const head=cut>=0?n.slice(0,cut):'',tail=cut>=0?n.slice(cut):n;
   if(!d.o){const dp=findDepot(head);if(dp)d.o=dp}
-  if(!d.d){const co=parseCoords(text);const c=findCity(tail.replace(/\scom\s.*$/,''))||(!head?null:findCity(tail));
-    if(co)d.d={nome:(c?c[0]:'Destino por coordenadas'),...co};else if(c)d.d={nome:c[0],lat:c[1],lon:c[2]};
-    const nm=String(text).match(/(?:cliente|loja|empresa|mercado|supermercado|hospital|escola)\s+[^,.;]+?(?=\s+(?:em|no|na|com|para)\s|[,.;]|$)/i);if(d.d&&nm&&!d.named){d.d.nome=nm[0].trim()+(c?' – '+c[0]:'');d.named=true}}
+  if(!d.ps){const co=parseCoords(text),cs=findCities(tail.replace(/\scom\s.*$/,'')).filter(c=>!d.o||NX(c[0])!==NX(d.o.nome.split(' ')[1]||''));
+    if(co){const c=cs[0];d.ps=[{nome:(c?c[0]:'Destino por coordenadas'),...co}]}
+    else if(cs.length)d.ps=cs.map(c=>({nome:c[0],lat:c[1],lon:c[2]}));
+    const nm=String(text).match(/(?:cliente|loja|empresa|mercado|supermercado|hospital|escola)\s+[^,.;]+?(?=\s+(?:em|no|na|com|para)\s|[,.;]|$)/i);if(d.ps&&d.ps.length===1&&nm&&!d.named){d.ps[0].nome=nm[0].trim()+(cs[0]?' – '+cs[0][0]:'');d.named=true}}
   if(!d.itens||!d.itens.length){const w=n.indexOf(' com ');const it=parseItems(w>=0?n.slice(w+5):n);if(it.length)d.itens=it}
   const dr=findDriver(text);if(dr)d.mot=dr;const pz=parseDate(text);if(pz)d.prazo=pz;
-  if(!d.d){iaPend={k:'rota',d};return iaSay('Para onde vai a entrega? Diga a <b>cidade</b> (ex.: Sobral, Recife) ou as <b>coordenadas</b> (ex.: -3.68, -40.34).')}
-  if(!d.itens){iaPend={k:'rota',d};return iaSay(`Destino: <b>${esc(d.d.nome)}</b>. Quais <b>produtos e quantidades</b>? Ex.: "20 arroz e 10 água mineral".`)}
-  d.o=d.o||nearestDepot(d.d);d.mot=d.mot||freeDriver();d.prazo=d.prazo||addD(2);
-  const r=rota(d.o,d.d),falta=d.itens.filter(i=>i.q>i.p.qtd);
-  iaCard(`<b>Nova entrega</b><br>Origem: ${esc(d.o.nome)}<br>Destino: ${esc(d.d.nome)} (${d.d.lat.toFixed(4)}, ${d.d.lon.toFixed(4)})<br>Rota: ${esc(r.txt)}<br>Motorista: ${esc(d.mot.nome)} · ${esc(d.mot.veic)}<br>Prazo: ${brD(d.prazo)}<br>Produtos:<br>${d.itens.map(i=>`• ${fmt(i.q)} ${esc(i.p.un)} ${esc(i.p.nome)}${i.q>i.p.qtd?` <b style="color:var(--bad)">(saldo ${fmt(i.p.qtd)})</b>`:''}`).join('<br>')}${falta.length?'<br><small style="color:var(--bad)">Há produtos sem saldo suficiente.</small>':''}`,
-    ()=>{const res=TOOLS.find(t=>t.name==='criar_entrega').execute({origem_cd:d.o.nome,origem_lat:d.o.lat,origem_lon:d.o.lon,destino_nome:d.d.nome,destino_lat:d.d.lat,destino_lon:d.d.lon,motorista:d.mot.id,prazo:d.prazo,itens:d.itens.map(i=>({sku:i.p.sku,quantidade:i.q}))});return `Entrega <b>${esc(res.codigo)}</b> criada. Ela já aparece em Entregas e no mapa do Dashboard.`},'Criar entrega');
+  if(!d.ps){iaPend={k:'rota',d};return iaSay('Para onde vai a entrega? Diga uma ou mais <b>cidades</b> (ex.: "Sobral, Itapipoca e Caucaia") ou as <b>coordenadas</b> (ex.: -3.68, -40.34).')}
+  if(!d.itens){iaPend={k:'rota',d};return iaSay(`Paradas: <b>${d.ps.map(p=>esc(p.nome)).join(', ')}</b>. Quais <b>produtos e quantidades</b>? Ex.: "20 arroz e 10 água mineral".`)}
+  d.o=d.o||nearestDepot(d.ps[0]);d.mot=d.mot||freeDriver();d.prazo=d.prazo||addD(2);
+  const ret=d.ps.length>1,opt=optRoute(d.o,d.ps,ret),k=pathKm(d.o,opt,ret),k0=pathKm(d.o,d.ps,ret),falta=d.itens.filter(i=>i.q>i.p.qtd);
+  iaCard(`<b>Nova entrega</b><br>Origem: ${esc(d.o.nome)}<br>${opt.length>1?`Paradas na ordem otimizada:<br>${opt.map((p,i)=>`${i+1}. ${esc(p.nome)}`).join('<br>')}<br>Retorno ao CD no fim`:`Destino: ${esc(opt[0].nome)} (${opt[0].lat.toFixed(4)}, ${opt[0].lon.toFixed(4)})`}<br>Rota: ${fmt(Math.round(k))} km · ${durTxt(k)} · ${brl(k*CUSTO_KM)}${opt.length>1&&k0-k>.5?`<br><b style="color:var(--ok)">Economia: ${fmt(Math.round(k0-k))} km (${brl((k0-k)*CUSTO_KM)}) em relação à ordem que você falou</b>`:''}<br>Motorista: ${esc(d.mot.nome)} · ${esc(d.mot.veic)}<br>Prazo: ${brD(d.prazo)}<br>Produtos:<br>${d.itens.map(i=>`• ${fmt(i.q)} ${esc(i.p.un)} ${esc(i.p.nome)}${i.q>i.p.qtd?` <b style="color:var(--bad)">(saldo ${fmt(i.p.qtd)})</b>`:''}`).join('<br>')}${falta.length?'<br><small style="color:var(--bad)">Há produtos sem saldo suficiente.</small>':''}`,
+    ()=>{const res=TOOLS.find(t=>t.name==='criar_entrega').execute({origem_cd:d.o.nome,origem_lat:d.o.lat,origem_lon:d.o.lon,paradas:d.ps,retorno_ao_cd:ret,motorista:d.mot.id,prazo:d.prazo,itens:d.itens.map(i=>({sku:i.p.sku,quantidade:i.q}))});return `Entrega <b>${esc(res.codigo)}</b> criada${opt.length>1?` com ${opt.length} paradas`:''}. Ela já aparece em Entregas e no mapa do Dashboard.`},'Criar entrega');
 }
+function iaABC(){const A=abc(),g=c=>A.rows.filter(r=>r.cl===c),sh=c=>g(c).reduce((s,r)=>s+r.v,0)/A.T*100;
+  return iaSay(`<b>Curva ABC</b> (valor consumido em 30 dias: ${brl(A.T)})<br>${['A','B','C'].map(c=>`• <b>Classe ${c}</b>: ${g(c).length} itens, ${fmt(Math.round(sh(c)))}% do valor${c!=='C'?' – '+g(c).slice(0,4).map(r=>esc(r.p.nome)).join(', ')+(g(c).length>4?'…':''):''}`).join('<br>')}<br>Valor em estoque hoje: <b>${brl(A.est)}</b><br><br>Itens A pedem controle mais rigoroso e inventário frequente. O gráfico completo está no Dashboard → Curva ABC.`)}
+function iaRepProd(p){const a=anal(p),un=esc(p.un);
+  if(a.dm<=0)return iaSay(`<b>${esc(p.nome)}</b> ainda não tem saídas registradas nos últimos 30 dias, então não dá para calcular o ponto de pedido.`);
+  return iaSay(`<b>${esc(p.nome)}</b> (classe ${CLS[p.id]||'C'})<br>• Consumo médio: ${fmt1(a.dm)} ${un}/dia (desvio ${fmt1(a.sd)})<br>• Prazo de reposição: ${a.L} dias<br>• Estoque de segurança: ${fmt(a.es)} ${un} = 1,65 × ${fmt1(a.sd)} × √${a.L}<br>• <b>Ponto de pedido: ${fmt(a.pp)} ${un}</b> = ${fmt1(a.dm)} × ${a.L} + ${fmt(a.es)}<br>• Saldo atual: ${fmt(p.qtd)} ${un} · cobertura de ${cobTxt(a)}<br>${a.sug?`<b style="color:var(--bad)">Está no ponto de pedido: compre ${fmt(a.sug)} ${un}</b> (repõe até ${fmt(a.emax)}).`:`Ainda não precisa comprar: faltam ${fmt(p.qtd-a.pp)} ${un} para chegar ao ponto de pedido.`}`)}
 function iaProduto(text,prev){
   const d=prev||{};const n=NX(text);
   const m=n.match(/(\d+)\s*(caixas?|cx|unidades?|un|kg|quilos?|litros?|l|fardos?|pallets?|paletes?|pacotes?|rolos?|latas?|galoes?)?\s*(?:de\s+)?(.+?)(?=\s+(?:na|no|em|com|categoria|minimo|perigo|local)\s|[,.;]|$)/);
@@ -799,8 +992,8 @@ const DICAS={
  'cross docking':'<b>Cross docking</b>: a mercadoria chega ao CD e já sai para o destino, sem ser armazenada, o que reduz tempo e custo de estocagem.',
  'giro de estoque':'<b>Giro de estoque</b> = custo das vendas ÷ estoque médio. Indica quantas vezes o estoque se renova no período; giro alto significa menos capital parado.'};
 function iaResumo(){const a=S.dels.filter(d=>d.status==='pendente'||d.status==='andamento');return iaSay(`<b>Resumo de ${brD(hoje())}</b><br>• ${S.prods.length} SKUs, ${fmt(S.prods.reduce((s,p)=>s+p.qtd,0))} unidades<br>• ${S.prods.filter(p=>pst(p)==='baixo').length} com estoque baixo e ${S.prods.filter(p=>pst(p)==='crit').length} críticos<br>• ${a.length} entregas ativas, ${S.dels.filter(d=>d.status==='andamento').length} em rota e <b>${a.filter(late).length} atrasadas</b>`)}
-function iaRepor(){const l=S.prods.filter(p=>pst(p)!=='ok').sort((a,b)=>a.qtd/a.min-b.qtd/b.min);if(!l.length)return iaSay('Nenhum produto abaixo do mínimo. Estoque saudável!');
-  return iaSay(`<b>${l.length} produtos precisam de reposição</b> (sugestão: repor até 2× o mínimo)<br>${l.map(p=>`• ${esc(p.nome)}: ${fmt(p.qtd)} de mín. ${fmt(p.min)} → pedir <b>${fmt(Math.max(0,2*p.min-p.qtd))} ${esc(p.un)}</b>${pst(p)==='crit'?' (crítico)':''}`).join('<br>')}`)}
+function iaRepor(){const l=S.prods.filter(p=>pst(p)!=='ok'||belowPP(p)).sort((a,b)=>a.qtd/Math.max(1,anal(a).pp||a.min)-b.qtd/Math.max(1,anal(b).pp||b.min));if(!l.length)return iaSay('Nenhum produto no ponto de pedido ou abaixo do mínimo. Estoque saudável!');
+  return iaSay(`<b>${l.length} produtos precisam de reposição</b> (pelo ponto de pedido calculado com o consumo dos últimos 30 dias)<br>${l.map(p=>{const a=anal(p),q=a.sug||Math.max(0,2*p.min-p.qtd);return`• ${esc(p.nome)} (${CLS[p.id]||'C'}): ${fmt(p.qtd)} ${esc(p.un)}, PP ${fmt(a.pp)} → comprar <b>${fmt(q)} ${esc(p.un)}</b>${pst(p)==='crit'?' (crítico)':''}`}).join('<br>')}`)}
 function iaEntregas(f){const l=S.dels.filter(d=>f==='atrasada'?late(d):f?d.status===f:(d.status==='pendente'||d.status==='andamento'));const nome={atrasada:'atrasadas',andamento:'em andamento',pendente:'pendentes',entregue:'entregues'}[f]||'ativas';
   if(!l.length)return iaSay(`Nenhuma entrega ${nome}.`);
   return iaSay(`<b>${l.length} entregas ${nome}</b><br>${l.map(d=>`• ${esc(d.cod)} → ${esc(d.d.nome)} · ${esc(drv(d.mot)?.nome||'')} · prazo ${brD(d.prazo)}`).join('<br>')}${f==='atrasada'?'<br><br>Sugestão: priorize essas rotas, avise os clientes do novo horário e, se preciso, troque por um motorista com menos entregas ativas.':''}`)}
@@ -809,11 +1002,14 @@ function localAI(text){
   const n=NX(text);
   if(iaPend){const p=iaPend;iaPend=null;if(/^(cancel|nao|deixa|esquece)/.test(n))return iaSay('Tudo bem, cancelei.');if(p.k==='rota')return iaRota(text,p.d);if(p.k==='prod')return iaProduto(text,p.d)}
   if(/^(oi|ola|bom dia|boa tarde|boa noite|e ai|opa)\b/.test(n)&&n.length<25)return iaSay(`Olá, ${esc(me().nome.split(' ')[0])}! Sou a <b>Nova IA</b>. Posso criar rotas, cadastrar produtos, dar entrada e saída no estoque, atualizar entregas e explicar conceitos de logística.`);
-  if(/ajuda|o que (voce|vc) (faz|sabe)|comandos|como (te )?usar/.test(n))return iaSay('Exemplos do que posso fazer:<br>• "Crie uma rota do CD Maracanaú para Sobral com 20 arroz e 10 água mineral"<br>• "Cadastre 100 caixas de luvas nitrílicas na Rua C"<br>• "Entrada de 50 fardos de feijão" / "Saída de 5 soda cáustica"<br>• "Marque ENT-0003 como entregue"<br>• "Quais produtos preciso repor?" · "Entregas atrasadas" · "Resumo"<br>• "Onde fica o álcool 70%?" · "Distância de Fortaleza para Recife"<br>• "O que é ponto de pedido?"');
+  if(/ajuda|o que (voce|vc) (faz|sabe)|comandos|como (te )?usar/.test(n))return iaSay('Exemplos do que posso fazer:<br>• "Crie uma rota do CD Maracanaú para Sobral com 20 arroz e 10 água mineral"<br>• "Cadastre 100 caixas de luvas nitrílicas na Rua C"<br>• "Entrada de 50 fardos de feijão" / "Saída de 5 soda cáustica"<br>• "Marque ENT-0003 como entregue"<br>• "Crie uma rota para Sobral, Itapipoca e Caucaia com 10 arroz" (várias paradas, ordem otimizada)<br>• "Quais produtos preciso repor?" · "Ponto de pedido do arroz" · "Curva ABC" · "Valor do estoque"<br>• "Entregas atrasadas" · "Resumo"<br>• "Onde fica o álcool 70%?" · "Distância de Fortaleza para Recife"<br>• "O que é ponto de pedido?"');
   const cod=n.match(/ent-?\s*0*(\d{1,5})/);
   if(cod&&/entregue|conclu|finaliz|chegou|inici|saiu|em rota|andamento|cancel/.test(n)){const st=/cancel/.test(n)?'cancelada':/entregue|conclu|finaliz|chegou/.test(n)?'entregue':'andamento';const c='ENT-'+String(+cod[1]).padStart(4,'0');const d=S.dels.find(x=>x.cod===c);if(!d)return iaSay(`Não encontrei a entrega ${c}.`);
     return iaCard(`<b>Atualizar ${esc(c)}</b><br>${esc(d.d.nome)}<br>${DST[dst(d)][0]} → <b>${DST[st][0]}</b>`,()=>{TOOLS.find(t=>t.name==='atualizar_entrega').execute({codigo:c,status:st});return `${esc(c)} agora está como ${DST[st][0].toLowerCase()}.`})}
-  if(cod){const c='ENT-'+String(+cod[1]).padStart(4,'0'),d=S.dels.find(x=>x.cod===c);if(d)return iaSay(`<b>${esc(d.cod)}</b> · ${DST[dst(d)][0]}<br>${esc(d.o.nome)} → ${esc(d.d.nome)}<br>${esc(rota(d.o,d.d).txt)}<br>Motorista: ${esc(drv(d.mot)?.nome||'')} · prazo ${brD(d.prazo)}<br>${d.itens.map(i=>`• ${fmt(i.q)} ${esc(prod(i.pid)?.un||'')} ${esc(prod(i.pid)?.nome||'')}`).join('<br>')}`)}
+  if(cod){const c='ENT-'+String(+cod[1]).padStart(4,'0'),d=S.dels.find(x=>x.cod===c);if(d)return iaSay(`<b>${esc(d.cod)}</b> · ${DST[dst(d)][0]}<br>${esc(d.o.nome)} → ${esc(d.d.nome)}<br>${stops(d).length>1?'Paradas: '+stops(d).map((p,i)=>(i+1)+'. '+esc(p.nome)).join(', ')+'<br>':''}${esc(rInfo(d).txt)}<br>Motorista: ${esc(drv(d.mot)?.nome||'')} · prazo ${brD(d.prazo)}<br>${d.itens.map(i=>`• ${fmt(i.q)} ${esc(prod(i.pid)?.un||'')} ${esc(prod(i.pid)?.nome||'')}`).join('<br>')}`)}
+  if(/curva abc|classe a\b|classificacao abc|\babc\b/.test(n))return iaABC();
+  if(/valor (do|em|de) estoque|quanto vale o estoque|valor total/.test(n)){const A=abc();return iaSay(`Valor em estoque hoje: <b>${brl(A.est)}</b> (saldo × custo unitário de ${S.prods.length} produtos). Consumo dos últimos 30 dias: ${brl(A.T)}.`)}
+  if(/ponto de pedido|estoque de seguranca|quando (devo )?comprar|quanto (devo )?comprar|consumo|cobertura|quanto tempo dura|historico|kardex/.test(n)){const pr=matchProd(n.replace(/ponto de pedido|estoque de seguranca|quando|quanto|devo|comprar|consumo|cobertura|tempo|dura|historico|kardex|medio/g,' '));if(pr)return iaRepProd(pr)}
   for(const k in DICAS)if(n.includes(k)||(k==='fifo'&&/peps|fefo|pvps/.test(n))||(k==='roteirizacao'&&/roteiriz/.test(n)))return iaSay(DICAS[k]);
   if(/distancia|quantos km|quanto tempo|tempo de viagem/.test(n)){const p=n.split(/\s(?:para|pra|ate|e)\s/);const ca=findCity(p[0]);const a=ca?{nome:ca[0],lat:ca[1],lon:ca[2]}:findDepot(p[0]);const b=p[1]&&findCity(p.slice(1).join(' '));
     if(a&&b)return iaSay(`<b>${esc(a.nome)} → ${esc(b[0])}</b><br>${esc(rota(a,{lat:b[1],lon:b[2]}).txt)}<br><small>Estimativa: linha reta × 1,3 e média de 55 km/h.</small>`);return iaSay('Diga as duas cidades. Ex.: "distância de Fortaleza para Recife".')}
