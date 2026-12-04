@@ -228,6 +228,25 @@ body:has(#login:not([hidden])){background:#04070d}
 @media(max-width:600px){.lg-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.lg-stats div{padding:9px 10px}.lg-stats b{font-size:20px}.lg-stats small{font-size:12px;line-height:1.3;display:block}.lg-cards{grid-template-columns:minmax(0,1fr)}.lg-feats{grid-template-columns:minmax(0,1fr)}.lg-secure small{display:none}.lg-secure{padding:7px 10px}.lg-brand b{font-size:17px}.lg-mark{width:44px;height:44px}.lg-mark img{width:38px}.lg-art{aspect-ratio:4/3;border-radius:16px}.lg-art img{object-position:50% 60%}.lg-copy p{font-size:16px}}
 @media(max-width:380px){.lg-secure span{display:none}}
 @media(prefers-reduced-motion:reduce){#login *,#login *::before,#login *::after{animation:none!important;transition:none!important}.lgc:hover,.lgc.sel{transform:none}}
+.est-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.est-actions{display:flex;gap:8px;flex-wrap:wrap}
+.est-h{font-size:13px;font-weight:700;color:var(--mut);margin:18px 0 8px}
+.catg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.catb{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border-radius:14px;border:1.5px solid var(--ln);background:var(--bg);text-align:left;min-height:44px;transition:border-color .15s,background .15s}
+.catb:hover{border-color:color-mix(in srgb,var(--pri) 50%,var(--ln))}
+.catb[aria-pressed=true]{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 10%,var(--bg))}
+.cic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--sf);color:var(--pri2)}
+.catb[aria-pressed=true] .cic{background:var(--pri);color:#fff}
+.ct{display:flex;flex-direction:column;min-width:0}.cn{font-weight:700;font-size:15px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cc{font-size:13px;color:var(--mut)}
+.calert{position:absolute;top:10px;right:10px;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:rgb(212 42 58/.14);color:var(--bad);font-size:12px;font-weight:700;display:grid;place-items:center}
+.fbar{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:end;background:var(--sf);border-radius:14px;padding:12px}
+.fbar .f{font-size:13px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;gap:5px}
+.fbar .in{background:var(--bg)}
+.fbar .seg{background:var(--bg);border:1px solid var(--ln)}
+.rhead{display:flex;align-items:center;gap:10px;margin:14px 0 8px;font-size:15px;color:var(--mut);flex-wrap:wrap}.rhead b{color:var(--ink)}
+@media(max-width:1000px){.catg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.est-top{grid-template-columns:minmax(0,1fr)}.est-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.est-actions .btn{justify-content:center;white-space:nowrap}.est-actions #bnew{grid-column:1/-1;order:-1}.fbar{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}.fbar>div.f{grid-column:1/-1;order:3}}
+@media(max-width:480px){.catg{grid-template-columns:repeat(2,minmax(0,1fr))}.catb{flex-direction:row;align-items:center;gap:10px;padding:10px 12px}.cic{width:36px;height:36px;flex:none}.cn{font-size:14.5px}.cc{font-size:12.5px}.calert{top:8px;right:8px;min-width:19px;height:19px;font-size:11.5px}}
 .tiles-on .land,.tiles-on .land2,.tiles-on .st{fill:none}.tiles-on .stn{display:none}
 .grat{stroke:light-dark(#9dbbdc,#22304a);stroke-width:.6}
 .city circle{fill:var(--ink)}.city text{font-size:11.5px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;font-weight:600}
@@ -623,7 +642,7 @@ $('#users').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if
 
 /* ---------- navegação ---------- */
 const TABS=[['dashboard','Dashboard','dash'],['estoque','Estoque','box'],['entregas','Entregas','truck'],['perfil','Perfil','user']];
-let cur='dashboard',F={q:'',cat:'Todas',st:'todos',dcat:'todas'};
+let cur='dashboard',F={q:'',cat:'Todas',st:'todos',dcat:'todas',abc:'todas',ord:'nome'};
 const go=t=>{if(!TABS.some(x=>x[0]===t))t='dashboard';if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);cur=t;render()};
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){window.scrollTo(0,0);go(b.dataset.t)}});
@@ -735,7 +754,7 @@ function vDash(){
   m.fit(ativas.flatMap(d=>[d.o,...stops(d)]));
   bindLists();
   $('#babc').onclick=mABC;
-  $('#view').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='estoque'){F.st=b.dataset.ar;F.cat='Todas';F.q=''}else F.dcat=b.dataset.ar;go(b.dataset.go)});
+  $('#view').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='estoque'){F.st=b.dataset.ar;F.cat='Todas';F.q='';F.abc='todas'}else F.dcat=b.dataset.ar;go(b.dataset.go)});
 }
 const dng=n=>`<span class="danger" title="Perigo: ${DNG[n][0]}">${[0,1,2].map(i=>`<i style="${i<n?'background:'+DNG[n][1]:''}"></i>`).join('')}</span>`;
 const itemP=p=>{const s=PST[pst(p)],pc=Math.min(100,p.qtd/Math.max(1,p.min*2)*100);return`<button class="item" data-p="${p.id}"><div class="ico">${ic('box')}</div><div><b>${esc(p.nome)}</b><small>${esc(p.sku)} · ${esc(p.cat)} · ${esc(p.loc)}</small><small style="margin-top:3px"><span class="tag ${s[1]}">${s[0]}</span> ${clsTag(p)} ${belowPP(p)?'<span class="tag t-bad">Repor</span>':''} ${p.perigo?dng(p.perigo)+' <span style="font-size:12.5px">perigo '+DNG[p.perigo][0].toLowerCase()+'</span>':''}</small><div class="bar"><i style="width:${pc}%;background:${s[2]}"></i></div></div><div class="qty"><span class="num">${fmt(p.qtd)}</span><small>${esc(p.un)} · mín ${fmt(p.min)}</small></div></button>`};
@@ -817,27 +836,51 @@ function mABC(){
 const bindLists=()=>{$('#view').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>mProd(+b.dataset.p));$('#view').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>mDel(+b.dataset.d))};
 
 /* ---------- estoque ---------- */
+const CAT_IC={Alimentos:'<path d="M4 10h16l-1.5 9a2 2 0 0 1-2 1.7h-9a2 2 0 0 1-2-1.7z"/><path d="M8 10l3-6M16 10l-3-6"/>',Bebidas:'<path d="M10 2h4v4l2 3v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9l2-3z"/><path d="M8 13h8"/>',Limpeza:'<path d="M9 9h6v12H9z"/><path d="M11 9V5h4l2 2M15 5h3"/>',Químicos:'<path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4A1.5 1.5 0 0 0 19 19l-5-10V3"/><path d="M7.5 15h9"/>',Eletrônicos:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',Embalagens:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',Peças:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>'};
+const ST_OPTS=[['todos','Todas'],['ok','Normais'],['baixo','Estoque baixo'],['crit','Críticos'],['pp','Abaixo do ponto de pedido'],['perigo','Com perigo']];
+const ORD_OPTS=[['nome','Nome (A–Z)'],['urg','Mais urgentes primeiro'],['valor','Maior valor em estoque'],['qtd','Maior quantidade']];
 function vEst(){
+  if(/^[ABC]$/.test(F.st)){F.abc=F.st;F.st='todos'}
+  F.abc??='todas';F.ord??='nome';
   $('#view').innerHTML=`
-  <div class="row"><button class="btn a" id="bscan">${ic('qr',20)} Ler QR Code</button><button class="btn p" id="bnew" ${can('criarProduto')?'':'disabled title="Seu cargo não tem permissão para cadastrar"'}>${ic('plus',20)} Novo produto</button><button class="btn" id="babc2">${ic('dash',20)} Curva ABC</button></div>
-  <div style="position:relative;margin-top:14px"><span style="position:absolute;left:12px;top:11px;color:var(--mut)">${ic('search',22)}</span><input class="in" id="q" type="search" placeholder="Pesquisar por nome, SKU, descrição ou local" style="padding-left:44px" value="${esc(F.q)}"></div>
-  <div class="chips" id="cats" style="margin-top:10px"></div>
-  <div class="chips" id="sts"></div>
-  <div class="list" id="plist" style="margin-top:6px"></div>`;
+  <div class="est-top">
+    <div style="position:relative" class="est-search"><span style="position:absolute;left:12px;top:11px;color:var(--mut)">${ic('search',22)}</span><input class="in" id="q" type="search" placeholder="Pesquisar por nome, SKU, descrição ou local" style="padding-left:44px" value="${esc(F.q)}" aria-label="Pesquisar produtos"></div>
+    <div class="est-actions"><button class="btn a" id="bscan">${ic('qr',20)} Ler QR</button><button class="btn p" id="bnew" ${can('criarProduto')?'':'disabled title="Seu cargo não tem permissão para cadastrar"'}>${ic('plus',20)} Novo produto</button><button class="btn" id="babc2">${ic('dash',20)} Curva ABC</button></div>
+  </div>
+  <div class="est-h">Categorias</div>
+  <div class="catg" id="cats" role="group" aria-label="Categorias"></div>
+  <div class="est-h">Filtros</div>
+  <div class="fbar">
+    <label class="f">Situação<select class="in" id="fst">${ST_OPTS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label>
+    <div class="f">Curva ABC<div class="seg" id="fabc" role="group" aria-label="Curva ABC">${['todas','A','B','C'].map(k=>`<button type="button" data-a="${k}" aria-pressed="${F.abc===k}">${k==='todas'?'Todas':k}</button>`).join('')}</div></div>
+    <label class="f">Ordenar por<select class="in" id="ford">${ORD_OPTS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label>
+  </div>
+  <div class="rhead"><span id="rcount"></span><span class="sp"></span><button class="btn" type="button" id="fclear" hidden>Limpar filtros</button></div>
+  <div class="list" id="plist"></div>`;
+  $('#fst').value=F.st;$('#ford').value=F.ord;
   const draw=()=>{
     const q=F.q.trim().toLowerCase();
     const base=S.prods.filter(p=>!q||[p.nome,p.sku,p.desc,p.loc,p.cat].join(' ').toLowerCase().includes(q));
-    $('#cats').innerHTML=['Todas',...CATS].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${F.cat===c}">${c}<i>${c==='Todas'?base.length:base.filter(p=>p.cat===c).length}</i></button>`).join('');
+    $('#cats').innerHTML=['Todas',...CATS].map(c=>{const ps=c==='Todas'?base:base.filter(p=>p.cat===c),al=ps.filter(p=>pst(p)!=='ok').length;
+      return`<button class="catb" data-c="${c}" aria-pressed="${F.cat===c}"><span class="cic">${c==='Todas'?ic('box',20):`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${CAT_IC[c]||I.box}</svg>`}</span><span class="ct"><span class="cn">${c==='Todas'?'Todas':esc(c)}</span><span class="cc">${ps.length} ${ps.length===1?'item':'itens'}</span></span>${al?`<span class="calert" title="${al} com estoque baixo ou crítico">${al}</span>`:''}</button>`}).join('');
     const b2=base.filter(p=>F.cat==='Todas'||p.cat===F.cat);
-    $('#sts').innerHTML=[['todos','Todos os status'],['baixo','Estoque baixo'],['crit','Críticos'],['ok','Normais'],['pp','Abaixo do ponto de pedido'],['A','Classe A'],['B','Classe B'],['C','Classe C'],['perigo','Com perigo']].map(([k,l])=>`<button class="chip" data-s="${k}" aria-pressed="${F.st===k}">${l}</button>`).join('');
-    const list=b2.filter(p=>F.st==='todos'||(F.st==='perigo'?p.perigo>0:F.st==='pp'?belowPP(p):/^[ABC]$/.test(F.st)?CLS[p.id]===F.st:pst(p)===F.st));
-    $('#plist').innerHTML=list.map(itemP).join('')||`<div class="empty">Nenhum produto encontrado${q?` para “${esc(F.q)}”`:''}.</div>`;
+    let list=b2.filter(p=>(F.st==='todos'||(F.st==='perigo'?p.perigo>0:F.st==='pp'?belowPP(p):pst(p)===F.st))&&(F.abc==='todas'||CLS[p.id]===F.abc));
+    const urg=p=>({crit:0,baixo:1,ok:belowPP(p)?2:3})[pst(p)]+p.qtd/Math.max(1,p.min)/10;
+    list=list.slice().sort(F.ord==='urg'?(a,b)=>urg(a)-urg(b):F.ord==='valor'?(a,b)=>b.qtd*(b.custo||0)-a.qtd*(a.custo||0):F.ord==='qtd'?(a,b)=>b.qtd-a.qtd:(a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+    const act=[F.cat!=='Todas'&&F.cat,F.st!=='todos'&&ST_OPTS.find(o=>o[0]===F.st)[1],F.abc!=='todas'&&'Classe '+F.abc,q&&`“${F.q.trim()}”`].filter(Boolean);
+    $('#rcount').innerHTML=`<b>${list.length}</b> ${list.length===1?'produto':'produtos'}${act.length?' · '+act.map(esc).join(' · '):''}`;
+    $('#fclear').hidden=!act.length;
+    $('#plist').innerHTML=list.map(itemP).join('')||`<div class="empty">Nenhum produto com esses filtros.</div>`;
+    $('#fabc').querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===F.abc));
     bindLists();
   };
   draw();
   $('#q').oninput=e=>{F.q=e.target.value;draw()};
   $('#cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){F.cat=b.dataset.c;draw()}};
-  $('#sts').onclick=e=>{const b=e.target.closest('[data-s]');if(b){F.st=b.dataset.s;draw()}};
+  $('#fst').onchange=e=>{F.st=e.target.value;draw()};
+  $('#ford').onchange=e=>{F.ord=e.target.value;draw()};
+  $('#fabc').onclick=e=>{const b=e.target.closest('[data-a]');if(b){F.abc=b.dataset.a;draw()}};
+  $('#fclear').onclick=()=>{F.cat='Todas';F.st='todos';F.abc='todas';F.q='';$('#q').value='';$('#fst').value='todos';draw()};
   $('#bscan').onclick=mScan;$('#babc2').onclick=mABC;$('#bnew').onclick=()=>mNewProd();
 }
 
