@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#7a1426">
+<meta name="theme-color" content="#071226">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Nova Fluxo – Gestão Logística</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: um app de operação logística já lançado — direto, confiável, pronto para o pátio.
@@ -23,9 +23,9 @@ COLOUR and TYPE: branco + azul-cobalto dominante, laranja-carga como destaque; B
 LAYOUT: barra superior cobalto, conteúdo em cartões até 1100px, menu inferior fixo com 4 abas.
 */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e131d);--sf:light-dark(#f2f4f8,#161d2b);--sf2:light-dark(#e6eaf2,#1f2838);
---ink:light-dark(#1b1d21,#e9edf5);--mut:light-dark(#5a6478,#9aa5ba);--ln:light-dark(#dde2ec,#2a3346);
---pri:#7a1426;--pri2:light-dark(#640d1d,#e07386);--acc:#e8701a;--ok:#14895a;--warn:#c98a00;--bad:#d42a3a;
+--bg:light-dark(#ffffff,#060c18);--sf:light-dark(#f1f5fb,#0c1628);--sf2:light-dark(#e3eaf5,#13213a);
+--ink:light-dark(#0f172a,#e8eefc);--mut:light-dark(#55627a,#93a4c3);--ln:light-dark(#dbe2ee,#1c2a44);
+--pri:#2f7bff;--pri2:light-dark(#1d5fd6,#6aa5ff);--acc:#0891b2;--cy:#22d3ee;--nav:#071226;--ok:#14895a;--warn:#c98a00;--bad:#d42a3a;
 --land:light-dark(#eef1f5,#212b3e);--sea:light-dark(#aecbe8,#0b1525)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html:root[data-app-theme=light]{color-scheme:light!important}html:root[data-app-theme=dark]{color-scheme:dark!important}
@@ -33,32 +33,17 @@ html:root[data-app-theme=light]{color-scheme:light!important}html:root[data-app-
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
 .num{font-family:"Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 /* login */
-#login{min-height:100vh;display:grid;grid-template-rows:auto 1fr}
-.lhead{background:var(--pri);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) 70px;position:relative;overflow:hidden}
-.lhead h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:700}
-.lhead p{margin:10px 0 0;max-width:56ch;opacity:.9}
-.lhead::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-120px;height:200px;border-radius:50%;border-top:10px solid rgb(255 255 255/.16)}
-.lwrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:28px;align-items:center;position:relative;z-index:1}
-.plaque{background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 12px 30px rgb(0 0 0/.25)}
-.plaque img{display:block;width:100%;height:auto}
-.brand{font-weight:600;opacity:.85;margin-bottom:12px}
-.tlogo{background:#fff;border-radius:10px;padding:7px 10px;display:flex;flex:none}.tlogo img{height:26px;width:auto;display:block}
+.tlogo{background:#fff;border-radius:12px;width:42px;height:42px;display:grid;place-items:center;flex:none;overflow:hidden;box-shadow:0 0 0 1px rgb(255 255 255/.08),0 6px 18px -8px rgb(47 123 255/.6)}.tlogo img{width:36px;height:auto;display:block}
 .foot{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:18px;border-top:1px solid var(--ln);color:var(--mut);font-size:14px}
 .foot img{height:64px;width:auto;background:#fff;border-radius:8px;padding:3px 6px}
-@media(max-width:480px){.top{gap:8px}.top h2{font-size:0!important}.tlogo{padding:6px 8px}.tlogo img{height:18px}.tb{width:40px;height:40px}}
-@media(max-width:700px){.lwrap{grid-template-columns:minmax(0,1fr)}.plaque{order:-1;max-width:340px}}
-.users{max-width:1100px;width:100%;margin:-44px auto 0;padding:0 max(5vw,16px) 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;position:relative}
-.ucard{background:var(--bg);border:1px solid var(--ln);border-radius:16px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 20px rgb(15 30 70/.08);transition:transform .15s,border-color .15s}
-.ucard:hover{transform:translateY(-3px);border-color:var(--pri)}
+@media(max-width:480px){.top{gap:8px}.top h2{font-size:0!important}.tlogo{width:38px;height:38px}.tlogo img{width:33px}.tb{width:40px;height:40px}}
 .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;flex:none}
-.ucard b{font-size:18px;line-height:1.2}.ucard small{color:var(--mut);font-size:14px}
-.note{color:var(--mut);font-size:13px;padding:0 max(5vw,16px) 24px;max-width:1100px;margin:0 auto;width:100%}
 /* shell */
-.top{background:var(--pri);color:#fff;padding:14px max(4vw,16px);display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20}
+.top{background:linear-gradient(180deg,#0b1a33,var(--nav));border-bottom:1px solid rgb(47 123 255/.28);color:#fff;padding:14px max(4vw,16px);display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20}
 .top h2{margin:0;font-size:22px;font-weight:700;flex:1}
 .chip-user{display:flex;align-items:center;gap:8px;background:rgb(255 255 255/.14);border:0;border-radius:99px;padding:4px 12px 4px 4px;color:#fff}
 .chip-user .av{width:34px;height:34px;font-size:13px;border:2px solid #fff}
@@ -68,7 +53,7 @@ button{cursor:pointer}
 .tabs button{background:none;border:0;padding:10px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:600;color:var(--mut);min-height:60px;position:relative}
 .tabs button svg{width:24px;height:24px}
 .tabs button[aria-current=page]{color:var(--pri2)}
-.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;background:var(--acc);border-radius:0 0 3px 3px}
+.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;background:var(--cy);border-radius:0 0 3px 3px}
 /* generic */
 h3{font-size:20px;margin:26px 0 12px;line-height:1.2}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -78,7 +63,7 @@ h3{font-size:20px;margin:26px 0 12px;line-height:1.2}
 .btn svg{width:20px;height:20px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .in{width:100%;border:1px solid var(--ln);background:var(--bg);border-radius:12px;padding:11px 12px;min-height:44px;font-size:16px}
-.in:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px rgb(122 20 38/.2)}
+.in:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px rgb(47 123 255/.2)}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -88,7 +73,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .chip i{font-style:normal;opacity:.6;margin-left:4px}
 .card{background:var(--sf);border-radius:16px;padding:16px}
 .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;background:var(--sf2)}
-.t-ok{background:rgb(20 137 90/.14);color:var(--ok)}.t-warn{background:rgb(201 138 0/.16);color:var(--warn)}.t-bad{background:rgb(212 42 58/.14);color:var(--bad)}.t-pri{background:rgb(122 20 38/.13);color:var(--pri2)}.t-acc{background:rgb(255 106 19/.15);color:#d4540b}
+.t-ok{background:rgb(20 137 90/.14);color:var(--ok)}.t-warn{background:rgb(201 138 0/.16);color:var(--warn)}.t-bad{background:rgb(212 42 58/.14);color:var(--bad)}.t-pri{background:rgb(47 123 255/.13);color:var(--pri2)}.t-acc{background:rgb(255 106 19/.15);color:#d4540b}
 .empty{text-align:center;color:var(--mut);padding:36px 10px}
 /* kpis */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -124,14 +109,14 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .stn{font-size:11px;fill:light-dark(#6c7688,#7d889c);font-weight:600;font-style:italic;pointer-events:none}
 .tb{width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.12);color:#fff;display:grid;place-items:center;position:relative;flex:none}
 .tb:hover{background:rgb(255 255 255/.22)}
-.badge{position:absolute;top:2px;right:0;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--acc);color:#fff;font-size:11.5px;line-height:19px;border:2px solid var(--pri)}
+.badge{position:absolute;top:2px;right:0;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#ef4444;color:#fff;font-size:11.5px;line-height:19px;border:2px solid var(--nav)}
 .sw{width:54px;height:32px;border-radius:99px;border:0;background:var(--sf2);position:relative;flex:none;transition:background .15s}
 .sw i{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.3);transition:left .15s}
 .sw[aria-checked=true]{background:var(--ok)}.sw[aria-checked=true] i{left:26px}
 .seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 @media(max-width:600px){.perm .seg{min-width:0!important;flex:1 1 100%}}
-.fab{position:fixed;right:18px;bottom:78px;z-index:35;height:56px;border:0;border-radius:28px;padding:0 20px 0 16px;background:var(--pri);color:#fff;display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgb(100 13 29/.4)}
-.fab:hover{background:#8e1a2e}.fab svg{width:24px;height:24px}
+.fab{position:fixed;right:18px;bottom:78px;z-index:35;height:56px;border:0;border-radius:28px;padding:0 20px 0 16px;background:var(--pri);color:#fff;display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgb(47 123 255/.45)}
+.fab:hover{background:#1d5fd6}.fab svg{width:24px;height:24px}
 #ai{position:fixed;right:18px;bottom:78px;width:min(410px,calc(100vw - 36px));height:min(640px,calc(100vh - 160px));z-index:40;background:var(--bg);border:1px solid var(--ln);border-radius:20px;box-shadow:0 18px 50px rgb(0 0 0/.3);display:flex;flex-direction:column;overflow:hidden;animation:up .2s ease-out}
 .aih{background:var(--pri);color:#fff;padding:12px 12px 12px 16px;display:flex;align-items:center;gap:10px}
 .aih b{display:block;font-size:17px;line-height:1.2}.aih small{opacity:.85;font-size:13px}
@@ -151,7 +136,6 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .aif button{width:48px;flex:none;border-radius:12px;border:0;background:var(--acc);color:#fff}
 @media(max-width:600px){#ai{inset:0 0 61px 0;width:auto;height:auto;border-radius:0;border:0}.fab{right:14px;bottom:74px;height:52px;padding:0 16px 0 13px}}
 .top{padding-top:max(14px,env(safe-area-inset-top));padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
-.lhead{padding-top:max(clamp(28px,5vw,56px),calc(env(safe-area-inset-top) + 18px))}
 #modal .sheet{padding-bottom:max(24px,calc(env(safe-area-inset-bottom) + 16px))}
 .fab{bottom:calc(78px + env(safe-area-inset-bottom))}
 @media(max-width:600px){#ai{top:0;bottom:calc(61px + env(safe-area-inset-bottom))}.aih{padding-top:max(12px,env(safe-area-inset-top))}.fab{bottom:calc(74px + env(safe-area-inset-bottom))}}
@@ -170,6 +154,80 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .eco{background:rgb(20 137 90/.1);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
 .seq{list-style:none;margin:8px 0 16px;padding:0;display:flex;flex-direction:column;gap:10px}.seq li{display:flex;gap:10px;align-items:center}.seq small{display:block;color:var(--mut);font-size:13px}
 .tile{opacity:0;transition:opacity .2s}.tile.ok{opacity:1}
+/* ---------- tela de entrada (sempre escura: preto, azul-marinho, azul elétrico e ciano) ---------- */
+#login{--lb0:#04070d;--lb1:#071226;--lb2:#0b1a33;--lblue:#2f7bff;--lcyan:#22d3ee;--lt:#e8eefc;--lm:#93a4c3;--lline:rgb(148 163 184/.14);
+  position:relative;min-height:100vh;min-height:100dvh;background:radial-gradient(120% 80% at 85% -10%,#0d2552 0%,transparent 55%),linear-gradient(180deg,var(--lb1) 0%,var(--lb0) 70%);color:var(--lt);font-family:Manrope,Barlow,system-ui,sans-serif;overflow:hidden;color-scheme:dark}
+body:has(#login:not([hidden])){background:#04070d}
+#login .lg-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 30% at 10% 20%,rgb(47 123 255/.10),transparent 70%),linear-gradient(rgb(148 163 184/.04) 1px,transparent 1px) 0 0/100% 56px;mask-image:linear-gradient(#000 40%,transparent)}
+#login>*{position:relative}
+.lg-top{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:max(18px,env(safe-area-inset-top)) max(4vw,16px) 0}
+.lg-brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.lg-mark{width:52px;height:52px;border-radius:14px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 0 0 1px rgb(255 255 255/.08),0 8px 24px -8px rgb(47 123 255/.5);overflow:hidden}
+.lg-mark img{width:46px;height:auto;display:block}
+.lg-brand b{display:block;font-size:20px;font-weight:800;letter-spacing:.06em;line-height:1.1}
+.lg-brand small{display:block;color:var(--lcyan);font-size:13.5px;font-weight:600}
+.lg-secure{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:14px;border:1px solid rgb(34 211 238/.25);background:rgb(34 211 238/.06);color:var(--lcyan)}
+.lg-secure svg{width:26px;height:26px;flex:none}
+.lg-secure b{display:block;font-size:14px;color:var(--lt);line-height:1.2}.lg-secure small{display:block;font-size:12.5px;color:var(--lm)}
+.lg-hero{max-width:1200px;margin:0 auto;padding:clamp(22px,4vw,44px) max(4vw,16px) 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center}
+.lg-kicker{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--lcyan);padding:6px 12px;border-radius:99px;background:rgb(34 211 238/.08);border:1px solid rgb(34 211 238/.18)}
+.lg-kicker i{width:7px;height:7px;border-radius:50%;background:var(--lcyan);box-shadow:0 0 0 4px rgb(34 211 238/.15)}
+#login h1{margin:16px 0 12px;font-size:clamp(34px,5vw,54px);line-height:1.04;font-weight:800;letter-spacing:-.02em;text-wrap:balance;color:var(--lt)}
+#login h1 span{color:var(--lblue);background:linear-gradient(90deg,#2f7bff,#3fa0ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lg-copy p{margin:0;font-size:17px;line-height:1.6;color:var(--lm);max-width:48ch}
+.lg-stats{display:grid;grid-template-columns:repeat(3,minmax(0,max-content));gap:10px;margin-top:22px}
+.lg-stats div{padding:10px 14px;border-radius:12px;background:rgb(255 255 255/.03);border:1px solid var(--lline);min-width:0}
+.lg-stats b{display:block;font-size:22px;font-weight:800;color:var(--lt);line-height:1.1}.lg-stats small{color:var(--lm);font-size:13px}
+.lg-art{margin:0;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;max-height:470px;width:100%;border:1px solid var(--lline);box-shadow:0 30px 60px -30px rgb(0 0 0/.8),0 0 0 1px rgb(47 123 255/.08);background:#081427}
+.lg-art img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 50%}
+.lg-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(4 7 13/.55),transparent 22%),linear-gradient(0deg,rgb(4 7 13/.3),transparent 14%);pointer-events:none}
+.lg-art figcaption{position:absolute;left:14px;top:12px;z-index:1;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--lt);padding:6px 11px;border-radius:99px;background:rgb(4 7 13/.65);border:1px solid var(--lline);backdrop-filter:blur(6px)}
+.lg-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgb(34 197 94/.2)}
+.lg-section{max-width:1200px;margin:0 auto;padding:22px max(4vw,16px) 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.lg-section h2{margin:0;font-size:20px;font-weight:800;color:var(--lt)}.lg-section span{color:var(--lm);font-size:14px}
+.lg-cards{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.lgc{--rc:#2f7bff;position:relative;display:flex;flex-direction:column;gap:12px;text-align:left;padding:18px 16px 14px;border-radius:18px;border:1px solid var(--lline);background:linear-gradient(180deg,rgb(255 255 255/.045),rgb(255 255 255/.015)),var(--lb1);color:var(--lt);font-family:inherit;cursor:pointer;min-height:44px;overflow:hidden;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;animation:lgUp .5s ease both;animation-delay:calc(var(--i)*70ms + 120ms)}
+.lgc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--rc);opacity:.85}
+.lgc::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 0%,color-mix(in srgb,var(--rc) 22%,transparent),transparent 70%);opacity:0;transition:opacity .22s;pointer-events:none}
+.lgc:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--rc) 55%,transparent);box-shadow:0 18px 40px -18px color-mix(in srgb,var(--rc) 60%,transparent)}
+.lgc:hover::after,.lgc:focus-visible::after{opacity:1}
+.lgc:active{transform:translateY(-1px) scale(.985)}
+.lgc:focus-visible{outline:2px solid var(--lcyan);outline-offset:3px}
+.lgc.sel{border-color:var(--rc);box-shadow:0 0 0 3px color-mix(in srgb,var(--rc) 40%,transparent),0 18px 40px -18px color-mix(in srgb,var(--rc) 70%,transparent);transform:scale(1.02)}
+.lgc.sel .lg-go{background:var(--rc);color:#fff}
+.lg-r1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lg-ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:var(--rc);background:color-mix(in srgb,var(--rc) 16%,transparent);border:1px solid color-mix(in srgb,var(--rc) 35%,transparent);flex:none}
+.lg-ic svg{width:24px;height:24px}
+.lg-adm{font-size:12px;font-weight:700;color:#bcd4ff;padding:4px 9px;border-radius:99px;background:rgb(47 123 255/.16);border:1px solid rgb(47 123 255/.35);white-space:nowrap}
+.lgc b.n{font-size:17px;font-weight:800;line-height:1.25}
+.lgc .c{display:block;font-size:14px;color:var(--lm);margin-top:2px}
+.lg-perm{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--lm);gap:8px}
+.lg-perm b{color:var(--lt);font-weight:700}
+.lg-seg{display:flex;gap:3px;margin-top:6px}.lg-seg i{flex:1;height:5px;border-radius:3px;background:rgb(148 163 184/.18)}.lg-seg i.on{background:var(--rc)}
+.lg-r3{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--lline);font-size:12.5px;color:var(--lm)}
+.lg-r3 span{display:flex;align-items:center;gap:6px}.lg-r3 svg{width:16px;height:16px;color:var(--lcyan)}
+.lg-go{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.06);color:var(--lt);transition:transform .22s,background .22s}
+.lg-go svg{width:18px;height:18px}
+.lgc:hover .lg-go{transform:translateX(3px);background:color-mix(in srgb,var(--rc) 30%,transparent)}
+.lg-note{max-width:1200px;margin:12px auto 0;padding:0 max(4vw,16px);color:#6f7f9c;font-size:13px}
+.lg-foot{max-width:1200px;margin:28px auto 0;padding:18px max(4vw,16px) max(22px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:24px;border-top:1px solid var(--lline)}
+.lg-feats{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lg-feats>div{display:flex;gap:12px;align-items:flex-start}
+.lg-fi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--lcyan);background:rgb(34 211 238/.08);border:1px solid rgb(34 211 238/.2);flex:none}
+.lg-fi svg{width:20px;height:20px}
+.lg-feats b{display:block;font-size:15px;color:var(--lt)}.lg-feats small{display:block;font-size:13px;color:var(--lm);line-height:1.4}
+.lg-fbrand{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.lg-fbrand img{height:30px;width:auto;background:#fff;border-radius:8px;padding:5px 9px;display:block}
+.lg-fbrand small{color:var(--lm);font-size:12.5px}
+.lg-copy,.lg-art,.lg-top,.lg-foot,.lg-section{animation:lgUp .6s ease both}
+.lg-art{animation-delay:.12s}
+@keyframes lgUp{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:1080px){.lg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.lg-hero{grid-template-columns:minmax(0,1fr)}.lg-art{order:-1;max-height:340px;aspect-ratio:16/10}.lg-art img{object-position:50% 72%}.lg-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.lg-foot{flex-direction:column;align-items:stretch}.lg-fbrand{align-items:flex-start;flex-direction:row;align-items:center;gap:10px}}
+@media(max-width:600px){.lg-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.lg-stats div{padding:9px 10px}.lg-stats b{font-size:20px}.lg-stats small{font-size:12px;line-height:1.3;display:block}.lg-cards{grid-template-columns:minmax(0,1fr)}.lg-feats{grid-template-columns:minmax(0,1fr)}.lg-secure small{display:none}.lg-secure{padding:7px 10px}.lg-brand b{font-size:17px}.lg-mark{width:44px;height:44px}.lg-mark img{width:38px}.lg-art{aspect-ratio:4/3;border-radius:16px}.lg-art img{object-position:50% 60%}.lg-copy p{font-size:16px}}
+@media(max-width:380px){.lg-secure span{display:none}}
+@media(prefers-reduced-motion:reduce){#login *,#login *::before,#login *::after{animation:none!important;transition:none!important}.lgc:hover,.lgc.sel{transform:none}}
 .tiles-on .land,.tiles-on .land2,.tiles-on .st{fill:none}.tiles-on .stn{display:none}
 .grat{stroke:light-dark(#9dbbdc,#22304a);stroke-width:.6}
 .city circle{fill:var(--ink)}.city text{font-size:11.5px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;font-weight:600}
@@ -178,7 +236,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .sheet{background:var(--bg);width:min(760px,100%);max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px max(4vw,18px) 24px;animation:up .22s ease-out}
 @media(min-width:800px){#modal{align-items:center;padding:20px}.sheet{border-radius:20px}}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
-@media(prefers-reduced-motion:reduce){.sheet{animation:none}.ucard{transition:none}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
 .sheet h3{margin:0 0 14px;font-size:24px}
 .sh{display:flex;align-items:center;gap:10px}.sh h3{flex:1;margin:0}
 .x{width:44px;height:44px;border-radius:50%;border:0;background:var(--sf);font-size:22px}
@@ -216,21 +274,48 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 <body>
 
 <section id="login">
-  <div class="lhead">
-    <div class="lwrap">
-      <div><div class="brand">Nova Fluxo · Gestão logística</div>
-      <h1>Quem está acessando?</h1>
-      <p>Escolha um perfil para entrar. Cada cargo tem permissões diferentes no estoque e nas entregas.</p></div>
-      <div class="plaque"><img src="logo.jpg" alt="Logo Nova Fluxo"></div>
+  <div class="lg-glow" aria-hidden="true"></div>
+  <header class="lg-top">
+    <div class="lg-brand">
+      <span class="lg-mark"><img src="emblema.jpg" alt=""></span>
+      <span><b>NOVA FLUXO</b><small>Gestão Logística</small></span>
     </div>
+    <div class="lg-secure" title="Acesso controlado por cargo e permissões">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      <span><b>Sistema seguro</b><small>Acesso por permissões</small></span>
+    </div>
+  </header>
+
+  <div class="lg-hero">
+    <div class="lg-copy">
+      <span class="lg-kicker"><i></i>Plataforma de gestão logística</span>
+      <h1>Quem está <span>acessando?</span></h1>
+      <p>Escolha um perfil para entrar. Cada cargo possui permissões específicas para gerenciar as operações logísticas.</p>
+      <div class="lg-stats" id="lgstats"></div>
+    </div>
+    <figure class="lg-art" aria-label="Caminhão Nova Fluxo diante das docas de um centro de distribuição à noite">
+      <picture><source srcset="centro-distribuicao.webp" type="image/webp"><img src="centro-distribuicao.jpg" width="1200" height="900" alt="" decoding="async"></picture>
+      <figcaption><span class="lg-dot"></span>Operação em tempo real</figcaption>
+    </figure>
   </div>
-  <div class="users" id="users"></div>
-  <p class="note">Nomes e cargos fictícios, usados como exemplo para a apresentação.</p>
+
+  <div class="lg-section"><h2>Selecione seu perfil</h2><span id="lgcount"></span></div>
+  <div class="lg-cards" id="users"></div>
+  <p class="lg-note">Nomes e cargos fictícios, usados como exemplo para a apresentação.</p>
+
+  <footer class="lg-foot">
+    <div class="lg-feats">
+      <div><span class="lg-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg></span><span><b>Controle Total</b><small>Sua operação em um só lugar.</small></span></div>
+      <div><span class="lg-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b>Mais Segurança</b><small>Acesso por cargo e permissões.</small></span></div>
+      <div><span class="lg-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span><b>Decisões Inteligentes</b><small>Informações para melhorar os resultados logísticos.</small></span></div>
+    </div>
+    <div class="lg-fbrand"><img src="letreiro.jpg" alt="Nova Fluxo"><small>Gestão Logística</small></div>
+  </footer>
 </section>
 
 <div id="shell" hidden>
   <header class="top">
-    <span class="tlogo"><img src="letreiro.jpg" alt="Nova Fluxo"></span>
+    <span class="tlogo"><img src="emblema.jpg" alt="Nova Fluxo"></span>
     <h2 id="ttl">Dashboard</h2>
     <button class="tb" id="bell" aria-label="Notificações"></button>
     <button class="tb" id="gear" aria-label="Configurações"></button>
@@ -281,11 +366,11 @@ const ago=t=>{const m=Math.round((Date.now()-t)/60000);if(m<1)return'agora';if(m
 /* ---------- dados de exemplo ---------- */
 const PERMS=[['verEstoque','Visualizar estoque'],['criarProduto','Cadastrar novos produtos'],['ajustarEstoque','Ajustar quantidades'],['criarEntrega','Criar entregas'],['atualizarEntrega','Atualizar status de entregas'],['relatorios','Ver indicadores do dashboard'],['usuarios','Gerenciar usuários']];
 const USERS=[
-{id:1,nome:'Mariana Albuquerque',cargo:'Gerente de Logística',setor:'Diretoria de Operações',cor:'#7a1426',p:['verEstoque','criarProduto','ajustarEstoque','criarEntrega','atualizarEntrega','relatorios','usuarios']},
-{id:2,nome:'Rafael Monteiro',cargo:'Supervisor de Armazém',setor:'Armazenagem',cor:'#e8701a',p:['verEstoque','criarProduto','ajustarEstoque','atualizarEntrega','relatorios']},
-{id:3,nome:'Camila Rocha',cargo:'Analista de Estoque',setor:'Controle de Estoque',cor:'#14895a',p:['verEstoque','criarProduto','ajustarEstoque','relatorios']},
-{id:4,nome:'Diego Fernandes',cargo:'Coordenador de Transportes',setor:'Transportes',cor:'#7a3fd1',p:['verEstoque','criarEntrega','atualizarEntrega','relatorios']},
-{id:5,nome:'Lucas Pereira',cargo:'Motorista',setor:'Frota',cor:'#c2185b',p:['verEstoque','atualizarEntrega']}];
+{id:1,nome:'Mariana Albuquerque',cargo:'Gerente de Logística',setor:'Diretoria de Operações',cor:'#3b82f6',p:['verEstoque','criarProduto','ajustarEstoque','criarEntrega','atualizarEntrega','relatorios','usuarios']},
+{id:2,nome:'Rafael Monteiro',cargo:'Supervisor de Armazém',setor:'Armazenagem',cor:'#22c55e',p:['verEstoque','criarProduto','ajustarEstoque','atualizarEntrega','relatorios']},
+{id:3,nome:'Camila Rocha',cargo:'Analista de Estoque',setor:'Controle de Estoque',cor:'#a855f7',p:['verEstoque','criarProduto','ajustarEstoque','relatorios']},
+{id:4,nome:'Diego Fernandes',cargo:'Coordenador de Transportes',setor:'Transportes',cor:'#f97316',p:['verEstoque','criarEntrega','atualizarEntrega','relatorios']},
+{id:5,nome:'Lucas Pereira',cargo:'Motorista',setor:'Frota',cor:'#ef4444',p:['verEstoque','atualizarEntrega']}];
 const DRIVERS=[{id:'m1',nome:'Lucas Pereira',placa:'PMX-4B21',veic:'VUC'},{id:'m2',nome:'Antônio Silva',placa:'OSK-7C90',veic:'Toco'},{id:'m3',nome:'Francisca Lima',placa:'HXN-2D45',veic:'Van'},{id:'m4',nome:'José Ribamar',placa:'NQZ-1A77',veic:'Truck'}];
 const CATS=['Alimentos','Bebidas','Limpeza','Químicos','Eletrônicos','Embalagens','Peças'];
 const UNS=['un','cx','kg','L','fardo','pallet'];
@@ -423,7 +508,7 @@ function abc(){
   rows.forEach(r=>{const before=acc/T*100;acc+=r.v;r.pct=r.v/T*100;r.acc=acc/T*100;r.cl=r.v<=0?'C':before<80?'A':before<95?'B':'C'});
   return{rows,T,est:rows.reduce((s,r)=>s+r.est,0)};
 }
-const ABCC={A:'#7a1426',B:'#e8701a',C:'#8a93a3'};
+const ABCC={A:'#2f7bff',B:'#06b6d4',C:'#8a93a3'};
 let CLS={};
 const clsTag=p=>CLS[p.id]?`<span class="tag" style="background:${ABCC[CLS[p.id]]};color:#fff">Classe ${CLS[p.id]}</span>`:'';
 const cobTxt=a=>a.dm<=0?'Sem consumo':a.cob>365?'+1 ano':fmt(Math.floor(a.cob))+' dias';
@@ -467,6 +552,12 @@ const prep=f=>({...f,rs:f.rs.map(p=>{let a=180,b=90,c=-180,d=-90;for(const[lo,la
   LIVE.forEach(d=>d())})();
 
 /* ---------- mapa (Web Mercator em SVG) ---------- */
+/* cores do mapa: quanto mais zoom, mais colorido (cz vai de 0 a 1) */
+const mapDark=()=>{const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g);return m?(+m[0]*.3+ +m[1]*.59+ +m[2]*.11)<128:false};
+const MC={sea:(cz,dk)=>dk?`hsl(212 ${35+30*cz}% ${9+9*cz}%)`:`hsl(208 ${20+55*cz}% ${83-15*cz}%)`,
+  st:(i,cz,dk)=>{const h=(i*137.508+20)%360;return dk?`hsl(${h} ${10+40*cz}% ${17+11*cz}%)`:`hsl(${h} ${12+55*cz}% ${93-15*cz}%)`},
+  nb:(cz,dk)=>dk?`hsl(38 ${6+16*cz}% ${13+4*cz}%)`:`hsl(38 ${8+26*cz}% ${88-7*cz}%)`,
+  br:(cz,dk)=>dk?`hsl(150 ${10+30*cz}% ${17+8*cz}%)`:`hsl(130 ${12+40*cz}% ${92-14*cz}%)`};
 function MapView(el,o={}){
   el.classList.add('map');
   el.innerHTML=`<svg aria-label="Mapa"></svg><div class="mctl"><button type="button" data-z="1" aria-label="Aproximar">+</button><button type="button" data-z="-1" aria-label="Afastar">−</button></div><div class="mlbl">${o.hint||'Arraste para mover · role para zoom'}</div>`;
@@ -477,21 +568,23 @@ function MapView(el,o={}){
   const view=()=>{const W=svg.clientWidth||600,H=svg.clientHeight||300,[cx,cy]=proj(c.lat,c.lon);return{W,H,ox:cx-W/2,oy:cy-H/2}};
   const draw=()=>{
     const {W,H,ox,oy}=view();const P=(la,lo)=>{const[x,y]=proj(la,lo);return[x-ox,y-oy]};let h='';
+    const cz=Math.max(0,Math.min(1,(z-3)/6)),dk=mapDark();
+    h+=`<rect width="${W}" height="${H}" style="fill:${MC.sea(cz,dk)}"/>`;
     const n=2**z,x0=Math.floor(ox/256),x1=Math.floor((ox+W)/256),y0=Math.max(0,Math.floor(oy/256)),y1=Math.min(n-1,Math.floor((oy+H)/256));
-    if(TILES.ok)for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){const wx=((tx%n)+n)%n;h+=`<image class="tile" href="https://tile.openstreetmap.org/${z}/${wx}/${ty}.png" x="${tx*256-ox}" y="${ty*256-oy}" width="256" height="256"/>`}
+    if(TILES.ok)for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){const wx=((tx%n)+n)%n;h+=`<image class="tile" href="https://tile.openstreetmap.org/${z}/${wx}/${ty}.png" x="${tx*256-ox}" y="${ty*256-oy}" width="256" height="256" style="filter:saturate(${(.25+.85*cz).toFixed(2)})"/>`}
     const step=z>=8?1:z>=6?2:5;
     if(!tilesOk){for(let la=-35;la<=10;la+=step){const[,y]=P(la,0);h+=`<line class="grat" x1="0" x2="${W}" y1="${y}" y2="${y}"/>`}for(let lo=-80;lo<=-30;lo+=step){const[x]=P(0,lo);h+=`<line class="grat" y1="0" y2="${H}" x1="${x}" x2="${x}"/>`}}
     const vis=r=>{const[x1,y1]=P(r.b[3],r.b[0]),[x2,y2]=P(r.b[1],r.b[2]);return x2>-20&&y2>-20&&x1<W+20&&y1<H+20};
     const path=rs=>{let s='';for(const r of rs){if(!vis(r))continue;let k='',lx=1e9,ly=1e9;for(const[lo,la]of r.p){const[x,y]=P(la,lo);if(k&&Math.abs(x-lx)+Math.abs(y-ly)<.9)continue;k+=(k?'L':'M')+x.toFixed(1)+','+y.toFixed(1);lx=x;ly=y}if(k)s+=k+'Z'}return s};
     if(GEO.land){
-      for(const f of GEO.land){if(GEO.states&&f.id==='BRA')continue;const d=path(f.rs);if(d)h+=`<path class="${f.id==='BRA'?'land':'land2'}" d="${d}"/>`}
-      if(GEO.states){for(const f of GEO.states){const d=path(f.rs);if(d)h+=`<path class="st" d="${d}"/>`}
+      for(const f of GEO.land){if(GEO.states&&f.id==='BRA')continue;const d=path(f.rs);if(d)h+=`<path class="${f.id==='BRA'?'land':'land2'}" d="${d}"${tilesOk?'':` style="fill:${f.id==='BRA'?MC.br(cz,dk):MC.nb(cz,dk)}"`}/>`}
+      if(GEO.states){GEO.states.forEach((f,i)=>{const d=path(f.rs);if(d)h+=`<path class="st" d="${d}"${tilesOk?'':` style="fill:${MC.st(i,cz,dk)}"`}/>`});
         const br=GEO.land.find(f=>f.id==='BRA');if(br)h+=`<path class="brl" d="${path(br.rs)}"/>`;
         if(z>=5&&z<=8)for(const f of GEO.states){const[x,y]=P(f.c[1],f.c[0]);if(x>0&&y>0&&x<W&&y<H)h+=`<text class="stn" x="${x}" y="${y}" text-anchor="middle">${esc(f.n)}</text>`}}
-    }else h+=`<path class="land" d="M${BR.map(([lo,la])=>P(la,lo).map(v=>v.toFixed(1)).join(',')).join('L')}Z"/>`;
+    }else h+=`<path class="land" d="M${BR.map(([lo,la])=>P(la,lo).map(v=>v.toFixed(1)).join(',')).join('L')}Z"${tilesOk?'':` style="fill:${MC.br(cz,dk)}"`}/>`;
     for(const[nm,la,lo,cap]of CITIES){if(!cap&&z<7)continue;const[x,y]=P(la,lo);if(x<-50||y<-20||x>W+50||y>H+20)continue;h+=`<g class="city"><circle cx="${x}" cy="${y}" r="${cap?3:2.3}"/>${z>=5||(cap&&z>=4&&['Fortaleza','São Paulo','Brasília','Manaus','Salvador','Recife','Porto Alegre'].includes(nm))?`<text x="${x+6}" y="${y+4}">${esc(nm)}</text>`:''}</g>`}
-    for(const[a,b,col,dash]of(o.lines?.()||[])){const[x1,y1]=P(a.lat,a.lon),[x2,y2]=P(b.lat,b.lon);h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col||'#7a1426'}" stroke-width="3.5" stroke-linecap="round" ${dash?'stroke-dasharray="2 7"':''}/>`}
-    for(const p of(o.points?.()||[])){const[x,y]=P(p.lat,p.lon);const col=p.col||(p.k==='o'?'#7a1426':'#e8701a');h+=`<g transform="translate(${x},${y})"><path d="M0 0c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19z" fill="${col}" stroke="#fff" stroke-width="2"/><circle cy="-19" r="4" fill="#fff"/>${p.label?`<text x="14" y="-14" font-size="12.5" font-weight="700" fill="var(--ink)" stroke="var(--bg)" stroke-width="3" paint-order="stroke">${esc(p.label)}</text>`:''}</g>`}
+    for(const[a,b,col,dash]of(o.lines?.()||[])){const[x1,y1]=P(a.lat,a.lon),[x2,y2]=P(b.lat,b.lon);h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col||'#2f7bff'}" stroke-width="3.5" stroke-linecap="round" ${dash?'stroke-dasharray="2 7"':''}/>`}
+    for(const p of(o.points?.()||[])){const[x,y]=P(p.lat,p.lon);const col=p.col||(p.k==='o'?'#2f7bff':'#06b6d4');h+=`<g transform="translate(${x},${y})"><path d="M0 0c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19z" fill="${col}" stroke="#fff" stroke-width="2"/><circle cy="-19" r="4" fill="#fff"/>${p.label?`<text x="14" y="-14" font-size="12.5" font-weight="700" fill="var(--ink)" stroke="var(--bg)" stroke-width="3" paint-order="stroke">${esc(p.label)}</text>`:''}</g>`}
     svg.innerHTML=h;svg.classList.toggle('tiles-on',tilesOk);
     el.querySelector('.mlbl').textContent=GEO.st==='load'&&!tilesOk?'Carregando mapa…':(o.hint||'Arraste para mover · role para zoom');
     svg.querySelectorAll('.tile').forEach(t=>{t.addEventListener('load',()=>{t.classList.add('ok');if(!tilesOk){tilesOk=true;svg.classList.add('tiles-on')}},{once:true});t.addEventListener('error',()=>t.remove(),{once:true})});
@@ -510,8 +603,23 @@ function MapView(el,o={}){
 }
 
 /* ---------- login ---------- */
-const renderUsers=()=>{$('#users').innerHTML=USERS.map(u=>`<button class="ucard" data-u="${u.id}"><div class="av" style="background:${u.cor}">${ini(u.nome)}</div><div><b>${esc(u.nome)}</b><br><small>${esc(u.cargo)}</small></div><span class="tag t-pri">${u.p.length} de ${PERMS.length} permissões</span></button>`).join('')};
-$('#users').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;S.uid=+b.dataset.u;save();log('Entrou no sistema');go(location.hash.slice(1)||'dashboard');const n=alerts().length;if(S.cfg.notif&&n)setTimeout(()=>toast(`Você tem ${n} alerta${n>1?'s':''}: toque no sino para ver`),500)});
+/* cartões da tela de entrada: tudo vem de USERS e PERMS (nada escrito à mão) */
+const LG_ROLE=[[/gerente/i,'#3b82f6','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],[/armaz|supervis/i,'#22c55e','<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/>'],[/estoque|analis/i,'#a855f7','<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/>'],[/transport|coorden/i,'#f97316','<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/>'],[/motorista/i,'#ef4444','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 14.5V21M9.6 11.3L3.5 9.5M14.4 11.3l6.1-1.8"/>']];
+const lgRole=u=>LG_ROLE.find(r=>r[0].test(u.cargo))||[null,'#2f7bff','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'];
+const lgSvg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const renderUsers=()=>{
+  $('#users').innerHTML=USERS.map((u,i)=>{const[,c,ico]=lgRole(u),n=u.p.length,adm=u.p.includes('usuarios');
+    return`<button class="lgc" data-u="${u.id}" style="--rc:${c};--i:${i}" aria-label="Entrar como ${esc(u.nome)}, ${esc(u.cargo)}, ${n} de ${PERMS.length} permissões">
+      <div class="lg-r1"><span class="lg-ic">${lgSvg(ico)}</span>${adm?'<span class="lg-adm">Administrador</span>':''}</div>
+      <div><b class="n">${esc(u.nome)}</b><span class="c">${esc(u.cargo)}</span></div>
+      <div><div class="lg-perm"><span>Permissões</span><span><b>${n}</b> de ${PERMS.length}</span></div><div class="lg-seg">${PERMS.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div></div>
+      <div class="lg-r3"><span>${lgSvg('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>')}Acesso protegido</span><span class="lg-go">${lgSvg('<path d="M5 12h14M13 6l6 6-6 6"/>')}</span></div>
+    </button>`}).join('');
+  $('#lgcount').textContent=`${USERS.length} perfis disponíveis`;
+  $('#lgstats').innerHTML=[[USERS.length,'perfis de acesso'],[PERMS.length,'tipos de permissão'],[new Set(USERS.map(u=>u.setor)).size,'setores da operação']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
+};
+const enterAs=id=>{S.uid=id;save();log('Entrou no sistema');go(location.hash.slice(1)||'dashboard');const n=alerts().length;if(willAskNotif())maybeAskNotif();else if(S.cfg.notif&&n)setTimeout(()=>toast(`Você tem ${n} alerta${n>1?'s':''}: toque no sino para ver`),500);notifyNewAlerts()};
+$('#users').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b||$('#users .lgc.sel'))return;b.classList.add('sel');const id=+b.dataset.u;const go2=()=>{b.classList.remove('sel');enterAs(id)};matchMedia('(prefers-reduced-motion: reduce)').matches?go2():setTimeout(go2,200)});
 
 /* ---------- navegação ---------- */
 const TABS=[['dashboard','Dashboard','dash'],['estoque','Estoque','box'],['entregas','Entregas','truck'],['perfil','Perfil','user']];
@@ -530,15 +638,58 @@ let BIP=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault(
 window.addEventListener('appinstalled',()=>{BIP=null;toast('App instalado na tela inicial')});
 const IN_APK=/NovaFluxoApp/.test(navigator.userAgent);
 if(!IN_APK&&!window.claude&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---------- notificações do sistema (celular/navegador) ---------- */
+const NOTIF={
+  inClaude:()=>!!window.claude&&!IN_APK,
+  status(){if(IN_APK&&window.NovaApp?.notifStatus)return NovaApp.notifStatus();if(this.inClaude())return'unsupported';if(!('Notification' in window))return'unsupported';return Notification.permission},
+  request(){if(IN_APK&&window.NovaApp?.requestNotif)return new Promise(res=>{const t=setTimeout(()=>res(NOTIF.status()),60000);window.onNotifPerm=r=>{clearTimeout(t);res(r)};NovaApp.requestNotif()});
+    if(this.status()==='unsupported')return Promise.resolve('unsupported');return Notification.requestPermission().catch(()=>'denied')},
+  async show(title,body){if(this.status()!=='granted')return false;
+    if(IN_APK&&window.NovaApp?.showNotif){NovaApp.showNotif(title,body);return true}
+    try{const reg=await navigator.serviceWorker?.getRegistration?.();if(reg?.showNotification){await reg.showNotification(title,{body,icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'nf-alertas'});return true}}catch(e){}
+    try{new Notification(title,{body,icon:'icons/icon-192.png',tag:'nf-alertas'});return true}catch(e){return false}}
+};
+/* resumo dos alertas: avisa quando aparece algum alerta novo neste aparelho */
+const alertSummary=()=>{const a=alerts(),c=a.filter(x=>x.t==='p').length,d=a.length-c;return{a,txt:[c?`${c} ite${c>1?'ns':'m'} crítico${c>1?'s':''}`:'',d?`${d} entrega${d>1?'s':''} atrasada${d>1?'s':''}`:''].filter(Boolean).join(' · ')}};
+let notifTimer=0;
+const notifyNewAlerts=()=>{clearTimeout(notifTimer);notifTimer=setTimeout(()=>{if(!me()||!S.cfg.notif||NOTIF.status()!=='granted')return;
+  const{a,txt}=alertSummary();const ids=a.map(x=>x.t+x.id);let seen=[];try{seen=JSON.parse(localStorage.getItem('nf-notif-vistos')||'[]')}catch(e){}
+  const novos=ids.filter(i=>!seen.includes(i));try{localStorage.setItem('nf-notif-vistos',JSON.stringify(ids))}catch(e){}
+  if(novos.length)NOTIF.show(`Nova Fluxo · ${a.length} alerta${a.length>1?'s':''}`,`${txt}. Toque para abrir o app.`)},800)};
+/* convite para permitir, mostrado uma vez depois de entrar */
+function mNotifAsk(fromCfg){
+  open(`${head('Ativar notificações?')}
+  <div style="display:flex;gap:14px;align-items:flex-start;margin-top:10px"><span class="ico" style="width:52px;height:52px;flex:none;color:var(--pri2)">${ic('bell',26)}</span>
+  <p style="margin:0">O Nova Fluxo avisa no seu ${IN_APK?'celular':'aparelho'} com um aviso na barra de notificações quando um produto ficar <b>crítico</b> ou uma entrega <b>atrasar</b>.</p></div>
+  <p style="color:var(--mut);font-size:14px">Na próxima tela, ${IN_APK?'o Android':'o navegador'} vai pedir sua permissão. Você pode mudar isso depois em Configurações.</p>
+  <div class="row" style="margin-top:6px"><span class="sp"></span><button class="btn" type="button" id="nlater">Agora não</button><button class="btn p" type="button" id="nyes">${ic('bell',18)} Permitir notificações</button></div>`);
+  S.cfg.notifAsked=true;save();
+  $('#nlater').onclick=()=>{close();if(fromCfg)mCfg()};
+  $('#nyes').onclick=async()=>{const r=await NOTIF.request();close();
+    if(r==='granted'){S.cfg.notif=true;save();log('Permitiu as notificações do sistema');toast('Notificações permitidas');if(alerts().length)notifyNewAlerts();else NOTIF.show('Nova Fluxo · notificações ativadas','Você será avisado quando um produto ficar crítico ou uma entrega atrasar.')}
+    else toast(r==='unsupported'?'Este aparelho não permite notificações aqui':'Permissão não concedida. Dá para liberar depois em Configurações.');
+    if(fromCfg)mCfg()};
+}
+const willAskNotif=()=>S.cfg.notif&&!S.cfg.notifAsked&&NOTIF.status()==='default';
+const maybeAskNotif=()=>{if(willAskNotif())setTimeout(()=>{if(me()&&$('#modal').hidden)mNotifAsk(false)},900)};
 function mCfg(){
   const tm=S.cfg.tema||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
   open(`${head('Configurações')}<div class="card" style="margin-top:14px;padding:4px 16px">
   <div class="perm" style="padding:14px 0"><span class="ico" style="width:40px;height:40px">${ic('bell',20)}</span><span class="sp"><b>Notificações</b><br><small style="color:var(--mut)">Alertas de itens críticos e entregas atrasadas</small></span><button class="sw" id="swn" role="switch" aria-checked="${S.cfg.notif}" aria-label="Ativar notificações"><i></i></button></div>
   <div class="perm" style="padding:14px 0;flex-wrap:wrap"><span class="ico" style="width:40px;height:40px">${ic(tm==='dark'?'moon':'sun',20)}</span><span class="sp"><b>Tema</b><br><small style="color:var(--mut)">Aparência do aplicativo</small></span><div class="seg" style="min-width:220px"><button type="button" data-tm="light" aria-pressed="${tm==='light'}">${ic('sun',18)} Claro</button><button type="button" data-tm="dark" aria-pressed="${tm==='dark'}">${ic('moon',18)} Escuro</button></div></div>
   ${matchMedia('(display-mode: standalone)').matches||IN_APK||window.claude?'':`<div class="perm" style="padding:14px 0"><span class="ico" style="width:40px;height:40px">${ic('box',20)}</span><span class="sp"><b>Instalar no celular</b><br><small style="color:var(--mut)">${BIP?'Adiciona o Nova Fluxo à tela inicial':/iphone|ipad/i.test(navigator.userAgent)?'No Safari: Compartilhar → Adicionar à Tela de Início':'No navegador: menu ⋮ → Instalar app'}</small></span>${BIP?'<button class="btn p" id="binst" type="button">Instalar</button>':''}</div>`}</div>`);
+  {const c=$('#sheet .card'),st=NOTIF.status(),r=document.createElement('div');r.className='perm';r.style.padding='4px 0 14px 50px';r.style.flexWrap='wrap';
+   const lbl={granted:'Permitidas neste aparelho',default:'Ainda não permitidas',denied:'Bloqueadas neste aparelho',unsupported:'Indisponível aqui'}[st]||st;
+   const ex={granted:'',default:'',denied:IN_APK?'':'Libere nas configurações do site, no navegador.',unsupported:NOTIF.inClaude()?'Dentro do Claude o navegador não permite. Funcionam no app instalado.':'Este navegador não suporta.'}[st]||'';
+   r.innerHTML=`<span class="sp"><small style="color:var(--mut);display:block">Notificações do sistema</small><b style="font-size:15px" class="nst"></b><small style="color:var(--mut);display:block" class="nex"></small></span>${st==='default'?'<button class="btn p" type="button" data-n="ask">Permitir</button>':st==='granted'?'<button class="btn" type="button" data-n="test">Testar</button>':st==='denied'&&IN_APK?'<button class="btn" type="button" data-n="set">Abrir ajustes</button>':''}`;
+   r.querySelector('.nst').textContent=lbl;r.querySelector('.nex').textContent=ex;r.querySelector('.nst').style.color=st==='granted'?'var(--ok)':st==='denied'?'var(--bad)':'';
+   c.children[0].after(r);
+   r.querySelector('[data-n="ask"]')?.addEventListener('click',()=>mNotifAsk(true));
+   r.querySelector('[data-n="test"]')?.addEventListener('click',async()=>{const{a,txt}=alertSummary();const ok=await NOTIF.show('Nova Fluxo · teste',a.length?`${txt}.`:'Tudo certo por aqui.');toast(ok?'Notificação de teste enviada':'Não foi possível enviar')});
+   r.querySelector('[data-n="set"]')?.addEventListener('click',()=>NovaApp.openNotifSettings())}
   if(IN_APK&&window.NovaApp){const c=$('#sheet .card');const r=document.createElement('div');r.className='perm';r.style.padding='14px 0';r.innerHTML=`<span class="ico" style="width:40px;height:40px">${ic('box',20)}</span><span class="sp"><b>Atualizações</b><br><small style="color:var(--mut)"></small></span><button class="btn p" type="button">Verificar</button>`;r.querySelector('small').textContent='Versão '+NovaApp.version()+' · o app confere sozinho ao abrir';r.querySelector('button').onclick=()=>NovaApp.checkUpdate();c.appendChild(r)}
   $('#binst')?.addEventListener('click',async()=>{BIP.prompt();await BIP.userChoice.catch(()=>{});BIP=null;mCfg()});
-  $('#swn').onclick=()=>{S.cfg.notif=!S.cfg.notif;save();log(`${S.cfg.notif?'Ativou':'Desativou'} as notificações`);render();mCfg();toast(S.cfg.notif?'Notificações ativadas':'Notificações desativadas')};
+  $('#swn').onclick=()=>{S.cfg.notif=!S.cfg.notif;save();log(`${S.cfg.notif?'Ativou':'Desativou'} as notificações`);render();if(S.cfg.notif&&NOTIF.status()==='default'){mNotifAsk(true);return}mCfg();toast(S.cfg.notif?'Notificações ativadas':'Notificações desativadas')};
   $('#sheet').querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{S.cfg.tema=b.dataset.tm;save();applyTheme();mCfg()})}
 
 function render(){
@@ -550,6 +701,7 @@ function render(){
   $('#me').innerHTML=`<div class="av" style="background:${u.cor}">${ini(u.nome)}</div><span><b>${esc(u.nome.split(' ')[0])}</b><br>${esc(u.cargo)}</span>`;
   $('#ttl').textContent=TABS.find(t=>t[0]===cur)[1];
   CLS=Object.fromEntries(abc().rows.map(r=>[r.p.id,r.cl]));
+  notifyNewAlerts();
   ({dashboard:vDash,estoque:vEst,entregas:vEnt,perfil:vPerf})[cur]();
 }
 
@@ -566,19 +718,19 @@ function vDash(){
   $('#view').innerHTML=`
   <div class="row"><div class="sp"><h3 style="margin:4px 0 2px">${sau}, ${esc(u.nome.split(' ')[0])}</h3><span style="color:var(--mut)">Resumo da operação em ${brD(hoje())}</span></div></div>
   <div class="kgrp">Estoque</div>
-  <div class="kpis">${K(ps.length,'SKUs em estoque','produtos cadastrados','#7a1426','estoque','todos')}${K(ps.reduce((a,p)=>a+p.qtd,0),'Unidades totais','soma de todas as quantidades','#7a1426','estoque','todos')}${K(baixo,'Estoque baixo','no mínimo ou abaixo','#c98a00','estoque','baixo')}${K(crit,'Itens críticos','abaixo de 50% do mínimo','#d42a3a','estoque','crit')}</div>
+  <div class="kpis">${K(ps.length,'SKUs em estoque','produtos cadastrados','#2f7bff','estoque','todos')}${K(ps.reduce((a,p)=>a+p.qtd,0),'Unidades totais','soma de todas as quantidades','#2f7bff','estoque','todos')}${K(baixo,'Estoque baixo','no mínimo ou abaixo','#c98a00','estoque','baixo')}${K(crit,'Itens críticos','abaixo de 50% do mínimo','#d42a3a','estoque','crit')}</div>
   <div class="kgrp">Análise de estoque</div>
-  <div class="kpis">${K(brlC(A.est),'Valor em estoque','saldo × custo unitário','#7a1426','estoque','todos')}${K(pp,'Abaixo do ponto de pedido','pelo consumo real dos últimos 30 dias','#d42a3a','estoque','pp')}${K(cnt('A').length,'Itens classe A',`${fmt(Math.round(share('A')))}% do valor consumido`,'#7a1426','estoque','A')}${K(cobM,'Cobertura média (dias)','quanto o estoque dura no ritmo atual','#14895a','estoque','todos')}</div>
+  <div class="kpis">${K(brlC(A.est),'Valor em estoque','saldo × custo unitário','#2f7bff','estoque','todos')}${K(pp,'Abaixo do ponto de pedido','pelo consumo real dos últimos 30 dias','#d42a3a','estoque','pp')}${K(cnt('A').length,'Itens classe A',`${fmt(Math.round(share('A')))}% do valor consumido`,'#2f7bff','estoque','A')}${K(cobM,'Cobertura média (dias)','quanto o estoque dura no ritmo atual','#14895a','estoque','todos')}</div>
   <button class="card abcc" id="babc" type="button"><div class="row"><b class="sp">Curva ABC</b><span style="color:var(--pri2);font-weight:600;font-size:14px">Ver análise completa →</span></div>
     <div class="abcbar">${['A','B','C'].map(c=>`<i style="width:${share(c)}%;background:${ABCC[c]}"></i>`).join('')}</div>
     <div class="row" style="font-size:14px;gap:16px">${['A','B','C'].map(c=>`<span><i class="dot" style="background:${ABCC[c]}"></i><b>${c}</b> · ${cnt(c).length} itens · ${fmt(Math.round(share(c)))}% do valor</span>`).join('')}</div></button>
   <div class="kgrp">Entregas</div>
-  <div class="kpis">${K(ativas.length,'Entregas ativas','pendentes + em andamento','#7a1426','entregas','ativas')}${K(atr,'Entregas atrasadas','prazo vencido','#d42a3a','entregas','atrasada')}${K(and,'Em andamento','veículos em rota','#e8701a','entregas','andamento')}</div>
+  <div class="kpis">${K(ativas.length,'Entregas ativas','pendentes + em andamento','#2f7bff','entregas','ativas')}${K(atr,'Entregas atrasadas','prazo vencido','#d42a3a','entregas','atrasada')}${K(and,'Em andamento','veículos em rota','#e8701a','entregas','andamento')}</div>
   <div class="dash2">
     <div><h3>Alertas de estoque</h3><div class="list">${alerts.map(itemP).join('')||'<div class="empty">Nenhum produto abaixo do mínimo.</div>'}</div></div>
     <div><h3>Entregas ativas no mapa</h3><div id="dmap"></div><div class="list" style="margin-top:10px">${ativas.slice(0,4).map(itemD).join('')}</div></div>
   </div>`;
-  const colOf=d=>late(d)?'#d42a3a':d.status==='andamento'?'#e8701a':'#7a1426';
+  const colOf=d=>late(d)?'#d42a3a':d.status==='andamento'?'#e8701a':'#2f7bff';
   const m=MapView($('#dmap'),{points:()=>ativas.flatMap(d=>stops(d).map(p=>({...p,col:colOf(d)}))).concat(DEPOTS.filter(dp=>ativas.some(d=>d.o.nome===dp.nome)).map(dp=>({...dp,col:'#525453'}))),lines:()=>ativas.flatMap(d=>routeSegs(d,colOf(d),d.status==='pendente'))});
   m.fit(ativas.flatMap(d=>[d.o,...stops(d)]));
   bindLists();
@@ -778,7 +930,7 @@ function mNewDel(){
     m.draw()};
   const m=MapView($('#nmap'),{lat:-4.5,lon:-38.8,z:6,hint:'Toque no mapa para adicionar paradas · arraste para mover',
     points:()=>{const o=opt();return[{...st.o,k:'o',label:'CD'},...o.map((p,i)=>({...p,k:'d',label:String(i+1)}))]},
-    lines:()=>{const o=opt(),out=[];let a=st.o;for(const p of o){out.push([a,p,'#7a1426',false]);a=p}if(st.ret&&o.length)out.push([a,st.o,'#7a1426',true]);return out},
+    lines:()=>{const o=opt(),out=[];let a=st.o;for(const p of o){out.push([a,p,'#2f7bff',false]);a=p}if(st.ret&&o.length)out.push([a,st.o,'#2f7bff',true]);return out},
     onPick:g=>{g={lat:+g.lat.toFixed(5),lon:+g.lon.toFixed(5)};if(st.mode==='o'){st.o={nome:'Ponto marcado no mapa',...g};$('#osel').value='m'}else{const nm=nearName(g);st.ps.push({nome:nm?'Cliente em '+nm:'Parada '+(st.ps.length+1),...g})}upd()}});
   upd();
   $('#sheet').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;$('#sheet').querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
@@ -823,7 +975,7 @@ function mDel(id){
   <ol class="seq">${ps.map((p,i)=>`<li><span class="nb">${i+1}</span><div><b>${esc(p.nome)}</b><small>${fmt(Math.round(legs[i]))} km desde ${i?'a parada anterior':'o CD'}</small></div></li>`).join('')}${d.ret?`<li><span class="nb" style="background:var(--mut)">↩</span><div><b>Retorno ao ${esc(d.o.nome)}</b><small>${fmt(Math.round(km(ps[ps.length-1],d.o)*ROAD))} km</small></div></li>`:''}</ol>
   <b>Produtos</b><ul style="margin:6px 0 16px;padding-left:20px">${d.itens.map(i=>{const p=prod(i.pid);return`<li>${fmt(i.q)} ${esc(p?.un||'')} · ${esc(p?.nome||'Produto removido')}</li>`}).join('')}</ul>
   ${nx.length?(can('atualizarEntrega')?`<div class="row">${nx.map(([k,l,c])=>`<button class="btn ${c}" data-ns="${k}">${l}</button>`).join('')}</div>`:'<p style="color:var(--mut);font-size:14px">Seu cargo não permite atualizar esta entrega.</p>'):''}`,()=>mm.ro.disconnect());
-  const mm=MapView($('#dm'),{points:()=>[{...d.o,k:'o',label:'CD'},...ps.map((p,i)=>({...p,k:'d',label:ps.length>1?String(i+1):'Destino'}))],lines:()=>routeSegs(d,'#7a1426',d.status==='pendente')});mm.fit([d.o,...ps]);
+  const mm=MapView($('#dm'),{points:()=>[{...d.o,k:'o',label:'CD'},...ps.map((p,i)=>({...p,k:'d',label:ps.length>1?String(i+1):'Destino'}))],lines:()=>routeSegs(d,'#2f7bff',d.status==='pendente')});mm.fit([d.o,...ps]);
   $('#sheet').querySelectorAll('[data-ns]').forEach(b=>b.onclick=()=>{const k=b.dataset.ns;if(k==='cancelada')d.itens.forEach(i=>mov(prod(i.pid),i.q,'Estorno '+d.cod));d.status=k;log(`${{andamento:'Iniciou a rota da entrega',entregue:'Confirmou a entrega',cancelada:'Cancelou a entrega'}[k]} ${d.cod}`);save();toast('Status atualizado');mDel(id);render()});
 }
 
