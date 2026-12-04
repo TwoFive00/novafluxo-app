@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Nova Fluxo – Gestão Logística</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: um app de operação logística já lançado — direto, confiável, pronto para o pátio.
@@ -37,26 +37,11 @@ button{cursor:pointer}
 .num{font-family:"Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 /* login */
-#login{min-height:100vh;display:grid;grid-template-rows:auto 1fr}
-.lhead{background:var(--pri);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) 70px;position:relative;overflow:hidden}
-.lhead h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:700}
-.lhead p{margin:10px 0 0;max-width:56ch;opacity:.9}
-.lhead::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-120px;height:200px;border-radius:50%;border-top:10px solid rgb(255 255 255/.16)}
-.lwrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:28px;align-items:center;position:relative;z-index:1}
-.plaque{background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 12px 30px rgb(0 0 0/.25)}
-.plaque img{display:block;width:100%;height:auto}
-.brand{font-weight:600;opacity:.85;margin-bottom:12px}
 .tlogo{background:#fff;border-radius:10px;padding:7px 10px;display:flex;flex:none}.tlogo img{height:26px;width:auto;display:block}
 .foot{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:18px;border-top:1px solid var(--ln);color:var(--mut);font-size:14px}
 .foot img{height:64px;width:auto;background:#fff;border-radius:8px;padding:3px 6px}
 @media(max-width:480px){.top{gap:8px}.top h2{font-size:0!important}.tlogo{padding:6px 8px}.tlogo img{height:18px}.tb{width:40px;height:40px}}
-@media(max-width:700px){.lwrap{grid-template-columns:minmax(0,1fr)}.plaque{order:-1;max-width:340px}}
-.users{max-width:1100px;width:100%;margin:-44px auto 0;padding:0 max(5vw,16px) 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;position:relative}
-.ucard{background:var(--bg);border:1px solid var(--ln);border-radius:16px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 20px rgb(15 30 70/.08);transition:transform .15s,border-color .15s}
-.ucard:hover{transform:translateY(-3px);border-color:var(--pri)}
 .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;flex:none}
-.ucard b{font-size:18px;line-height:1.2}.ucard small{color:var(--mut);font-size:14px}
-.note{color:var(--mut);font-size:13px;padding:0 max(5vw,16px) 24px;max-width:1100px;margin:0 auto;width:100%}
 /* shell */
 .top{background:var(--pri);color:#fff;padding:14px max(4vw,16px);display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20}
 .top h2{margin:0;font-size:22px;font-weight:700;flex:1}
@@ -151,7 +136,6 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .aif button{width:48px;flex:none;border-radius:12px;border:0;background:var(--acc);color:#fff}
 @media(max-width:600px){#ai{inset:0 0 61px 0;width:auto;height:auto;border-radius:0;border:0}.fab{right:14px;bottom:74px;height:52px;padding:0 16px 0 13px}}
 .top{padding-top:max(14px,env(safe-area-inset-top));padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
-.lhead{padding-top:max(clamp(28px,5vw,56px),calc(env(safe-area-inset-top) + 18px))}
 #modal .sheet{padding-bottom:max(24px,calc(env(safe-area-inset-bottom) + 16px))}
 .fab{bottom:calc(78px + env(safe-area-inset-bottom))}
 @media(max-width:600px){#ai{top:0;bottom:calc(61px + env(safe-area-inset-bottom))}.aih{padding-top:max(12px,env(safe-area-inset-top))}.fab{bottom:calc(74px + env(safe-area-inset-bottom))}}
@@ -170,6 +154,80 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .eco{background:rgb(20 137 90/.1);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
 .seq{list-style:none;margin:8px 0 16px;padding:0;display:flex;flex-direction:column;gap:10px}.seq li{display:flex;gap:10px;align-items:center}.seq small{display:block;color:var(--mut);font-size:13px}
 .tile{opacity:0;transition:opacity .2s}.tile.ok{opacity:1}
+/* ---------- tela de entrada (sempre escura: preto, azul-marinho, azul elétrico e ciano) ---------- */
+#login{--lb0:#04070d;--lb1:#071226;--lb2:#0b1a33;--lblue:#2f7bff;--lcyan:#22d3ee;--lt:#e8eefc;--lm:#93a4c3;--lline:rgb(148 163 184/.14);
+  position:relative;min-height:100vh;min-height:100dvh;background:radial-gradient(120% 80% at 85% -10%,#0d2552 0%,transparent 55%),linear-gradient(180deg,var(--lb1) 0%,var(--lb0) 70%);color:var(--lt);font-family:Manrope,Barlow,system-ui,sans-serif;overflow:hidden;color-scheme:dark}
+body:has(#login:not([hidden])){background:#04070d}
+#login .lg-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 30% at 10% 20%,rgb(47 123 255/.10),transparent 70%),linear-gradient(rgb(148 163 184/.04) 1px,transparent 1px) 0 0/100% 56px;mask-image:linear-gradient(#000 40%,transparent)}
+#login>*{position:relative}
+.lg-top{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:max(18px,env(safe-area-inset-top)) max(4vw,16px) 0}
+.lg-brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.lg-mark{width:52px;height:52px;border-radius:14px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 0 0 1px rgb(255 255 255/.08),0 8px 24px -8px rgb(47 123 255/.5);overflow:hidden}
+.lg-mark img{width:46px;height:auto;display:block}
+.lg-brand b{display:block;font-size:20px;font-weight:800;letter-spacing:.06em;line-height:1.1}
+.lg-brand small{display:block;color:var(--lcyan);font-size:13.5px;font-weight:600}
+.lg-secure{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:14px;border:1px solid rgb(34 211 238/.25);background:rgb(34 211 238/.06);color:var(--lcyan)}
+.lg-secure svg{width:26px;height:26px;flex:none}
+.lg-secure b{display:block;font-size:14px;color:var(--lt);line-height:1.2}.lg-secure small{display:block;font-size:12.5px;color:var(--lm)}
+.lg-hero{max-width:1200px;margin:0 auto;padding:clamp(22px,4vw,44px) max(4vw,16px) 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center}
+.lg-kicker{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--lcyan);padding:6px 12px;border-radius:99px;background:rgb(34 211 238/.08);border:1px solid rgb(34 211 238/.18)}
+.lg-kicker i{width:7px;height:7px;border-radius:50%;background:var(--lcyan);box-shadow:0 0 0 4px rgb(34 211 238/.15)}
+#login h1{margin:16px 0 12px;font-size:clamp(34px,5vw,54px);line-height:1.04;font-weight:800;letter-spacing:-.02em;text-wrap:balance;color:var(--lt)}
+#login h1 span{color:var(--lblue);background:linear-gradient(90deg,#2f7bff,#3fa0ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lg-copy p{margin:0;font-size:17px;line-height:1.6;color:var(--lm);max-width:48ch}
+.lg-stats{display:grid;grid-template-columns:repeat(3,minmax(0,max-content));gap:10px;margin-top:22px}
+.lg-stats div{padding:10px 14px;border-radius:12px;background:rgb(255 255 255/.03);border:1px solid var(--lline);min-width:0}
+.lg-stats b{display:block;font-size:22px;font-weight:800;color:var(--lt);line-height:1.1}.lg-stats small{color:var(--lm);font-size:13px}
+.lg-art{margin:0;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:600/380;border:1px solid var(--lline);box-shadow:0 30px 60px -30px rgb(0 0 0/.8),0 0 0 1px rgb(47 123 255/.08);background:#081427}
+.lg-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lg-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(4 7 13/.55),transparent 22%),linear-gradient(0deg,rgb(4 7 13/.3),transparent 14%);pointer-events:none}
+.lg-art figcaption{position:absolute;left:14px;top:12px;z-index:1;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--lt);padding:6px 11px;border-radius:99px;background:rgb(4 7 13/.65);border:1px solid var(--lline);backdrop-filter:blur(6px)}
+.lg-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgb(34 197 94/.2)}
+.lg-section{max-width:1200px;margin:0 auto;padding:22px max(4vw,16px) 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.lg-section h2{margin:0;font-size:20px;font-weight:800;color:var(--lt)}.lg-section span{color:var(--lm);font-size:14px}
+.lg-cards{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.lgc{--rc:#2f7bff;position:relative;display:flex;flex-direction:column;gap:12px;text-align:left;padding:18px 16px 14px;border-radius:18px;border:1px solid var(--lline);background:linear-gradient(180deg,rgb(255 255 255/.045),rgb(255 255 255/.015)),var(--lb1);color:var(--lt);font-family:inherit;cursor:pointer;min-height:44px;overflow:hidden;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;animation:lgUp .5s ease both;animation-delay:calc(var(--i)*70ms + 120ms)}
+.lgc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--rc);opacity:.85}
+.lgc::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 0%,color-mix(in srgb,var(--rc) 22%,transparent),transparent 70%);opacity:0;transition:opacity .22s;pointer-events:none}
+.lgc:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--rc) 55%,transparent);box-shadow:0 18px 40px -18px color-mix(in srgb,var(--rc) 60%,transparent)}
+.lgc:hover::after,.lgc:focus-visible::after{opacity:1}
+.lgc:active{transform:translateY(-1px) scale(.985)}
+.lgc:focus-visible{outline:2px solid var(--lcyan);outline-offset:3px}
+.lgc.sel{border-color:var(--rc);box-shadow:0 0 0 3px color-mix(in srgb,var(--rc) 40%,transparent),0 18px 40px -18px color-mix(in srgb,var(--rc) 70%,transparent);transform:scale(1.02)}
+.lgc.sel .lg-go{background:var(--rc);color:#fff}
+.lg-r1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lg-ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:var(--rc);background:color-mix(in srgb,var(--rc) 16%,transparent);border:1px solid color-mix(in srgb,var(--rc) 35%,transparent);flex:none}
+.lg-ic svg{width:24px;height:24px}
+.lg-adm{font-size:12px;font-weight:700;color:#bcd4ff;padding:4px 9px;border-radius:99px;background:rgb(47 123 255/.16);border:1px solid rgb(47 123 255/.35);white-space:nowrap}
+.lgc b.n{font-size:17px;font-weight:800;line-height:1.25}
+.lgc .c{display:block;font-size:14px;color:var(--lm);margin-top:2px}
+.lg-perm{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--lm);gap:8px}
+.lg-perm b{color:var(--lt);font-weight:700}
+.lg-seg{display:flex;gap:3px;margin-top:6px}.lg-seg i{flex:1;height:5px;border-radius:3px;background:rgb(148 163 184/.18)}.lg-seg i.on{background:var(--rc)}
+.lg-r3{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--lline);font-size:12.5px;color:var(--lm)}
+.lg-r3 span{display:flex;align-items:center;gap:6px}.lg-r3 svg{width:16px;height:16px;color:var(--lcyan)}
+.lg-go{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.06);color:var(--lt);transition:transform .22s,background .22s}
+.lg-go svg{width:18px;height:18px}
+.lgc:hover .lg-go{transform:translateX(3px);background:color-mix(in srgb,var(--rc) 30%,transparent)}
+.lg-note{max-width:1200px;margin:12px auto 0;padding:0 max(4vw,16px);color:#6f7f9c;font-size:13px}
+.lg-foot{max-width:1200px;margin:28px auto 0;padding:18px max(4vw,16px) max(22px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:24px;border-top:1px solid var(--lline)}
+.lg-feats{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lg-feats>div{display:flex;gap:12px;align-items:flex-start}
+.lg-fi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--lcyan);background:rgb(34 211 238/.08);border:1px solid rgb(34 211 238/.2);flex:none}
+.lg-fi svg{width:20px;height:20px}
+.lg-feats b{display:block;font-size:15px;color:var(--lt)}.lg-feats small{display:block;font-size:13px;color:var(--lm);line-height:1.4}
+.lg-fbrand{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.lg-fbrand img{height:30px;width:auto;background:#fff;border-radius:8px;padding:5px 9px;display:block}
+.lg-fbrand small{color:var(--lm);font-size:12.5px}
+.lg-copy,.lg-art,.lg-top,.lg-foot,.lg-section{animation:lgUp .6s ease both}
+.lg-art{animation-delay:.12s}
+@keyframes lgUp{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:1080px){.lg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.lg-hero{grid-template-columns:minmax(0,1fr)}.lg-art{order:-1;max-height:300px;aspect-ratio:16/9}.lg-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.lg-foot{flex-direction:column;align-items:stretch}.lg-fbrand{align-items:flex-start;flex-direction:row;align-items:center;gap:10px}}
+@media(max-width:600px){.lg-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.lg-stats div{padding:9px 10px}.lg-stats b{font-size:20px}.lg-stats small{font-size:12px;line-height:1.3;display:block}.lg-cards{grid-template-columns:minmax(0,1fr)}.lg-feats{grid-template-columns:minmax(0,1fr)}.lg-secure small{display:none}.lg-secure{padding:7px 10px}.lg-brand b{font-size:17px}.lg-mark{width:44px;height:44px}.lg-mark img{width:38px}.lg-art{aspect-ratio:600/330;border-radius:16px}.lg-copy p{font-size:16px}}
+@media(max-width:380px){.lg-secure span{display:none}}
+@media(prefers-reduced-motion:reduce){#login *,#login *::before,#login *::after{animation:none!important;transition:none!important}.lgc:hover,.lgc.sel{transform:none}}
 .tiles-on .land,.tiles-on .land2,.tiles-on .st{fill:none}.tiles-on .stn{display:none}
 .grat{stroke:light-dark(#9dbbdc,#22304a);stroke-width:.6}
 .city circle{fill:var(--ink)}.city text{font-size:11.5px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;font-weight:600}
@@ -178,7 +236,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .sheet{background:var(--bg);width:min(760px,100%);max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px max(4vw,18px) 24px;animation:up .22s ease-out}
 @media(min-width:800px){#modal{align-items:center;padding:20px}.sheet{border-radius:20px}}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
-@media(prefers-reduced-motion:reduce){.sheet{animation:none}.ucard{transition:none}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
 .sheet h3{margin:0 0 14px;font-size:24px}
 .sh{display:flex;align-items:center;gap:10px}.sh h3{flex:1;margin:0}
 .x{width:44px;height:44px;border-radius:50%;border:0;background:var(--sf);font-size:22px}
@@ -216,16 +274,103 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 <body>
 
 <section id="login">
-  <div class="lhead">
-    <div class="lwrap">
-      <div><div class="brand">Nova Fluxo · Gestão logística</div>
-      <h1>Quem está acessando?</h1>
-      <p>Escolha um perfil para entrar. Cada cargo tem permissões diferentes no estoque e nas entregas.</p></div>
-      <div class="plaque"><img src="logo.jpg" alt="Logo Nova Fluxo"></div>
+  <div class="lg-glow" aria-hidden="true"></div>
+  <header class="lg-top">
+    <div class="lg-brand">
+      <span class="lg-mark"><img src="emblema.jpg" alt=""></span>
+      <span><b>NOVA FLUXO</b><small>Gestão Logística</small></span>
     </div>
+    <div class="lg-secure" title="Acesso controlado por cargo e permissões">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      <span><b>Sistema seguro</b><small>Acesso por permissões</small></span>
+    </div>
+  </header>
+
+  <div class="lg-hero">
+    <div class="lg-copy">
+      <span class="lg-kicker"><i></i>Plataforma de gestão logística</span>
+      <h1>Quem está <span>acessando?</span></h1>
+      <p>Escolha um perfil para entrar. Cada cargo possui permissões específicas para gerenciar as operações logísticas.</p>
+      <div class="lg-stats" id="lgstats"></div>
+    </div>
+    <figure class="lg-art" aria-label="Ilustração de um centro de distribuição com docas e caminhões">
+      <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2142"/><stop offset=".65" stop-color="#081427"/><stop offset="1" stop-color="#050b17"/></linearGradient>
+          <linearGradient id="lgWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2d4f"/><stop offset="1" stop-color="#101d36"/></linearGradient>
+          <linearGradient id="lgDoor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeeff"/><stop offset=".55" stop-color="#5fb8ff"/><stop offset="1" stop-color="#1f5fbf"/></linearGradient>
+          <linearGradient id="lgBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd8ff" stop-opacity=".35"/><stop offset="1" stop-color="#7fd8ff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="lgFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1629"/><stop offset="1" stop-color="#050a14"/></linearGradient>
+          <linearGradient id="lgTrailer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eef6"/><stop offset="1" stop-color="#b8c4d6"/></linearGradient>
+          <radialGradient id="lgLamp"><stop offset="0" stop-color="#bfeaff" stop-opacity=".9"/><stop offset="1" stop-color="#bfeaff" stop-opacity="0"/></radialGradient>
+          <pattern id="lgRib" width="9" height="10" patternUnits="userSpaceOnUse"><rect width="9" height="10" fill="none"/><path d="M0 0V10" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+          <pattern id="lgShut" width="10" height="5" patternUnits="userSpaceOnUse"><path d="M0 4.5H10" stroke="#0b1a33" stroke-opacity=".35"/></pattern>
+        </defs>
+        <rect width="600" height="380" fill="url(#lgSky)"/>
+        <g fill="#cfe6ff" opacity=".55"><circle cx="70" cy="34" r="1"/><circle cx="150" cy="58" r=".8"/><circle cx="238" cy="22" r="1.1"/><circle cx="330" cy="48" r=".8"/><circle cx="420" cy="18" r="1"/><circle cx="500" cy="52" r=".9"/><circle cx="560" cy="30" r="1"/></g>
+        <path d="M0 150 L60 138 L120 146 L190 128 L260 140 L330 124 L400 138 L470 126 L540 140 L600 132 V200 H0Z" fill="#0a1830"/>
+        <!-- galpão -->
+        <rect x="30" y="112" width="540" height="182" fill="url(#lgWall)"/>
+        <rect x="30" y="112" width="540" height="182" fill="url(#lgRib)"/>
+        <path d="M22 112 H578 V104 H22Z" fill="#24406e"/>
+        <rect x="22" y="104" width="556" height="2" fill="#4f8dff" opacity=".7"/>
+        <rect x="214" y="128" width="172" height="26" rx="4" fill="#0a1426" stroke="#2f7bff" stroke-opacity=".6"/>
+        <text x="300" y="146" text-anchor="middle" font-family="Manrope,Barlow,sans-serif" font-size="12.5" font-weight="800" fill="#8fdcff" letter-spacing="1">NOVA FLUXO · CD 01</text>
+        <g fill="#6cc4ff" opacity=".8"><rect x="60" y="164" width="40" height="8" rx="2"/><rect x="500" y="164" width="40" height="8" rx="2"/></g>
+        <!-- docas -->
+        <g id="lgDocks">
+          <g transform="translate(52 0)"><rect x="0" y="186" width="74" height="96" rx="3" fill="url(#lgDoor)"/><rect x="0" y="186" width="74" height="96" fill="url(#lgShut)"/><rect x="0" y="186" width="74" height="40" fill="#0e1e38"/><rect x="0" y="186" width="74" height="40" fill="url(#lgShut)"/><g fill="#8a6a3c"><rect x="10" y="252" width="22" height="22"/><rect x="36" y="258" width="22" height="16"/></g><g fill="#b08850"><rect x="12" y="236" width="18" height="16"/></g><rect x="-6" y="180" width="86" height="6" rx="2" fill="#203a66"/></g>
+          <g transform="translate(150 0)"><rect x="0" y="186" width="74" height="96" rx="3" fill="#0d1c35"/><rect x="0" y="186" width="74" height="96" fill="url(#lgShut)"/><rect x="-6" y="180" width="86" height="6" rx="2" fill="#203a66"/></g>
+          <g transform="translate(248 0)"><rect x="0" y="186" width="74" height="96" rx="3" fill="url(#lgDoor)"/><rect x="0" y="186" width="74" height="30" fill="#0e1e38"/><rect x="0" y="186" width="74" height="30" fill="url(#lgShut)"/><rect x="-6" y="180" width="86" height="6" rx="2" fill="#203a66"/></g>
+          <g transform="translate(346 0)"><rect x="0" y="186" width="74" height="96" rx="3" fill="url(#lgDoor)"/><rect x="0" y="186" width="74" height="52" fill="#0e1e38"/><rect x="0" y="186" width="74" height="52" fill="url(#lgShut)"/><g fill="#8a6a3c"><rect x="16" y="256" width="24" height="20"/></g><rect x="-6" y="180" width="86" height="6" rx="2" fill="#203a66"/></g>
+          <g transform="translate(444 0)"><rect x="0" y="186" width="74" height="96" rx="3" fill="#0d1c35"/><rect x="0" y="186" width="74" height="96" fill="url(#lgShut)"/><rect x="-6" y="180" width="86" height="6" rx="2" fill="#203a66"/></g>
+        </g>
+        <g fill="#9fe2ff"><circle cx="89" cy="176" r="2.4"/><circle cx="187" cy="176" r="2.4"/><circle cx="285" cy="176" r="2.4"/><circle cx="383" cy="176" r="2.4"/><circle cx="481" cy="176" r="2.4"/></g>
+        <g fill="url(#lgLamp)"><circle cx="89" cy="176" r="16"/><circle cx="285" cy="176" r="16"/><circle cx="383" cy="176" r="16"/></g>
+        <!-- piso e faixa da doca -->
+        <rect x="0" y="286" width="600" height="94" fill="url(#lgFloor)"/>
+        <rect x="30" y="282" width="540" height="8" fill="#152745"/>
+        <g fill="#f5c542" opacity=".85"><rect x="52" y="290" width="74" height="3"/><rect x="150" y="290" width="74" height="3"/><rect x="248" y="290" width="74" height="3"/><rect x="346" y="290" width="74" height="3"/><rect x="444" y="290" width="74" height="3"/></g>
+        <path d="M0 334 H600" stroke="#2f7bff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="26 18"/>
+        <!-- carretas encostadas -->
+        <g><rect x="242" y="214" width="86" height="80" rx="3" fill="url(#lgTrailer)"/><path d="M285 216 V292" stroke="#9aa8bd" stroke-width="1.5"/><g fill="#7d8ba1"><rect x="250" y="226" width="3" height="58"/><rect x="317" y="226" width="3" height="58"/></g><rect x="242" y="214" width="86" height="7" fill="#2f7bff"/><rect x="240" y="292" width="90" height="5" rx="1" fill="#1d2633"/><g fill="#ff4d5e"><rect x="246" y="284" width="8" height="5" rx="1"/><rect x="316" y="284" width="8" height="5" rx="1"/></g><g fill="#0a0f18"><rect x="252" y="297" width="20" height="13" rx="3"/><rect x="298" y="297" width="20" height="13" rx="3"/></g></g>
+        <g><rect x="340" y="222" width="86" height="72" rx="3" fill="url(#lgTrailer)"/><path d="M383 224 V292" stroke="#9aa8bd" stroke-width="1.5"/><rect x="340" y="222" width="86" height="7" fill="#22d3ee"/><rect x="338" y="292" width="90" height="5" rx="1" fill="#1d2633"/><g fill="#ff4d5e"><rect x="344" y="284" width="8" height="5" rx="1"/><rect x="414" y="284" width="8" height="5" rx="1"/></g><g fill="#0a0f18"><rect x="350" y="297" width="20" height="13" rx="3"/><rect x="396" y="297" width="20" height="13" rx="3"/></g></g>
+        <!-- caminhão em movimento -->
+        <g transform="translate(28 300)">
+          <rect x="0" y="6" width="190" height="52" rx="4" fill="url(#lgTrailer)"/>
+          <rect x="0" y="40" width="190" height="6" fill="#2f7bff"/>
+          <rect x="0" y="34" width="190" height="3" fill="#22d3ee" opacity=".9"/>
+          <text x="18" y="27" font-family="Manrope,Barlow,sans-serif" font-size="13" font-weight="800" fill="#13284d">NOVA FLUXO</text>
+          <path d="M194 22 H226 L244 36 V58 H194Z" fill="#dfe7f2"/>
+          <path d="M224 26 L238 38 H222 Z" fill="#1a3a6a"/>
+          <rect x="196" y="26" width="22" height="12" rx="2" fill="#1a3a6a"/>
+          <rect x="240" y="44" width="6" height="6" rx="1" fill="#fff3b0"/>
+          <g fill="#0a0f18" stroke="#2b3647" stroke-width="3"><circle cx="30" cy="60" r="9"/><circle cx="52" cy="60" r="9"/><circle cx="160" cy="60" r="9"/><circle cx="226" cy="60" r="9"/></g>
+          <ellipse cx="262" cy="48" rx="20" ry="6" fill="url(#lgLamp)"/>
+        </g>
+        <!-- postes de luz -->
+        <g stroke="#2a3d60" stroke-width="3"><path d="M565 300 V214"/><path d="M14 300 V214"/></g>
+        <g fill="#cfeeff"><rect x="555" y="210" width="18" height="5" rx="2"/><rect x="5" y="210" width="18" height="5" rx="2"/></g>
+        <path d="M549 216 L579 216 L600 300 L528 300Z" fill="url(#lgBeam)"/>
+        <path d="M-1 216 L29 216 L50 300 L-22 300Z" fill="url(#lgBeam)"/>
+        <rect width="600" height="380" fill="url(#lgSky)" opacity=".08"/>
+      </svg>
+      <figcaption><span class="lg-dot"></span>Operação em tempo real</figcaption>
+    </figure>
   </div>
-  <div class="users" id="users"></div>
-  <p class="note">Nomes e cargos fictícios, usados como exemplo para a apresentação.</p>
+
+  <div class="lg-section"><h2>Selecione seu perfil</h2><span id="lgcount"></span></div>
+  <div class="lg-cards" id="users"></div>
+  <p class="lg-note">Nomes e cargos fictícios, usados como exemplo para a apresentação.</p>
+
+  <footer class="lg-foot">
+    <div class="lg-feats">
+      <div><span class="lg-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg></span><span><b>Controle Total</b><small>Sua operação em um só lugar.</small></span></div>
+      <div><span class="lg-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b>Mais Segurança</b><small>Acesso por cargo e permissões.</small></span></div>
+      <div><span class="lg-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span><b>Decisões Inteligentes</b><small>Informações para melhorar os resultados logísticos.</small></span></div>
+    </div>
+    <div class="lg-fbrand"><img src="letreiro.jpg" alt="Nova Fluxo"><small>Gestão Logística</small></div>
+  </footer>
 </section>
 
 <div id="shell" hidden>
@@ -467,6 +612,12 @@ const prep=f=>({...f,rs:f.rs.map(p=>{let a=180,b=90,c=-180,d=-90;for(const[lo,la
   LIVE.forEach(d=>d())})();
 
 /* ---------- mapa (Web Mercator em SVG) ---------- */
+/* cores do mapa: quanto mais zoom, mais colorido (cz vai de 0 a 1) */
+const mapDark=()=>{const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g);return m?(+m[0]*.3+ +m[1]*.59+ +m[2]*.11)<128:false};
+const MC={sea:(cz,dk)=>dk?`hsl(212 ${35+30*cz}% ${9+9*cz}%)`:`hsl(208 ${20+55*cz}% ${83-15*cz}%)`,
+  st:(i,cz,dk)=>{const h=(i*137.508+20)%360;return dk?`hsl(${h} ${10+40*cz}% ${17+11*cz}%)`:`hsl(${h} ${12+55*cz}% ${93-15*cz}%)`},
+  nb:(cz,dk)=>dk?`hsl(38 ${6+16*cz}% ${13+4*cz}%)`:`hsl(38 ${8+26*cz}% ${88-7*cz}%)`,
+  br:(cz,dk)=>dk?`hsl(150 ${10+30*cz}% ${17+8*cz}%)`:`hsl(130 ${12+40*cz}% ${92-14*cz}%)`};
 function MapView(el,o={}){
   el.classList.add('map');
   el.innerHTML=`<svg aria-label="Mapa"></svg><div class="mctl"><button type="button" data-z="1" aria-label="Aproximar">+</button><button type="button" data-z="-1" aria-label="Afastar">−</button></div><div class="mlbl">${o.hint||'Arraste para mover · role para zoom'}</div>`;
@@ -477,18 +628,20 @@ function MapView(el,o={}){
   const view=()=>{const W=svg.clientWidth||600,H=svg.clientHeight||300,[cx,cy]=proj(c.lat,c.lon);return{W,H,ox:cx-W/2,oy:cy-H/2}};
   const draw=()=>{
     const {W,H,ox,oy}=view();const P=(la,lo)=>{const[x,y]=proj(la,lo);return[x-ox,y-oy]};let h='';
+    const cz=Math.max(0,Math.min(1,(z-3)/6)),dk=mapDark();
+    h+=`<rect width="${W}" height="${H}" style="fill:${MC.sea(cz,dk)}"/>`;
     const n=2**z,x0=Math.floor(ox/256),x1=Math.floor((ox+W)/256),y0=Math.max(0,Math.floor(oy/256)),y1=Math.min(n-1,Math.floor((oy+H)/256));
-    if(TILES.ok)for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){const wx=((tx%n)+n)%n;h+=`<image class="tile" href="https://tile.openstreetmap.org/${z}/${wx}/${ty}.png" x="${tx*256-ox}" y="${ty*256-oy}" width="256" height="256"/>`}
+    if(TILES.ok)for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){const wx=((tx%n)+n)%n;h+=`<image class="tile" href="https://tile.openstreetmap.org/${z}/${wx}/${ty}.png" x="${tx*256-ox}" y="${ty*256-oy}" width="256" height="256" style="filter:saturate(${(.25+.85*cz).toFixed(2)})"/>`}
     const step=z>=8?1:z>=6?2:5;
     if(!tilesOk){for(let la=-35;la<=10;la+=step){const[,y]=P(la,0);h+=`<line class="grat" x1="0" x2="${W}" y1="${y}" y2="${y}"/>`}for(let lo=-80;lo<=-30;lo+=step){const[x]=P(0,lo);h+=`<line class="grat" y1="0" y2="${H}" x1="${x}" x2="${x}"/>`}}
     const vis=r=>{const[x1,y1]=P(r.b[3],r.b[0]),[x2,y2]=P(r.b[1],r.b[2]);return x2>-20&&y2>-20&&x1<W+20&&y1<H+20};
     const path=rs=>{let s='';for(const r of rs){if(!vis(r))continue;let k='',lx=1e9,ly=1e9;for(const[lo,la]of r.p){const[x,y]=P(la,lo);if(k&&Math.abs(x-lx)+Math.abs(y-ly)<.9)continue;k+=(k?'L':'M')+x.toFixed(1)+','+y.toFixed(1);lx=x;ly=y}if(k)s+=k+'Z'}return s};
     if(GEO.land){
-      for(const f of GEO.land){if(GEO.states&&f.id==='BRA')continue;const d=path(f.rs);if(d)h+=`<path class="${f.id==='BRA'?'land':'land2'}" d="${d}"/>`}
-      if(GEO.states){for(const f of GEO.states){const d=path(f.rs);if(d)h+=`<path class="st" d="${d}"/>`}
+      for(const f of GEO.land){if(GEO.states&&f.id==='BRA')continue;const d=path(f.rs);if(d)h+=`<path class="${f.id==='BRA'?'land':'land2'}" d="${d}"${tilesOk?'':` style="fill:${f.id==='BRA'?MC.br(cz,dk):MC.nb(cz,dk)}"`}/>`}
+      if(GEO.states){GEO.states.forEach((f,i)=>{const d=path(f.rs);if(d)h+=`<path class="st" d="${d}"${tilesOk?'':` style="fill:${MC.st(i,cz,dk)}"`}/>`});
         const br=GEO.land.find(f=>f.id==='BRA');if(br)h+=`<path class="brl" d="${path(br.rs)}"/>`;
         if(z>=5&&z<=8)for(const f of GEO.states){const[x,y]=P(f.c[1],f.c[0]);if(x>0&&y>0&&x<W&&y<H)h+=`<text class="stn" x="${x}" y="${y}" text-anchor="middle">${esc(f.n)}</text>`}}
-    }else h+=`<path class="land" d="M${BR.map(([lo,la])=>P(la,lo).map(v=>v.toFixed(1)).join(',')).join('L')}Z"/>`;
+    }else h+=`<path class="land" d="M${BR.map(([lo,la])=>P(la,lo).map(v=>v.toFixed(1)).join(',')).join('L')}Z"${tilesOk?'':` style="fill:${MC.br(cz,dk)}"`}/>`;
     for(const[nm,la,lo,cap]of CITIES){if(!cap&&z<7)continue;const[x,y]=P(la,lo);if(x<-50||y<-20||x>W+50||y>H+20)continue;h+=`<g class="city"><circle cx="${x}" cy="${y}" r="${cap?3:2.3}"/>${z>=5||(cap&&z>=4&&['Fortaleza','São Paulo','Brasília','Manaus','Salvador','Recife','Porto Alegre'].includes(nm))?`<text x="${x+6}" y="${y+4}">${esc(nm)}</text>`:''}</g>`}
     for(const[a,b,col,dash]of(o.lines?.()||[])){const[x1,y1]=P(a.lat,a.lon),[x2,y2]=P(b.lat,b.lon);h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col||'#7a1426'}" stroke-width="3.5" stroke-linecap="round" ${dash?'stroke-dasharray="2 7"':''}/>`}
     for(const p of(o.points?.()||[])){const[x,y]=P(p.lat,p.lon);const col=p.col||(p.k==='o'?'#7a1426':'#e8701a');h+=`<g transform="translate(${x},${y})"><path d="M0 0c-7-9-11-14-11-19a11 11 0 0 1 22 0c0 5-4 10-11 19z" fill="${col}" stroke="#fff" stroke-width="2"/><circle cy="-19" r="4" fill="#fff"/>${p.label?`<text x="14" y="-14" font-size="12.5" font-weight="700" fill="var(--ink)" stroke="var(--bg)" stroke-width="3" paint-order="stroke">${esc(p.label)}</text>`:''}</g>`}
@@ -510,8 +663,23 @@ function MapView(el,o={}){
 }
 
 /* ---------- login ---------- */
-const renderUsers=()=>{$('#users').innerHTML=USERS.map(u=>`<button class="ucard" data-u="${u.id}"><div class="av" style="background:${u.cor}">${ini(u.nome)}</div><div><b>${esc(u.nome)}</b><br><small>${esc(u.cargo)}</small></div><span class="tag t-pri">${u.p.length} de ${PERMS.length} permissões</span></button>`).join('')};
-$('#users').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;S.uid=+b.dataset.u;save();log('Entrou no sistema');go(location.hash.slice(1)||'dashboard');const n=alerts().length;if(S.cfg.notif&&n)setTimeout(()=>toast(`Você tem ${n} alerta${n>1?'s':''}: toque no sino para ver`),500)});
+/* cartões da tela de entrada: tudo vem de USERS e PERMS (nada escrito à mão) */
+const LG_ROLE=[[/gerente/i,'#3b82f6','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],[/armaz|supervis/i,'#22c55e','<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/>'],[/estoque|analis/i,'#a855f7','<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/>'],[/transport|coorden/i,'#f97316','<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/>'],[/motorista/i,'#ef4444','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 14.5V21M9.6 11.3L3.5 9.5M14.4 11.3l6.1-1.8"/>']];
+const lgRole=u=>LG_ROLE.find(r=>r[0].test(u.cargo))||[null,'#2f7bff','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'];
+const lgSvg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const renderUsers=()=>{
+  $('#users').innerHTML=USERS.map((u,i)=>{const[,c,ico]=lgRole(u),n=u.p.length,adm=u.p.includes('usuarios');
+    return`<button class="lgc" data-u="${u.id}" style="--rc:${c};--i:${i}" aria-label="Entrar como ${esc(u.nome)}, ${esc(u.cargo)}, ${n} de ${PERMS.length} permissões">
+      <div class="lg-r1"><span class="lg-ic">${lgSvg(ico)}</span>${adm?'<span class="lg-adm">Administrador</span>':''}</div>
+      <div><b class="n">${esc(u.nome)}</b><span class="c">${esc(u.cargo)}</span></div>
+      <div><div class="lg-perm"><span>Permissões</span><span><b>${n}</b> de ${PERMS.length}</span></div><div class="lg-seg">${PERMS.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div></div>
+      <div class="lg-r3"><span>${lgSvg('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>')}Acesso protegido</span><span class="lg-go">${lgSvg('<path d="M5 12h14M13 6l6 6-6 6"/>')}</span></div>
+    </button>`}).join('');
+  $('#lgcount').textContent=`${USERS.length} perfis disponíveis`;
+  $('#lgstats').innerHTML=[[USERS.length,'perfis de acesso'],[PERMS.length,'tipos de permissão'],[new Set(USERS.map(u=>u.setor)).size,'setores da operação']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
+};
+const enterAs=id=>{S.uid=id;save();log('Entrou no sistema');go(location.hash.slice(1)||'dashboard');const n=alerts().length;if(S.cfg.notif&&n)setTimeout(()=>toast(`Você tem ${n} alerta${n>1?'s':''}: toque no sino para ver`),500)};
+$('#users').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b||$('#users .lgc.sel'))return;b.classList.add('sel');const id=+b.dataset.u;const go2=()=>{b.classList.remove('sel');enterAs(id)};matchMedia('(prefers-reduced-motion: reduce)').matches?go2():setTimeout(go2,200)});
 
 /* ---------- navegação ---------- */
 const TABS=[['dashboard','Dashboard','dash'],['estoque','Estoque','box'],['entregas','Entregas','truck'],['perfil','Perfil','user']];
