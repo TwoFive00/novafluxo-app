@@ -618,7 +618,7 @@ const renderUsers=()=>{
   $('#lgcount').textContent=`${USERS.length} perfis disponíveis`;
   $('#lgstats').innerHTML=[[USERS.length,'perfis de acesso'],[PERMS.length,'tipos de permissão'],[new Set(USERS.map(u=>u.setor)).size,'setores da operação']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
 };
-const enterAs=id=>{S.uid=id;save();log('Entrou no sistema');go(location.hash.slice(1)||'dashboard');const n=alerts().length;if(S.cfg.notif&&n)setTimeout(()=>toast(`Você tem ${n} alerta${n>1?'s':''}: toque no sino para ver`),500)};
+const enterAs=id=>{S.uid=id;save();log('Entrou no sistema');go(location.hash.slice(1)||'dashboard');const n=alerts().length;if(willAskNotif())maybeAskNotif();else if(S.cfg.notif&&n)setTimeout(()=>toast(`Você tem ${n} alerta${n>1?'s':''}: toque no sino para ver`),500);notifyNewAlerts()};
 $('#users').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b||$('#users .lgc.sel'))return;b.classList.add('sel');const id=+b.dataset.u;const go2=()=>{b.classList.remove('sel');enterAs(id)};matchMedia('(prefers-reduced-motion: reduce)').matches?go2():setTimeout(go2,200)});
 
 /* ---------- navegação ---------- */
@@ -638,15 +638,58 @@ let BIP=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault(
 window.addEventListener('appinstalled',()=>{BIP=null;toast('App instalado na tela inicial')});
 const IN_APK=/NovaFluxoApp/.test(navigator.userAgent);
 if(!IN_APK&&!window.claude&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---------- notificações do sistema (celular/navegador) ---------- */
+const NOTIF={
+  inClaude:()=>!!window.claude&&!IN_APK,
+  status(){if(IN_APK&&window.NovaApp?.notifStatus)return NovaApp.notifStatus();if(this.inClaude())return'unsupported';if(!('Notification' in window))return'unsupported';return Notification.permission},
+  request(){if(IN_APK&&window.NovaApp?.requestNotif)return new Promise(res=>{const t=setTimeout(()=>res(NOTIF.status()),60000);window.onNotifPerm=r=>{clearTimeout(t);res(r)};NovaApp.requestNotif()});
+    if(this.status()==='unsupported')return Promise.resolve('unsupported');return Notification.requestPermission().catch(()=>'denied')},
+  async show(title,body){if(this.status()!=='granted')return false;
+    if(IN_APK&&window.NovaApp?.showNotif){NovaApp.showNotif(title,body);return true}
+    try{const reg=await navigator.serviceWorker?.getRegistration?.();if(reg?.showNotification){await reg.showNotification(title,{body,icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'nf-alertas'});return true}}catch(e){}
+    try{new Notification(title,{body,icon:'icons/icon-192.png',tag:'nf-alertas'});return true}catch(e){return false}}
+};
+/* resumo dos alertas: avisa quando aparece algum alerta novo neste aparelho */
+const alertSummary=()=>{const a=alerts(),c=a.filter(x=>x.t==='p').length,d=a.length-c;return{a,txt:[c?`${c} ite${c>1?'ns':'m'} crítico${c>1?'s':''}`:'',d?`${d} entrega${d>1?'s':''} atrasada${d>1?'s':''}`:''].filter(Boolean).join(' · ')}};
+let notifTimer=0;
+const notifyNewAlerts=()=>{clearTimeout(notifTimer);notifTimer=setTimeout(()=>{if(!me()||!S.cfg.notif||NOTIF.status()!=='granted')return;
+  const{a,txt}=alertSummary();const ids=a.map(x=>x.t+x.id);let seen=[];try{seen=JSON.parse(localStorage.getItem('nf-notif-vistos')||'[]')}catch(e){}
+  const novos=ids.filter(i=>!seen.includes(i));try{localStorage.setItem('nf-notif-vistos',JSON.stringify(ids))}catch(e){}
+  if(novos.length)NOTIF.show(`Nova Fluxo · ${a.length} alerta${a.length>1?'s':''}`,`${txt}. Toque para abrir o app.`)},800)};
+/* convite para permitir, mostrado uma vez depois de entrar */
+function mNotifAsk(fromCfg){
+  open(`${head('Ativar notificações?')}
+  <div style="display:flex;gap:14px;align-items:flex-start;margin-top:10px"><span class="ico" style="width:52px;height:52px;flex:none;color:var(--pri2)">${ic('bell',26)}</span>
+  <p style="margin:0">O Nova Fluxo avisa no seu ${IN_APK?'celular':'aparelho'} com um aviso na barra de notificações quando um produto ficar <b>crítico</b> ou uma entrega <b>atrasar</b>.</p></div>
+  <p style="color:var(--mut);font-size:14px">Na próxima tela, ${IN_APK?'o Android':'o navegador'} vai pedir sua permissão. Você pode mudar isso depois em Configurações.</p>
+  <div class="row" style="margin-top:6px"><span class="sp"></span><button class="btn" type="button" id="nlater">Agora não</button><button class="btn p" type="button" id="nyes">${ic('bell',18)} Permitir notificações</button></div>`);
+  S.cfg.notifAsked=true;save();
+  $('#nlater').onclick=()=>{close();if(fromCfg)mCfg()};
+  $('#nyes').onclick=async()=>{const r=await NOTIF.request();close();
+    if(r==='granted'){S.cfg.notif=true;save();log('Permitiu as notificações do sistema');toast('Notificações permitidas');if(alerts().length)notifyNewAlerts();else NOTIF.show('Nova Fluxo · notificações ativadas','Você será avisado quando um produto ficar crítico ou uma entrega atrasar.')}
+    else toast(r==='unsupported'?'Este aparelho não permite notificações aqui':'Permissão não concedida. Dá para liberar depois em Configurações.');
+    if(fromCfg)mCfg()};
+}
+const willAskNotif=()=>S.cfg.notif&&!S.cfg.notifAsked&&NOTIF.status()==='default';
+const maybeAskNotif=()=>{if(willAskNotif())setTimeout(()=>{if(me()&&$('#modal').hidden)mNotifAsk(false)},900)};
 function mCfg(){
   const tm=S.cfg.tema||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
   open(`${head('Configurações')}<div class="card" style="margin-top:14px;padding:4px 16px">
   <div class="perm" style="padding:14px 0"><span class="ico" style="width:40px;height:40px">${ic('bell',20)}</span><span class="sp"><b>Notificações</b><br><small style="color:var(--mut)">Alertas de itens críticos e entregas atrasadas</small></span><button class="sw" id="swn" role="switch" aria-checked="${S.cfg.notif}" aria-label="Ativar notificações"><i></i></button></div>
   <div class="perm" style="padding:14px 0;flex-wrap:wrap"><span class="ico" style="width:40px;height:40px">${ic(tm==='dark'?'moon':'sun',20)}</span><span class="sp"><b>Tema</b><br><small style="color:var(--mut)">Aparência do aplicativo</small></span><div class="seg" style="min-width:220px"><button type="button" data-tm="light" aria-pressed="${tm==='light'}">${ic('sun',18)} Claro</button><button type="button" data-tm="dark" aria-pressed="${tm==='dark'}">${ic('moon',18)} Escuro</button></div></div>
   ${matchMedia('(display-mode: standalone)').matches||IN_APK||window.claude?'':`<div class="perm" style="padding:14px 0"><span class="ico" style="width:40px;height:40px">${ic('box',20)}</span><span class="sp"><b>Instalar no celular</b><br><small style="color:var(--mut)">${BIP?'Adiciona o Nova Fluxo à tela inicial':/iphone|ipad/i.test(navigator.userAgent)?'No Safari: Compartilhar → Adicionar à Tela de Início':'No navegador: menu ⋮ → Instalar app'}</small></span>${BIP?'<button class="btn p" id="binst" type="button">Instalar</button>':''}</div>`}</div>`);
+  {const c=$('#sheet .card'),st=NOTIF.status(),r=document.createElement('div');r.className='perm';r.style.padding='4px 0 14px 50px';r.style.flexWrap='wrap';
+   const lbl={granted:'Permitidas neste aparelho',default:'Ainda não permitidas',denied:'Bloqueadas neste aparelho',unsupported:'Indisponível aqui'}[st]||st;
+   const ex={granted:'',default:'',denied:IN_APK?'':'Libere nas configurações do site, no navegador.',unsupported:NOTIF.inClaude()?'Dentro do Claude o navegador não permite. Funcionam no app instalado.':'Este navegador não suporta.'}[st]||'';
+   r.innerHTML=`<span class="sp"><small style="color:var(--mut);display:block">Notificações do sistema</small><b style="font-size:15px" class="nst"></b><small style="color:var(--mut);display:block" class="nex"></small></span>${st==='default'?'<button class="btn p" type="button" data-n="ask">Permitir</button>':st==='granted'?'<button class="btn" type="button" data-n="test">Testar</button>':st==='denied'&&IN_APK?'<button class="btn" type="button" data-n="set">Abrir ajustes</button>':''}`;
+   r.querySelector('.nst').textContent=lbl;r.querySelector('.nex').textContent=ex;r.querySelector('.nst').style.color=st==='granted'?'var(--ok)':st==='denied'?'var(--bad)':'';
+   c.children[0].after(r);
+   r.querySelector('[data-n="ask"]')?.addEventListener('click',()=>mNotifAsk(true));
+   r.querySelector('[data-n="test"]')?.addEventListener('click',async()=>{const{a,txt}=alertSummary();const ok=await NOTIF.show('Nova Fluxo · teste',a.length?`${txt}.`:'Tudo certo por aqui.');toast(ok?'Notificação de teste enviada':'Não foi possível enviar')});
+   r.querySelector('[data-n="set"]')?.addEventListener('click',()=>NovaApp.openNotifSettings())}
   if(IN_APK&&window.NovaApp){const c=$('#sheet .card');const r=document.createElement('div');r.className='perm';r.style.padding='14px 0';r.innerHTML=`<span class="ico" style="width:40px;height:40px">${ic('box',20)}</span><span class="sp"><b>Atualizações</b><br><small style="color:var(--mut)"></small></span><button class="btn p" type="button">Verificar</button>`;r.querySelector('small').textContent='Versão '+NovaApp.version()+' · o app confere sozinho ao abrir';r.querySelector('button').onclick=()=>NovaApp.checkUpdate();c.appendChild(r)}
   $('#binst')?.addEventListener('click',async()=>{BIP.prompt();await BIP.userChoice.catch(()=>{});BIP=null;mCfg()});
-  $('#swn').onclick=()=>{S.cfg.notif=!S.cfg.notif;save();log(`${S.cfg.notif?'Ativou':'Desativou'} as notificações`);render();mCfg();toast(S.cfg.notif?'Notificações ativadas':'Notificações desativadas')};
+  $('#swn').onclick=()=>{S.cfg.notif=!S.cfg.notif;save();log(`${S.cfg.notif?'Ativou':'Desativou'} as notificações`);render();if(S.cfg.notif&&NOTIF.status()==='default'){mNotifAsk(true);return}mCfg();toast(S.cfg.notif?'Notificações ativadas':'Notificações desativadas')};
   $('#sheet').querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{S.cfg.tema=b.dataset.tm;save();applyTheme();mCfg()})}
 
 function render(){
@@ -658,6 +701,7 @@ function render(){
   $('#me').innerHTML=`<div class="av" style="background:${u.cor}">${ini(u.nome)}</div><span><b>${esc(u.nome.split(' ')[0])}</b><br>${esc(u.cargo)}</span>`;
   $('#ttl').textContent=TABS.find(t=>t[0]===cur)[1];
   CLS=Object.fromEntries(abc().rows.map(r=>[r.p.id,r.cl]));
+  notifyNewAlerts();
   ({dashboard:vDash,estoque:vEst,entregas:vEnt,perfil:vPerf})[cur]();
 }
 

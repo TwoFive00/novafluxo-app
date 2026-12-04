@@ -1,6 +1,10 @@
 package br.com.novafluxo.app;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.app.AlertDialog;
 import android.os.Build;
 import android.provider.Settings;
@@ -11,6 +15,8 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.FileProvider;
 
 import org.json.JSONArray;
@@ -46,6 +52,8 @@ public class MainActivity extends Activity {
     private static final String HOME = "https://" + HOST + "/assets/index.html";
     private static final int REQ_CAMERA = 1;
     private static final int REQ_FILE = 2;
+    private static final int REQ_NOTIF = 3;
+    private static final String CHANNEL = "alertas";
 
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
@@ -142,6 +150,91 @@ public class MainActivity extends Activity {
         public void checkUpdate() {
             runOnUiThread(() -> MainActivity.this.checkUpdate(true));
         }
+
+        /** "granted", "default" (ainda não perguntou) ou "denied". */
+        @JavascriptInterface
+        public String notifStatus() {
+            return MainActivity.this.notifStatus();
+        }
+
+        @JavascriptInterface
+        public void requestNotif() {
+            runOnUiThread(() -> MainActivity.this.requestNotif());
+        }
+
+        @JavascriptInterface
+        public void openNotifSettings() {
+            runOnUiThread(() -> MainActivity.this.openNotifSettings());
+        }
+
+        @JavascriptInterface
+        public void showNotif(String title, String body) {
+            runOnUiThread(() -> showNotification(title, body));
+        }
+    }
+
+    /* ---------- notificações ---------- */
+    private String notifStatus() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+                return NotificationManagerCompat.from(this).areNotificationsEnabled() ? "granted" : "denied";
+            }
+            boolean asked = getPreferences(MODE_PRIVATE).getBoolean("notifAsked", false);
+            return asked && !shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS) ? "denied" : "default";
+        }
+        return NotificationManagerCompat.from(this).areNotificationsEnabled() ? "granted" : "denied";
+    }
+
+    private void requestNotif() {
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            getPreferences(MODE_PRIVATE).edit().putBoolean("notifAsked", true).apply();
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF);
+        } else {
+            notifCallback(notifStatus());
+        }
+    }
+
+    private void notifCallback(String status) {
+        if (web != null) web.evaluateJavascript("window.onNotifPerm&&window.onNotifPerm('" + status + "')", null);
+    }
+
+    private void openNotifSettings() {
+        try {
+            Intent i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+            i.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+            startActivity(i);
+        } catch (Exception e) {
+            startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private void showNotification(String title, String body) {
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
+        NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(CHANNEL) == null) {
+            NotificationChannel ch = new NotificationChannel(CHANNEL, "Alertas de estoque e entregas", NotificationManager.IMPORTANCE_DEFAULT);
+            ch.setDescription("Itens críticos e entregas atrasadas");
+            nm.createNotificationChannel(ch);
+        }
+        Intent open = new Intent(this, MainActivity.class);
+        open.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent pi = PendingIntent.getActivity(this, 0, open,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        NotificationCompat.Builder b = new NotificationCompat.Builder(this, CHANNEL)
+                .setSmallIcon(R.drawable.ic_stat_nf)
+                .setColor(0xFF2F7BFF)
+                .setContentTitle(title)
+                .setContentText(body)
+                .setStyle(new NotificationCompat.BigTextStyle().bigText(body))
+                .setContentIntent(pi)
+                .setAutoCancel(true)
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT);
+        try {
+            NotificationManagerCompat.from(this).notify(1001, b.build());
+        } catch (SecurityException ignored) { }
     }
 
     private void toast(String msg) {
@@ -334,6 +427,9 @@ public class MainActivity extends Activity {
                 pendingPermission.deny();
             }
             pendingPermission = null;
+        }
+        if (requestCode == REQ_NOTIF) {
+            notifCallback(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED ? "granted" : "denied");
         }
     }
 
