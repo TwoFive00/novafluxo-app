@@ -231,7 +231,7 @@ body:has(#login:not([hidden])){background:#04070d}
 .est-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
 .est-actions{display:flex;gap:8px;flex-wrap:wrap}
 .est-h{font-size:13px;font-weight:700;color:var(--mut);margin:18px 0 8px}
-.catg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.catg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .catb{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border-radius:14px;border:1.5px solid var(--ln);background:var(--bg);text-align:left;min-height:44px;transition:border-color .15s,background .15s}
 .catb:hover{border-color:color-mix(in srgb,var(--pri) 50%,var(--ln))}
 .catb[aria-pressed=true]{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 10%,var(--bg))}
@@ -239,13 +239,14 @@ body:has(#login:not([hidden])){background:#04070d}
 .catb[aria-pressed=true] .cic{background:var(--pri);color:#fff}
 .ct{display:flex;flex-direction:column;min-width:0}.cn{font-weight:700;font-size:15px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cc{font-size:13px;color:var(--mut)}
 .calert{position:absolute;top:10px;right:10px;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:rgb(212 42 58/.14);color:var(--bad);font-size:12px;font-weight:700;display:grid;place-items:center}
-.fbar{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:end;background:var(--sf);border-radius:14px;padding:12px}
+.fbar{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:end;background:var(--sf);border-radius:14px;padding:12px}
 .fbar .f{font-size:13px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;gap:5px}
 .fbar .in{background:var(--bg)}
 .fbar .seg{background:var(--bg);border:1px solid var(--ln)}
 .rhead{display:flex;align-items:center;gap:10px;margin:14px 0 8px;font-size:15px;color:var(--mut);flex-wrap:wrap}.rhead b{color:var(--ink)}
-@media(max-width:1000px){.catg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){.catg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.est-top{grid-template-columns:minmax(0,1fr)}.est-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.est-actions .btn{justify-content:center;white-space:nowrap}.est-actions #bnew{grid-column:1/-1;order:-1}.fbar{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}.fbar>div.f{grid-column:1/-1;order:3}}
+@media(min-width:701px) and (max-width:1000px){.fbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.catg{grid-template-columns:repeat(2,minmax(0,1fr))}.catb{flex-direction:row;align-items:center;gap:10px;padding:10px 12px}.cic{width:36px;height:36px;flex:none}.cn{font-size:14.5px}.cc{font-size:12.5px}.calert{top:8px;right:8px;min-width:19px;height:19px;font-size:11.5px}}
 .tiles-on .land,.tiles-on .land2,.tiles-on .st{fill:none}.tiles-on .stn{display:none}
 .grat{stroke:light-dark(#9dbbdc,#22304a);stroke-width:.6}
@@ -320,7 +321,7 @@ body:has(#login:not([hidden])){background:#04070d}
 
   <div class="lg-section"><h2>Selecione seu perfil</h2><span id="lgcount"></span></div>
   <div class="lg-cards" id="users"></div>
-  <p class="lg-note">Nomes e cargos fictícios, usados como exemplo para a apresentação.</p>
+  <p class="lg-note">Equipe do Projeto Nova Fluxo · DISTRIFOGOS LTDA.</p>
 
   <footer class="lg-foot">
     <div class="lg-feats">
@@ -385,84 +386,106 @@ const ago=t=>{const m=Math.round((Date.now()-t)/60000);if(m<1)return'agora';if(m
 /* ---------- dados de exemplo ---------- */
 const PERMS=[['verEstoque','Visualizar estoque'],['criarProduto','Cadastrar novos produtos'],['ajustarEstoque','Ajustar quantidades'],['criarEntrega','Criar entregas'],['atualizarEntrega','Atualizar status de entregas'],['relatorios','Ver indicadores do dashboard'],['usuarios','Gerenciar usuários']];
 const USERS=[
-{id:1,nome:'Mariana Albuquerque',cargo:'Gerente de Logística',setor:'Diretoria de Operações',cor:'#3b82f6',p:['verEstoque','criarProduto','ajustarEstoque','criarEntrega','atualizarEntrega','relatorios','usuarios']},
-{id:2,nome:'Rafael Monteiro',cargo:'Supervisor de Armazém',setor:'Armazenagem',cor:'#22c55e',p:['verEstoque','criarProduto','ajustarEstoque','atualizarEntrega','relatorios']},
-{id:3,nome:'Camila Rocha',cargo:'Analista de Estoque',setor:'Controle de Estoque',cor:'#a855f7',p:['verEstoque','criarProduto','ajustarEstoque','relatorios']},
-{id:4,nome:'Diego Fernandes',cargo:'Coordenador de Transportes',setor:'Transportes',cor:'#f97316',p:['verEstoque','criarEntrega','atualizarEntrega','relatorios']},
-{id:5,nome:'Lucas Pereira',cargo:'Motorista',setor:'Frota',cor:'#ef4444',p:['verEstoque','atualizarEntrega']}];
+{id:1,nome:'Maria Clara',curto:'Maria Clara',ini:'MC',cargo:'Coordenação Geral',setor:'Coordenação do projeto',cor:'#3b82f6',resp:'Coordenação geral e integração das etapas do projeto.',p:['verEstoque','criarProduto','ajustarEstoque','criarEntrega','atualizarEntrega','relatorios','usuarios']},
+{id:2,nome:'Maria Eloiza',curto:'Maria Eloiza',ini:'ME',cargo:'Gestão Logística / Processos',setor:'Processos logísticos',cor:'#22c55e',resp:'Organização dos processos logísticos, armazenagem, movimentação e definição dos fluxos operacionais.',p:['verEstoque','criarProduto','ajustarEstoque','criarEntrega','atualizarEntrega','relatorios']},
+{id:3,nome:'Jean Talles',curto:'Jean Talles',ini:'JT',cargo:'Tecnologia e Indicadores',setor:'Tecnologia',cor:'#a855f7',resp:'Desenvolvimento das propostas tecnológicas, rastreabilidade digital e indicadores de desempenho.',p:['verEstoque','criarProduto','atualizarEntrega','relatorios']},
+{id:4,nome:'Maria Eduarda',curto:'Maria Eduarda',ini:'MD',cargo:'Gestão de Custos e Resultados',setor:'Custos e resultados',cor:'#f97316',resp:'Gestão de custos e resultados, organização do orçamento, análise dos investimentos e avaliação dos ganhos esperados.',p:['verEstoque','ajustarEstoque','relatorios']},
+{id:5,nome:'Nathaly Cristine',curto:'Nathaly Cristine',ini:'NC',cargo:'Gestão da Qualidade',setor:'Qualidade',cor:'#ef4444',resp:'Gestão da qualidade, análise dos problemas identificados, aplicação das ferramentas da qualidade e estruturação do plano de ação 5W2H.',p:['verEstoque','relatorios']}];
+const nomeC=u=>u?.curto||u?.nome?.split(' ')[0]||'';
+const iniU=u=>u.ini||iniU(u);
 const DRIVERS=[{id:'m1',nome:'Lucas Pereira',placa:'PMX-4B21',veic:'VUC'},{id:'m2',nome:'Antônio Silva',placa:'OSK-7C90',veic:'Toco'},{id:'m3',nome:'Francisca Lima',placa:'HXN-2D45',veic:'Van'},{id:'m4',nome:'José Ribamar',placa:'NQZ-1A77',veic:'Truck'}];
-const CATS=['Alimentos','Bebidas','Limpeza','Químicos','Eletrônicos','Embalagens','Peças'];
-const UNS=['un','cx','kg','L','fardo','pallet'];
+const CATS=['Controlados','Varejo','Kits','Apoio e embalagem'];
+const UNS=['un','cx','kit','pct','rolo','pallet'];
+/* 27 SKUs do Projeto Nova Fluxo – DISTRIFOGOS LTDA.
+   [nº, nome, categoria, descrição, saldo, mínimo, unidade, endereço, perigo, custo R$, consumo/dia (simulação), ABC, XYZ] */
+const PR27=[
+[1,'Torta de Morteiros 1.5"','Controlados','Torta com tubos de 1,5 polegada para shows. Produto controlado.',240,110,'un','PR-01',3,180,5.5,'A','X'],
+[2,'Torta de Morteiros 2.0"','Controlados','Torta com tubos de 2 polegadas para shows. Produto controlado.',62,80,'un','PR-01',3,260,3.8,'A','Y'],
+[3,'Conjunto Pirotécnico para Espetáculo Aéreo','Controlados','Conjunto completo para shows aéreos, operado por blaster habilitado.',3,8,'un','PR-01',3,2400,.42,'A','Z'],
+[4,'Girândola de Apito e Estalo','Controlados','Girândola com efeitos de apito e estalo.',150,70,'un','PR-02',3,45,3.3,'B','Y'],
+[5,'Morteiro Calibre 3" Solteiro','Controlados','Morteiro avulso de 3 polegadas.',300,140,'un','PR-02',3,22,6.8,'B','Z'],
+[6,'Bomba de Efeito Sonoro Comercial','Controlados','Bomba de efeito sonoro para uso comercial.',46,50,'cx','PR-03',3,60,2.5,'B','X'],
+[7,'Kit Pirotécnico de Alto Impacto','Controlados','Kit de alto impacto para grandes eventos. Produto controlado.',9,20,'un','PR-03',3,950,1.05,'A','Z'],
+[8,'Caixa de Estalinhos de Salão / Biribinhas','Varejo','Caixa de estalinhos de salão para revenda no varejo.',640,260,'cx','AM-01',1,38,26,'A','X'],
+[9,'Vela Faísca Pirotécnica para Aniversários','Varejo','Velas faísca para bolos e festas.',380,420,'cx','AM-01',1,24,42,'A','X'],
+[10,'Foguete de Apito com Vara','Varejo','Foguete com vara e efeito de apito.',120,50,'cx','AM-01',2,30,5,'B','Y'],
+[11,'Foguete de Cores com Bastão','Varejo','Foguete colorido com bastão.',95,42,'cx','AM-01',2,36,4.2,'B','X'],
+[12,'Vulcão Pirotécnico Dourado 50s','Varejo','Vulcão de solo com chuva dourada de 50 segundos.',210,160,'un','AM-02',2,9.5,16,'B','Y'],
+[13,'Vulcão Pirotécnico Prateado 50s','Varejo','Vulcão de solo com chuva prateada de 50 segundos.',70,155,'un','AM-02',2,9.5,15.5,'B','Y'],
+[14,'Fonte Pirotécnica Luzes Coloridas','Varejo','Fonte de solo com luzes coloridas.',180,90,'un','AM-02',2,7.5,9,'C','Y'],
+[15,'Chuva de Ouro Infantil','Varejo','Efeito de chuva dourada de baixa potência.',110,48,'cx','AM-02',1,14,4.8,'C','X'],
+[16,'Kit Reveillon Família Completo','Kits','Kit montado para festas de fim de ano em família.',58,22,'kit','VD-01',2,320,3.1,'A','Y'],
+[17,'Kit Festa Junina Tradicional','Kits','Kit sazonal para festas juninas.',30,36,'kit','VD-01',2,190,5.2,'A','Z'],
+[18,'Kit Show de Cores Varejo','Kits','Kit de efeitos coloridos para revenda.',26,12,'kit','VD-01',2,85,1.75,'B','Y'],
+[19,'Kit Pirotécnico Eventos Corporativos','Kits','Kit sob medida para eventos de empresas.',6,4,'kit','VD-02',2,1800,.55,'A','Z'],
+[20,'Kit Efeitos Visuais para Casamentos','Kits','Kit de efeitos visuais para casamentos.',1,3,'kit','VD-02',2,420,.36,'B','Z'],
+[21,'Caixa de Papelão Ondulado Tamanho P','Apoio e embalagem','Caixa para expedição de pedidos pequenos.',900,210,'un','POR-01',0,1.6,42,'C','X'],
+[22,'Caixa de Papelão Ondulado Tamanho G','Apoio e embalagem','Caixa para expedição de kits e pedidos grandes.',380,105,'un','POR-01',0,3.2,21,'C','X'],
+[23,'Fita Adesiva de Empacotamento 48mm','Apoio e embalagem','Rolo de fita para fechamento de caixas.',60,75,'rolo','POR-02',0,4.5,15,'C','X'],
+[24,'Filme Stretch 500mm para Paletização','Apoio e embalagem','Rolo de filme stretch para unitizar cargas.',34,20,'rolo','POR-02',0,38,3.9,'B','X'],
+[25,'Bobina de Etiquetas Adesivas QR Code','Apoio e embalagem','Bobina para imprimir as etiquetas QR do estoque.',4,11,'rolo','POR-02',0,32,2.1,'C','X'],
+[26,'Palete de Madeira Padrão PBR','Apoio e embalagem','Palete 1,00 x 1,20 m para armazenagem e transporte.',40,12,'un','POR-03',0,65,2.3,'B','X'],
+[27,'Lacre de Segurança para Expedição de Cargas','Apoio e embalagem','Pacote com 100 lacres numerados.',30,10,'pct','POR-03',0,35,1.9,'C','X']];
+const AREA=e=>/^PR/.test(e)?'AEPC':/^POR/.test(e)?'Porão Requalificado':'Galpão Principal';
+const XYZ_T={X:'demanda estável',Y:'demanda variável',Z:'demanda irregular'};
+const skuOf=n=>'SKU-'+String(n).padStart(3,'0');
+const seedProducts=()=>PR27.map(r=>({id:r[0],sku:skuOf(r[0]),nome:r[1],cat:r[2],desc:r[3],qtd:r[4],min:r[5],un:r[6],loc:AREA(r[7])+' · '+r[7],perigo:r[8],custo:r[9],lt:LT_CAT[r[2]],abc:r[11],xyz:r[12]}));
 const DNG=[['Nenhum','#14895a'],['Baixo','#c98a00'],['Médio','#e8701a'],['Alto','#d42a3a']];
 const CITIES=[['Fortaleza',-3.7319,-38.5267,1],['Recife',-8.0476,-34.877,1],['Salvador',-12.9714,-38.5014,1],['São Paulo',-23.5505,-46.6333,1],['Rio de Janeiro',-22.9068,-43.1729,1],['Belo Horizonte',-19.9167,-43.9345,1],['Brasília',-15.7939,-47.8828,1],['Manaus',-3.119,-60.0217,1],['Belém',-1.4558,-48.4902,1],['Natal',-5.7945,-35.211,1],['João Pessoa',-7.115,-34.861,1],['Teresina',-5.0892,-42.8019,1],['São Luís',-2.5307,-44.3068,1],['Maceió',-9.6658,-35.735,1],['Aracaju',-10.9472,-37.0731,1],['Curitiba',-25.4284,-49.2733,1],['Porto Alegre',-30.0346,-51.2177,1],['Florianópolis',-27.5954,-48.548,1],['Goiânia',-16.6869,-49.2648,1],['Cuiabá',-15.601,-56.0974,1],['Campo Grande',-20.4697,-54.6201,1],['Vitória',-20.3155,-40.3128,1],['Palmas',-10.184,-48.3336,1],['Porto Velho',-8.7612,-63.9004,1],['Rio Branco',-9.9747,-67.8243,1],['Boa Vista',2.8235,-60.6758,1],['Macapá',0.0349,-51.0694,1],['Caucaia',-3.7361,-38.6531,0],['Maracanaú',-3.8767,-38.6256,0],['Eusébio',-3.89,-38.45,0],['Sobral',-3.6861,-40.3497,0],['Juazeiro do Norte',-7.2131,-39.3151,0],['Mossoró',-5.1878,-37.3442,0],['Campina Grande',-7.2306,-35.8811,0],['Petrolina',-9.3891,-40.5030,0],['Feira de Santana',-12.2664,-38.9663,0],['Campinas',-22.9056,-47.0608,0]];
 const DEPOTS=[{nome:'CD Maracanaú (CE)',lat:-3.8767,lon:-38.6256},{nome:'CD Recife (PE)',lat:-8.11,lon:-34.95},{nome:'CD Salvador (BA)',lat:-12.93,lon:-38.42},{nome:'CD Guarulhos (SP)',lat:-23.45,lon:-46.53}];
 const BR=[[-51.6,4.4],[-50.4,2.1],[-50,0.6],[-49.9,0],[-48.5,-1.2],[-46.9,-0.9],[-45.4,-1.4],[-44.3,-2.5],[-42.6,-2.7],[-41.4,-2.9],[-39.8,-2.8],[-38.5,-3.7],[-37.2,-4.8],[-35.6,-5.1],[-35.2,-5.6],[-34.8,-7.1],[-34.9,-8.1],[-35.3,-9.2],[-35.9,-9.9],[-37,-11],[-37.7,-12.2],[-38.5,-13],[-38.9,-14.8],[-39.1,-17.2],[-39.6,-18.9],[-40.3,-20.3],[-41,-21.6],[-41.9,-22.9],[-43.2,-23],[-44.7,-23.4],[-46.3,-24],[-47.6,-24.9],[-48.6,-26],[-48.6,-27.8],[-49.4,-28.8],[-50.3,-30.3],[-51.2,-31.6],[-52.4,-32.7],[-53.4,-33.7],[-53.6,-32.6],[-55.6,-30.9],[-57.6,-30.2],[-56.1,-28.2],[-55,-27.1],[-54.6,-25.6],[-54.3,-24.1],[-55.4,-23.9],[-55.8,-22.3],[-57.9,-22.1],[-58.1,-20.2],[-57.6,-18.1],[-58.4,-16.3],[-60.2,-15.1],[-60.4,-13.5],[-61.9,-13.4],[-64.4,-12.5],[-65.3,-10.9],[-66.6,-9.9],[-68.6,-11],[-70.6,-11],[-72.4,-10],[-74,-7.6],[-73.1,-6.4],[-72.9,-5.1],[-70.6,-4.2],[-69.9,-1.3],[-69.5,1],[-67.8,2],[-66.9,1.2],[-65.5,0.9],[-63.4,2.2],[-64.1,3.6],[-64.8,4.2],[-62.8,4],[-60.6,5.2],[-60,5],[-59.8,4.2],[-59.6,2.4],[-58.6,1.3],[-56.7,1.9],[-55.9,2.5],[-54.1,2.1],[-52.9,2.2],[-51.6,4.4]];
 
-const seedProducts=()=>[
-['Arroz tipo 1 5kg','Alimentos','Fardo com 6 pacotes de arroz agulhinha',420,150,'fardo','Rua A · Prat. 02 · Nív. 1',0],
-['Feijão carioca 1kg','Alimentos','Pacotes de 1 kg, validade 8 meses',95,120,'fardo','Rua A · Prat. 03 · Nív. 2',0],
-['Óleo de soja 900ml','Alimentos','Caixa com 20 garrafas PET',60,80,'cx','Rua A · Prat. 05 · Nív. 1',1],
-['Água mineral 500ml','Bebidas','Fardo com 12 unidades',880,300,'fardo','Rua B · Prat. 01 · Piso',0],
-['Refrigerante cola 2L','Bebidas','Fardo com 6 garrafas',140,100,'fardo','Rua B · Prat. 04 · Nív. 1',0],
-['Detergente neutro 500ml','Limpeza','Caixa com 24 frascos',210,90,'cx','Rua C · Prat. 01 · Nív. 2',1],
-['Água sanitária 5L','Limpeza','Galões de hipoclorito 2,5%',18,60,'un','Rua C · Prat. 02 · Nív. 1',2],
-['Álcool 70% 1L','Químicos','Inflamável – manter longe de calor',35,50,'cx','Área Q · Gaiola 01',3],
-['Soda cáustica 1kg','Químicos','Corrosivo – uso de EPI obrigatório',8,40,'un','Área Q · Gaiola 02',3],
-['Tinta acrílica 18L','Químicos','Latas de tinta branca fosca',44,20,'un','Área Q · Prat. 03',2],
-['Leitor de código de barras','Eletrônicos','Leitor USB sem fio',26,10,'un','Sala E · Armário 1',0],
-['Bateria de lítio 12V','Eletrônicos','Para empilhadeira elétrica – risco térmico',4,6,'un','Sala E · Armário 2',2],
-['Caixa de papelão 40x30','Embalagens','Caixa ondulada parede simples',1250,500,'un','Rua D · Prat. 01 · Piso',0],
-['Filme stretch 500mm','Embalagens','Rolo de 25 micras',38,30,'un','Rua D · Prat. 02 · Nív. 1',0],
-['Pallet PBR madeira','Embalagens','Pallet padrão 1,00 x 1,20 m',72,40,'un','Pátio externo · Box 3',0],
-['Rolamento 6205','Peças','Rolamento rígido de esferas',0,25,'un','Sala P · Gaveta 12',0],
-['Correia transportadora','Peças','Correia de PVC 3 m',5,4,'un','Sala P · Prat. 02',1],
-['Óleo hidráulico 20L','Peças','Para empilhadeiras e paleteiras',12,10,'un','Área Q · Prat. 05',1]
-].map((r,i)=>({id:i+1,sku:'SKU-'+(1001+i),nome:r[0],cat:r[1],desc:r[2],qtd:r[3],min:r[4],un:r[5],loc:r[6],perigo:r[7],custo:SEED_EXTRA['SKU-'+(1001+i)][0],lt:LT_CAT[r[1]]}));
 const P=(n,lat,lon)=>({nome:n,lat,lon});
 const seedDeliveries=()=>[
-{id:1,cod:'ENT-0001',o:{...DEPOTS[0]},d:P('Supermercado Bom Preço – Aldeota, Fortaleza',-3.7365,-38.4967),mot:'m1',itens:[{pid:1,q:20},{pid:4,q:40}],prazo:addD(0),status:'andamento',criado:Date.now()-5*36e5},
-{id:2,cod:'ENT-0002',o:{...DEPOTS[0]},d:P('Atacadão Sobral',-3.6861,-40.3497),mot:'m2',itens:[{pid:5,q:30},{pid:6,q:15}],prazo:addD(-1),status:'andamento',criado:Date.now()-30*36e5},
-{id:3,cod:'ENT-0003',o:{...DEPOTS[1]},d:P('Mercadinho Central – Campina Grande',-7.2306,-35.8811),mot:'m3',itens:[{pid:13,q:200}],prazo:addD(2),status:'pendente',criado:Date.now()-2*36e5},
-{id:4,cod:'ENT-0004',o:{...DEPOTS[0]},d:P('Hospital Regional do Cariri – Juazeiro do Norte',-7.2131,-39.3151),mot:'m4',itens:[{pid:8,q:10},{pid:7,q:6}],prazo:addD(-2),status:'pendente',criado:Date.now()-60*36e5},
-{id:5,cod:'ENT-0005',o:{...DEPOTS[2]},d:P('Loja Feira Center – Feira de Santana',-12.2664,-38.9663),mot:'m2',itens:[{pid:1,q:15}],prazo:addD(-3),status:'entregue',criado:Date.now()-90*36e5},
-{id:6,cod:'ENT-0006',o:{...DEPOTS[0]},d:P('Indústria Mossoró Têxtil',-5.1878,-37.3442),mot:'m1',itens:[{pid:14,q:10},{pid:15,q:12}],prazo:addD(1),status:'andamento',criado:Date.now()-8*36e5},
-{id:7,cod:'ENT-0007',o:{...DEPOTS[1]},d:P('Distribuidora Petrolina',-9.3891,-40.503),mot:'m3',itens:[{pid:4,q:60}],prazo:addD(3),status:'pendente',criado:Date.now()-1*36e5},
-{id:8,cod:'ENT-0008',o:{...DEPOTS[0]},d:P('Supermercado Tianguá',-3.7322,-40.9917),ps:[P('Atacarejo Caucaia',-3.7361,-38.6531),P('Mercantil Itapipoca',-3.4944,-39.5786),P('Distribuidora Sobral',-3.6861,-40.3497),P('Supermercado Tianguá',-3.7322,-40.9917)],psIn:[P('Distribuidora Sobral',-3.6861,-40.3497),P('Atacarejo Caucaia',-3.7361,-38.6531),P('Supermercado Tianguá',-3.7322,-40.9917),P('Mercantil Itapipoca',-3.4944,-39.5786)],ret:true,mot:'m2',itens:[{pid:1,q:30},{pid:2,q:20},{pid:4,q:50}],prazo:addD(1),status:'pendente',criado:Date.now()-3*36e5}];
+{id:1,cod:'ENT-0001',o:{...DEPOTS[0]},d:P('Supermercado Bom Preço – Aldeota, Fortaleza',-3.7365,-38.4967),mot:'m1',itens:[{pid:8,q:20},{pid:9,q:30}],prazo:addD(0),status:'andamento',criado:Date.now()-5*36e5},
+{id:2,cod:'ENT-0002',o:{...DEPOTS[0]},d:P('Atacadão Sobral',-3.6861,-40.3497),mot:'m2',itens:[{pid:12,q:20},{pid:14,q:15}],prazo:addD(-1),status:'andamento',criado:Date.now()-30*36e5},
+{id:3,cod:'ENT-0003',o:{...DEPOTS[1]},d:P('Mercadinho Central – Campina Grande',-7.2306,-35.8811),mot:'m3',itens:[{pid:15,q:20},{pid:10,q:6}],prazo:addD(2),status:'pendente',criado:Date.now()-2*36e5},
+{id:4,cod:'ENT-0004',o:{...DEPOTS[0]},d:P('Prefeitura de Juazeiro do Norte – Show de Réveillon',-7.2131,-39.3151),mot:'m4',itens:[{pid:3,q:1},{pid:1,q:12}],prazo:addD(-2),status:'pendente',criado:Date.now()-60*36e5},
+{id:5,cod:'ENT-0005',o:{...DEPOTS[2]},d:P('Loja Feira Center – Feira de Santana',-12.2664,-38.9663),mot:'m2',itens:[{pid:16,q:10}],prazo:addD(-3),status:'entregue',criado:Date.now()-90*36e5},
+{id:6,cod:'ENT-0006',o:{...DEPOTS[0]},d:P('Mossoró Eventos – Festa Junina',-5.1878,-37.3442),mot:'m1',itens:[{pid:17,q:8},{pid:22,q:10}],prazo:addD(1),status:'andamento',criado:Date.now()-8*36e5},
+{id:7,cod:'ENT-0007',o:{...DEPOTS[1]},d:P('Distribuidora Petrolina',-9.3891,-40.503),mot:'m3',itens:[{pid:2,q:10},{pid:5,q:30}],prazo:addD(3),status:'pendente',criado:Date.now()-1*36e5},
+{id:8,cod:'ENT-0008',o:{...DEPOTS[0]},d:P('Supermercado Tianguá',-3.7322,-40.9917),ps:[P('Atacarejo Caucaia',-3.7361,-38.6531),P('Mercantil Itapipoca',-3.4944,-39.5786),P('Distribuidora Sobral',-3.6861,-40.3497),P('Supermercado Tianguá',-3.7322,-40.9917)],psIn:[P('Distribuidora Sobral',-3.6861,-40.3497),P('Atacarejo Caucaia',-3.7361,-38.6531),P('Supermercado Tianguá',-3.7322,-40.9917),P('Mercantil Itapipoca',-3.4944,-39.5786)],ret:true,mot:'m2',itens:[{pid:8,q:30},{pid:9,q:20},{pid:16,q:5}],prazo:addD(1),status:'pendente',criado:Date.now()-3*36e5}];
 const seedLog=()=>[
-{uid:3,txt:'Cadastrou o produto Óleo hidráulico 20L (SKU-1018)',t:Date.now()-26*36e5},
-{uid:4,txt:'Criou a entrega ENT-0007 para Distribuidora Petrolina',t:Date.now()-1*36e5},
-{uid:2,txt:'Ajustou Água mineral 500ml para 880 fardo',t:Date.now()-4*36e5},
-{uid:5,txt:'Iniciou a rota da entrega ENT-0001',t:Date.now()-3*36e5},
+{uid:3,txt:'Cadastrou o produto Lacre de Segurança para Expedição de Cargas (SKU-027)',t:Date.now()-26*36e5},
+{uid:1,txt:'Criou a entrega ENT-0007 para Distribuidora Petrolina',t:Date.now()-1*36e5},
+{uid:2,txt:'Conferiu o endereço PR-01 da Área Exclusiva para Produtos Controlados',t:Date.now()-4*36e5},
+{uid:3,txt:'Iniciou a rota da entrega ENT-0001',t:Date.now()-3*36e5},
 {uid:1,txt:'Concluiu a revisão do inventário mensal',t:Date.now()-50*36e5},
-{uid:2,txt:'Marcou ENT-0005 como entregue',t:Date.now()-40*36e5}];
+{uid:2,txt:'Marcou ENT-0005 como entregue',t:Date.now()-40*36e5},
+{uid:4,txt:'Ajustou o saldo do SKU-006 após contagem cíclica',t:Date.now()-6*36e5},
+{uid:5,txt:'Gerou o relatório de inspeção de recebimento (qualidade)',t:Date.now()-8*36e5}];
 
 /* custo unitário (R$) e consumo médio/dia usado para simular o histórico de exemplo */
-const SEED_EXTRA={'SKU-1001':[150,25],'SKU-1002':[75,18],'SKU-1003':[160,9],'SKU-1004':[12,60],'SKU-1005':[48,16],'SKU-1006':[52,12],'SKU-1007':[14,7],'SKU-1008':[96,5],'SKU-1009':[18,2],'SKU-1010':[320,1.2],'SKU-1011':[420,.3],'SKU-1012':[1850,.15],'SKU-1013':[2.4,90],'SKU-1014':[38,3],'SKU-1015':[65,5],'SKU-1016':[32,1.5],'SKU-1017':[480,.1],'SKU-1018':[290,.6]};
-/* prazo de reposição do fornecedor (dias) por categoria */
-const LT_CAT={Alimentos:5,Bebidas:4,Limpeza:7,Químicos:10,Eletrônicos:15,Embalagens:7,Peças:20};
+const SEED_EXTRA=Object.fromEntries(PR27.map(r=>[skuOf(r[0]),[r[9],r[10]]]));
+/* prazo de reposição (dias) por categoria: controlados dependem de licença e guia de tráfego */
+const LT_CAT={Controlados:20,Varejo:10,Kits:7,'Apoio e embalagem':5};
 const rngOf=seed=>()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const hashS=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
-/* histórico de exemplo (60 dias) que termina exatamente no saldo atual do produto */
+/* histórico de exemplo (60 dias) que termina exatamente no saldo atual do produto.
+   Curva XYZ: X saídas regulares, Y variáveis, Z irregulares (poucas e grandes, como eventos) */
 function genKardex(p){
-  const ex=SEED_EXTRA[p.sku],d=ex?ex[1]:Math.max(.2,(p.min||10)/8),L=p.lt||LT_CAT[p.cat]||7;
+  const ex=SEED_EXTRA[p.sku],d=ex?ex[1]:Math.max(.2,(p.min||10)/8),L=p.lt||LT_CAT[p.cat]||7,x=p.xyz||'Y';
   const day0=new Date();day0.setHours(0,0,0,0);const R=rngOf(hashS(p.sku+ymd(day0)));
   const gap=d>=5?1:d>=1?2:d>=.4?4:9,ev=[];let s=p.qtd,nextIn=Math.round(L+4+R()*6);
   for(let k=0;k<60;k++){const base=day0.getTime()-k*864e5;
-    if(k%gap===0){const q=Math.max(1,Math.round(d*gap*(.55+R()*.9)));ev.push({t:Math.round(base+(9+R()*8)*36e5),tp:'S',q,s,u:[2,3,5][Math.floor(R()*3)],r:'Expedição pedido #'+(48000-k*7-Math.floor(R()*6))});s+=q}
-    if(k===nextIn){const q=Math.max(1,Math.round(d*(L+18)*(.8+R()*.4)));if(s>=q){ev.push({t:Math.round(base+(7+R()*1.5)*36e5),tp:'E',q,s,u:[2,3][Math.floor(R()*2)],r:'Recebimento NF '+(10000+Math.floor(R()*89999))});s-=q}nextIn=k+Math.round(L+8+R()*8)}}
+    if(k%gap===0){let q=0;
+      if(x==='X')q=Math.round(d*gap*(.85+R()*.3));else if(x==='Y')q=Math.round(d*gap*(.45+R()*1.1));else if(R()<.3)q=Math.round(d*gap/.3*(.4+R()*1.2));
+      if(q>0){ev.push({t:Math.round(base+(9+R()*8)*36e5),tp:'S',q,s,u:[2,3,5][Math.floor(R()*3)],r:'Expedição pedido #'+(48000-k*7-Math.floor(R()*6))});s+=q}}
+    if(k===nextIn){const q=Math.max(1,Math.round(d*(L+18)*(.8+R()*.4)));if(s>=q){ev.push({t:Math.round(base+(7+R()*1.5)*36e5),tp:'E',q,s,u:[2,3][Math.floor(R()*2)],r:p.cat==='Kits'?'Montagem de kits OP '+(5000+Math.floor(R()*999)):'Recebimento NF '+(10000+Math.floor(R()*89999))});s-=q}nextIn=k+Math.round(L+8+R()*8)}}
   if(s>0)ev.push({t:day0.getTime()-60*864e5+8*36e5,tp:'E',q:s,s,u:1,r:'Saldo inicial (inventário)'});
   ev.sort((a,b)=>a.t-b.t);
   return{id:'p'+p.id,pid:p.id,l:ev};
 }
-const KEY='novafluxo-v1';
+const KEY='novafluxo-v2';
 let S;
-const load=()=>{try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);return}}catch(e){}S={prods:seedProducts(),dels:seedDeliveries(),log:seedLog(),uid:null}};
+/* base nova (27 SKUs): mantém tema, notificações e perfil escolhidos na versão anterior */
+const load=()=>{try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);return}}catch(e){}S={prods:seedProducts(),dels:seedDeliveries(),log:seedLog(),uid:null};try{const o=JSON.parse(localStorage.getItem('novafluxo-v1')||'null');if(o){if(o.cfg)S.cfg=o.cfg;if(o.uid)S.uid=o.uid}}catch(e){}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sync()};
 load();
 S.cfg??={notif:true,tema:''};
 const applyTheme=()=>{const t=S.cfg.tema,r=document.documentElement;if(t){r.dataset.appTheme=t;r.style.setProperty('color-scheme',t,'important')}else{delete r.dataset.appTheme;r.style.removeProperty('color-scheme')}};applyTheme();
 /* ---------- dados compartilhados entre todos os perfis (banco do app) ---------- */
-const COLS=[['prods','nf_prods',p=>'p'+p.id],['dels','nf_dels',d=>'d'+d.id],['log','nf_log',l=>l.id],['kx','nf_kardex',k=>k.id]];
+const COLS=[['prods','nf_prods2',p=>'p'+p.id],['dels','nf_dels2',d=>'d'+d.id],['log','nf_log2',l=>l.id],['kx','nf_kardex2',k=>k.id]];
 const lid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 S.log.forEach(l=>{if(!l.id)l.id=lid()});
 let DB=null,pendingRender=false,dbErr=false,wq=Promise.resolve();
@@ -524,7 +547,7 @@ const belowPP=p=>{const a=anal(p);return a.dm>0&&p.qtd<=a.pp};
 function abc(){
   const rows=S.prods.map(p=>{const a=anal(p);return{p,q:a.consumo30,v:a.consumo30*(p.custo||0),est:p.qtd*(p.custo||0)}}).sort((a,b)=>b.v-a.v);
   const T=rows.reduce((s,r)=>s+r.v,0)||1;let acc=0;
-  rows.forEach(r=>{const before=acc/T*100;acc+=r.v;r.pct=r.v/T*100;r.acc=acc/T*100;r.cl=r.v<=0?'C':before<80?'A':before<95?'B':'C'});
+  rows.forEach(r=>{const before=acc/T*100;acc+=r.v;r.pct=r.v/T*100;r.acc=acc/T*100;r.cl=r.p.abc||(r.v<=0?'C':before<80?'A':before<95?'B':'C')});
   return{rows,T,est:rows.reduce((s,r)=>s+r.est,0)};
 }
 const ABCC={A:'#2f7bff',B:'#06b6d4',C:'#8a93a3'};
@@ -623,7 +646,7 @@ function MapView(el,o={}){
 
 /* ---------- login ---------- */
 /* cartões da tela de entrada: tudo vem de USERS e PERMS (nada escrito à mão) */
-const LG_ROLE=[[/gerente/i,'#3b82f6','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],[/armaz|supervis/i,'#22c55e','<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/>'],[/estoque|analis/i,'#a855f7','<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/>'],[/transport|coorden/i,'#f97316','<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/>'],[/motorista/i,'#ef4444','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 14.5V21M9.6 11.3L3.5 9.5M14.4 11.3l6.1-1.8"/>']];
+const LG_ROLE=[[/coordena/i,'#3b82f6','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],[/log[ií]stica|processo/i,'#22c55e','<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/>'],[/tecnolog|indicador/i,'#a855f7','<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>'],[/custo|resultado/i,'#f97316','<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.1 0 2.9 6 1.6 6 4.6 0 1.2-1.3 2.3-3 2.3-1.5 0-2.7-.6-3.2-1.7M12 6v2M12 16v2"/>'],[/qualidade/i,'#ef4444','<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>']];
 const lgRole=u=>LG_ROLE.find(r=>r[0].test(u.cargo))||[null,'#2f7bff','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'];
 const lgSvg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const renderUsers=()=>{
@@ -635,7 +658,7 @@ const renderUsers=()=>{
       <div class="lg-r3"><span>${lgSvg('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>')}Acesso protegido</span><span class="lg-go">${lgSvg('<path d="M5 12h14M13 6l6 6-6 6"/>')}</span></div>
     </button>`}).join('');
   $('#lgcount').textContent=`${USERS.length} perfis disponíveis`;
-  $('#lgstats').innerHTML=[[USERS.length,'perfis de acesso'],[PERMS.length,'tipos de permissão'],[new Set(USERS.map(u=>u.setor)).size,'setores da operação']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
+  $('#lgstats').innerHTML=[[USERS.length,'perfis de acesso'],[PERMS.length,'tipos de permissão'],[CATS.length,'categorias de produtos']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
 };
 const enterAs=id=>{S.uid=id;save();log('Entrou no sistema');go(location.hash.slice(1)||'dashboard');const n=alerts().length;if(willAskNotif())maybeAskNotif();else if(S.cfg.notif&&n)setTimeout(()=>toast(`Você tem ${n} alerta${n>1?'s':''}: toque no sino para ver`),500);notifyNewAlerts()};
 $('#users').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b||$('#users .lgc.sel'))return;b.classList.add('sel');const id=+b.dataset.u;const go2=()=>{b.classList.remove('sel');enterAs(id)};matchMedia('(prefers-reduced-motion: reduce)').matches?go2():setTimeout(go2,200)});
@@ -717,7 +740,7 @@ function render(){
   if(!u){renderUsers();aiMsgs=[];aiBox.innerHTML='';closeAI();return}
   $('#tabs').innerHTML=TABS.map(([k,l,i])=>`<button data-t="${k}" ${k===cur?'aria-current="page"':''}>${ic(i)}${l}</button>`).join('');
   const na=alerts().length;$('#bell').hidden=!S.cfg.notif;$('#bell').innerHTML=ic('bell',22)+(na?`<b class="badge">${na}</b>`:'');$('#gear').innerHTML=ic('gear',22);
-  $('#me').innerHTML=`<div class="av" style="background:${u.cor}">${ini(u.nome)}</div><span><b>${esc(u.nome.split(' ')[0])}</b><br>${esc(u.cargo)}</span>`;
+  $('#me').innerHTML=`<div class="av" style="background:${u.cor}">${iniU(u)}</div><span><b>${esc(nomeC(u))}</b><br>${esc(u.cargo)}</span>`;
   $('#ttl').textContent=TABS.find(t=>t[0]===cur)[1];
   CLS=Object.fromEntries(abc().rows.map(r=>[r.p.id,r.cl]));
   notifyNewAlerts();
@@ -735,7 +758,7 @@ function vDash(){
   const A=abc(),cnt=c=>A.rows.filter(r=>r.cl===c),share=c=>cnt(c).reduce((s,r)=>s+r.v,0)/A.T*100;
   const pp=ps.filter(belowPP).length,cobs=ps.map(anal).filter(a=>a.dm>0).map(a=>Math.min(a.cob,180)),cobM=cobs.length?Math.round(cobs.reduce((a,b)=>a+b,0)/cobs.length):0;
   $('#view').innerHTML=`
-  <div class="row"><div class="sp"><h3 style="margin:4px 0 2px">${sau}, ${esc(u.nome.split(' ')[0])}</h3><span style="color:var(--mut)">Resumo da operação em ${brD(hoje())}</span></div></div>
+  <div class="row"><div class="sp"><h3 style="margin:4px 0 2px">${sau}, ${esc(nomeC(u))}</h3><span style="color:var(--mut)">Resumo da operação em ${brD(hoje())}</span></div></div>
   <div class="kgrp">Estoque</div>
   <div class="kpis">${K(ps.length,'SKUs em estoque','produtos cadastrados','#2f7bff','estoque','todos')}${K(ps.reduce((a,p)=>a+p.qtd,0),'Unidades totais','soma de todas as quantidades','#2f7bff','estoque','todos')}${K(baixo,'Estoque baixo','no mínimo ou abaixo','#c98a00','estoque','baixo')}${K(crit,'Itens críticos','abaixo de 50% do mínimo','#d42a3a','estoque','crit')}</div>
   <div class="kgrp">Análise de estoque</div>
@@ -757,7 +780,7 @@ function vDash(){
   $('#view').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='estoque'){F.st=b.dataset.ar;F.cat='Todas';F.q='';F.abc='todas'}else F.dcat=b.dataset.ar;go(b.dataset.go)});
 }
 const dng=n=>`<span class="danger" title="Perigo: ${DNG[n][0]}">${[0,1,2].map(i=>`<i style="${i<n?'background:'+DNG[n][1]:''}"></i>`).join('')}</span>`;
-const itemP=p=>{const s=PST[pst(p)],pc=Math.min(100,p.qtd/Math.max(1,p.min*2)*100);return`<button class="item" data-p="${p.id}"><div class="ico">${ic('box')}</div><div><b>${esc(p.nome)}</b><small>${esc(p.sku)} · ${esc(p.cat)} · ${esc(p.loc)}</small><small style="margin-top:3px"><span class="tag ${s[1]}">${s[0]}</span> ${clsTag(p)} ${belowPP(p)?'<span class="tag t-bad">Repor</span>':''} ${p.perigo?dng(p.perigo)+' <span style="font-size:12.5px">perigo '+DNG[p.perigo][0].toLowerCase()+'</span>':''}</small><div class="bar"><i style="width:${pc}%;background:${s[2]}"></i></div></div><div class="qty"><span class="num">${fmt(p.qtd)}</span><small>${esc(p.un)} · mín ${fmt(p.min)}</small></div></button>`};
+const itemP=p=>{const s=PST[pst(p)],pc=Math.min(100,p.qtd/Math.max(1,p.min*2)*100);return`<button class="item" data-p="${p.id}"><div class="ico">${ic('box')}</div><div><b>${esc(p.nome)}</b><small>${esc(p.sku)} · ${esc(p.cat)} · ${esc(p.loc)}</small><small style="margin-top:3px"><span class="tag ${s[1]}">${s[0]}</span> ${clsTag(p)} ${p.xyz?`<span class="tag" title="Curva XYZ: ${XYZ_T[p.xyz]}">XYZ ${p.xyz}</span>`:''} ${belowPP(p)?'<span class="tag t-bad">Repor</span>':''} ${p.perigo?dng(p.perigo)+' <span style="font-size:12.5px">perigo '+DNG[p.perigo][0].toLowerCase()+'</span>':''}</small><div class="bar"><i style="width:${pc}%;background:${s[2]}"></i></div></div><div class="qty"><span class="num">${fmt(p.qtd)}</span><small>${esc(p.un)} · mín ${fmt(p.min)}</small></div></button>`};
 const itemD=d=>{const s=DST[dst(d)],m=drv(d.mot),ps=stops(d);return`<button class="item" data-d="${d.id}"><div class="ico">${ic('truck')}</div><div><b>${ps.length>1?`${ps.length} paradas · ${esc(ps[0].nome)}…`:esc(d.d.nome)}</b><small>${esc(d.cod)} · ${esc(d.o.nome)} → ${ps.length>1?'rota com '+ps.length+' paradas':'destino'}</small><small>${esc(m?.nome||'Sem motorista')} · prazo ${brD(d.prazo)}</small></div><div><span class="tag ${s[1]}">${s[0]}</span></div></button>`};
 
 /* gráfico do saldo (dente de serra) com ponto de pedido e estoque de segurança */
@@ -781,7 +804,7 @@ function kxChart(el,p,a){
 function mProd(id){
   const p=prod(id);if(!p)return;const s=PST[pst(p)],a=anal(p),un=esc(p.un);
   const rows=a.l.slice().reverse();let showAll=false;
-  const kxRows=()=>(showAll?rows:rows.slice(0,12)).map(e=>`<tr><td>${new Date(e.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td><span class="tag ${e.tp==='E'?'t-ok':'t-bad'}">${e.tp==='E'?'Entrada':'Saída'}</span></td><td class="n">${e.tp==='E'?'+':'−'}${fmt(e.q)}</td><td class="n">${fmt(e.s)}</td><td>${esc(e.r||'')}</td><td>${esc(USERS.find(u=>u.id===e.u)?.nome.split(' ')[0]||'—')}</td></tr>`).join('');
+  const kxRows=()=>(showAll?rows:rows.slice(0,12)).map(e=>`<tr><td>${new Date(e.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td><span class="tag ${e.tp==='E'?'t-ok':'t-bad'}">${e.tp==='E'?'Entrada':'Saída'}</span></td><td class="n">${e.tp==='E'?'+':'−'}${fmt(e.q)}</td><td class="n">${fmt(e.s)}</td><td>${esc(e.r||'')}</td><td>${esc(nomeC(USERS.find(u=>u.id===e.u))||'—')}</td></tr>`).join('');
   open(`${head(esc(p.nome))}
   <div class="row" style="margin-top:8px"><span class="tag ${s[1]}">${s[0]}</span>${clsTag(p)}<span class="tag">${esc(p.cat)}</span>${p.perigo?`<span class="tag" style="color:${DNG[p.perigo][1]}">${dng(p.perigo)} Perigo ${DNG[p.perigo][0].toLowerCase()}</span>`:''}</div>
   <p style="color:var(--mut)">${esc(p.desc)||'Sem descrição.'}</p>
@@ -797,7 +820,7 @@ function mProd(id){
     <div><small>Cobertura</small><b>${cobTxt(a)}</b><small>no ritmo atual</small></div>
     <div style="${a.sug?'background:rgb(212 42 58/.1)':''}"><small>Sugestão de compra</small><b>${a.sug?fmt(a.sug)+' '+un:'Não precisa agora'}</b><small>${a.sug?'repõe até '+fmt(a.emax)+' '+un:''}</small></div>
     <div><small>Custo unitário</small><b>${brl(p.custo||0)}</b><small>em estoque: ${brl(p.qtd*(p.custo||0))}</small></div>
-    <div><small>Curva ABC</small><b>Classe ${CLS[p.id]||'C'}</b><small>pelo valor consumido</small></div>
+    <div><small>Curva ABC</small><b>Classe ${CLS[p.id]||'C'}</b><small>giro e valor</small></div>${p.xyz?`<div><small>Curva XYZ</small><b>${p.xyz}</b><small>${XYZ_T[p.xyz]}</small></div>`:''}
   </div>
   <div class="fig kxfig" id="kxc"><svg aria-label="Saldo nos últimos 60 dias"></svg></div>
   <div class="leg"><span><i style="background:var(--pri2)"></i>Saldo</span><span><i style="background:#e8701a"></i>Ponto de pedido</span><span><i style="background:#d42a3a"></i>Estoque de segurança</span></div>
@@ -817,11 +840,11 @@ function mProd(id){
 function mABC(){
   const A=abc(),cnt=c=>A.rows.filter(r=>r.cl===c),share=c=>cnt(c).reduce((s,r)=>s+r.v,0)/A.T*100;
   open(`${head('Curva ABC')}
-  <p style="color:var(--mut);margin:6px 0 0">Classificação pelo <b>valor consumido nos últimos 30 dias</b> (saídas × custo unitário). Classe A soma até 80% do valor, B até 95%, C o restante.</p>
+  <p style="color:var(--mut);margin:6px 0 0">Classes definidas no projeto Nova Fluxo pelo <b>giro e valor</b> de cada SKU. O gráfico mostra o valor consumido nos últimos 30 dias (saídas × custo unitário) e a curva XYZ indica a previsibilidade da demanda: <b>X</b> estável, <b>Y</b> variável, <b>Z</b> irregular.</p>
   <div class="info">${['A','B','C'].map(c=>`<div style="border-left:5px solid ${ABCC[c]}"><small>Classe ${c}</small><b>${cnt(c).length} itens · ${fmt(Math.round(share(c)))}% do valor</b><small>${brl(cnt(c).reduce((s,r)=>s+r.v,0))} em 30 dias</small></div>`).join('')}<div><small>Valor em estoque hoje</small><b>${brl(A.est)}</b><small>consumo de 30 dias: ${brl(A.T)}</small></div></div>
   <div class="fig" id="abcf" style="min-height:280px"><svg aria-label="Gráfico de Pareto"></svg></div>
   <div class="leg"><span><i style="background:${ABCC.A}"></i>A</span><span><i style="background:${ABCC.B}"></i>B</span><span><i style="background:${ABCC.C}"></i>C</span><span><i style="background:var(--ink)"></i>% acumulado</span></div>
-  <div class="scroll" style="margin-top:12px"><table class="kx"><thead><tr><th>#</th><th>Produto</th><th class="n">Saídas 30d</th><th class="n">Valor</th><th class="n">%</th><th class="n">% acum.</th><th>Classe</th></tr></thead><tbody>${A.rows.map((r,i)=>`<tr data-pp="${r.p.id}" style="cursor:pointer"><td>${i+1}</td><td>${esc(r.p.nome)}</td><td class="n">${fmt(r.q)} ${esc(r.p.un)}</td><td class="n">${brl(r.v)}</td><td class="n">${fmt1(r.pct)}%</td><td class="n">${fmt1(r.acc)}%</td><td><span class="tag" style="background:${ABCC[r.cl]};color:#fff">${r.cl}</span></td></tr>`).join('')}</tbody></table></div>
+  <div class="scroll" style="margin-top:12px"><table class="kx"><thead><tr><th>#</th><th>Produto</th><th class="n">Saídas 30d</th><th class="n">Valor</th><th class="n">%</th><th class="n">% acum.</th><th>Classe</th><th>XYZ</th></tr></thead><tbody>${A.rows.map((r,i)=>`<tr data-pp="${r.p.id}" style="cursor:pointer"><td>${i+1}</td><td>${esc(r.p.nome)}</td><td class="n">${fmt(r.q)} ${esc(r.p.un)}</td><td class="n">${brl(r.v)}</td><td class="n">${fmt1(r.pct)}%</td><td class="n">${fmt1(r.acc)}%</td><td><span class="tag" style="background:${ABCC[r.cl]};color:#fff">${r.cl}</span></td><td>${r.p.xyz||'—'}</td></tr>`).join('')}</tbody></table></div>
   <div class="card" style="margin-top:14px;font-size:15px"><b>Como usar</b><br>• <b>A</b>: controle rigoroso, inventário semanal, reposição frequente e negociação com fornecedores.<br>• <b>B</b>: controle intermediário, inventário mensal.<br>• <b>C</b>: compras maiores e menos frequentes, controle simplificado.</div>`,()=>ro.disconnect());
   const el=$('#abcf'),draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const n=A.rows.length,L=W<520?8:56,R=W<520?30:40,T=14,B=28,bw=(W-L-R)/n,max=Math.max(1,...A.rows.map(r=>r.v));
     const Y=v=>T+(1-v/max)*(H-T-B),YP=p=>T+(1-p/100)*(H-T-B);
@@ -836,12 +859,12 @@ function mABC(){
 const bindLists=()=>{$('#view').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>mProd(+b.dataset.p));$('#view').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>mDel(+b.dataset.d))};
 
 /* ---------- estoque ---------- */
-const CAT_IC={Alimentos:'<path d="M4 10h16l-1.5 9a2 2 0 0 1-2 1.7h-9a2 2 0 0 1-2-1.7z"/><path d="M8 10l3-6M16 10l-3-6"/>',Bebidas:'<path d="M10 2h4v4l2 3v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9l2-3z"/><path d="M8 13h8"/>',Limpeza:'<path d="M9 9h6v12H9z"/><path d="M11 9V5h4l2 2M15 5h3"/>',Químicos:'<path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4A1.5 1.5 0 0 0 19 19l-5-10V3"/><path d="M7.5 15h9"/>',Eletrônicos:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',Embalagens:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',Peças:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>'};
+const CAT_IC={Controlados:'<path d="M12 3l9.5 17H2.5z"/><path d="M12 10v4M12 17v.5"/>','Varejo':'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',Kits:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/>','Apoio e embalagem':'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>'};
 const ST_OPTS=[['todos','Todas'],['ok','Normais'],['baixo','Estoque baixo'],['crit','Críticos'],['pp','Abaixo do ponto de pedido'],['perigo','Com perigo']];
 const ORD_OPTS=[['nome','Nome (A–Z)'],['urg','Mais urgentes primeiro'],['valor','Maior valor em estoque'],['qtd','Maior quantidade']];
 function vEst(){
   if(/^[ABC]$/.test(F.st)){F.abc=F.st;F.st='todos'}
-  F.abc??='todas';F.ord??='nome';
+  F.abc??='todas';F.ord??='nome';F.xyz??='todas';
   $('#view').innerHTML=`
   <div class="est-top">
     <div style="position:relative" class="est-search"><span style="position:absolute;left:12px;top:11px;color:var(--mut)">${ic('search',22)}</span><input class="in" id="q" type="search" placeholder="Pesquisar por nome, SKU, descrição ou local" style="padding-left:44px" value="${esc(F.q)}" aria-label="Pesquisar produtos"></div>
@@ -853,6 +876,7 @@ function vEst(){
   <div class="fbar">
     <label class="f">Situação<select class="in" id="fst">${ST_OPTS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label>
     <div class="f">Curva ABC<div class="seg" id="fabc" role="group" aria-label="Curva ABC">${['todas','A','B','C'].map(k=>`<button type="button" data-a="${k}" aria-pressed="${F.abc===k}">${k==='todas'?'Todas':k}</button>`).join('')}</div></div>
+    <div class="f">Curva XYZ<div class="seg" id="fxyz" role="group" aria-label="Curva XYZ">${['todas','X','Y','Z'].map(k=>`<button type="button" data-x="${k}" aria-pressed="${F.xyz===k}" title="${k==='todas'?'Todas':XYZ_T[k]}">${k==='todas'?'Todas':k}</button>`).join('')}</div></div>
     <label class="f">Ordenar por<select class="in" id="ford">${ORD_OPTS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label>
   </div>
   <div class="rhead"><span id="rcount"></span><span class="sp"></span><button class="btn" type="button" id="fclear" hidden>Limpar filtros</button></div>
@@ -864,14 +888,14 @@ function vEst(){
     $('#cats').innerHTML=['Todas',...CATS].map(c=>{const ps=c==='Todas'?base:base.filter(p=>p.cat===c),al=ps.filter(p=>pst(p)!=='ok').length;
       return`<button class="catb" data-c="${c}" aria-pressed="${F.cat===c}"><span class="cic">${c==='Todas'?ic('box',20):`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${CAT_IC[c]||I.box}</svg>`}</span><span class="ct"><span class="cn">${c==='Todas'?'Todas':esc(c)}</span><span class="cc">${ps.length} ${ps.length===1?'item':'itens'}</span></span>${al?`<span class="calert" title="${al} com estoque baixo ou crítico">${al}</span>`:''}</button>`}).join('');
     const b2=base.filter(p=>F.cat==='Todas'||p.cat===F.cat);
-    let list=b2.filter(p=>(F.st==='todos'||(F.st==='perigo'?p.perigo>0:F.st==='pp'?belowPP(p):pst(p)===F.st))&&(F.abc==='todas'||CLS[p.id]===F.abc));
+    let list=b2.filter(p=>(F.st==='todos'||(F.st==='perigo'?p.perigo>0:F.st==='pp'?belowPP(p):pst(p)===F.st))&&(F.abc==='todas'||CLS[p.id]===F.abc)&&(F.xyz==='todas'||p.xyz===F.xyz));
     const urg=p=>({crit:0,baixo:1,ok:belowPP(p)?2:3})[pst(p)]+p.qtd/Math.max(1,p.min)/10;
     list=list.slice().sort(F.ord==='urg'?(a,b)=>urg(a)-urg(b):F.ord==='valor'?(a,b)=>b.qtd*(b.custo||0)-a.qtd*(a.custo||0):F.ord==='qtd'?(a,b)=>b.qtd-a.qtd:(a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
-    const act=[F.cat!=='Todas'&&F.cat,F.st!=='todos'&&ST_OPTS.find(o=>o[0]===F.st)[1],F.abc!=='todas'&&'Classe '+F.abc,q&&`“${F.q.trim()}”`].filter(Boolean);
+    const act=[F.cat!=='Todas'&&F.cat,F.st!=='todos'&&ST_OPTS.find(o=>o[0]===F.st)[1],F.abc!=='todas'&&'Classe '+F.abc,F.xyz!=='todas'&&'XYZ '+F.xyz,q&&`“${F.q.trim()}”`].filter(Boolean);
     $('#rcount').innerHTML=`<b>${list.length}</b> ${list.length===1?'produto':'produtos'}${act.length?' · '+act.map(esc).join(' · '):''}`;
     $('#fclear').hidden=!act.length;
     $('#plist').innerHTML=list.map(itemP).join('')||`<div class="empty">Nenhum produto com esses filtros.</div>`;
-    $('#fabc').querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===F.abc));
+    $('#fabc').querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===F.abc));$('#fxyz').querySelectorAll('[data-x]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.x===F.xyz));
     bindLists();
   };
   draw();
@@ -880,7 +904,8 @@ function vEst(){
   $('#fst').onchange=e=>{F.st=e.target.value;draw()};
   $('#ford').onchange=e=>{F.ord=e.target.value;draw()};
   $('#fabc').onclick=e=>{const b=e.target.closest('[data-a]');if(b){F.abc=b.dataset.a;draw()}};
-  $('#fclear').onclick=()=>{F.cat='Todas';F.st='todos';F.abc='todas';F.q='';$('#q').value='';$('#fst').value='todos';draw()};
+  $('#fxyz').onclick=e=>{const b=e.target.closest('[data-x]');if(b){F.xyz=b.dataset.x;draw()}};
+  $('#fclear').onclick=()=>{F.cat='Todas';F.st='todos';F.abc='todas';F.xyz='todas';F.q='';$('#q').value='';$('#fst').value='todos';draw()};
   $('#bscan').onclick=mScan;$('#babc2').onclick=mABC;$('#bnew').onclick=()=>mNewProd();
 }
 
@@ -897,7 +922,7 @@ function mNewProd(pre={}){
   open(`${head('Novo produto')}<form class="form" id="fp">
   <label class="f">Nome do produto<input class="in" name="nome" required maxlength="80" placeholder="Ex.: Açúcar cristal 1kg"></label>
   <div class="g2"><label class="f">Categoria<select class="in" name="cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label>
-  <label class="f">Código (SKU)<input class="in" name="sku" value="${esc(pre.sku||'SKU-'+(1001+Math.max(0,...S.prods.map(p=>p.id))))}"></label></div>
+  <label class="f">Código (SKU)<input class="in" name="sku" value="${esc(pre.sku||skuOf(1+Math.max(0,...S.prods.map(p=>p.id))))}"></label></div>
   <label class="f">Descrição<textarea class="in" name="desc" rows="2" placeholder="Detalhes, embalagem, validade…"></textarea></label>
   <div class="g3"><label class="f">Quantidade<input class="in" name="qtd" type="number" min="0" step="1" required value="0"></label>
   <label class="f">Mínimo<input class="in" name="min" type="number" min="0" step="1" required value="10"></label>
@@ -1026,11 +1051,11 @@ function mDel(id){
 function vPerf(){
   const u=me(),mine=S.log.filter(l=>l.uid===u.id).slice(0,12);
   $('#view').innerHTML=`
-  <div class="prof"><div class="av" style="background:${u.cor}">${ini(u.nome)}</div><div class="sp"><b style="font-size:22px;line-height:1.2;display:block">${esc(u.nome)}</b><span>${esc(u.cargo)}</span><br><small style="color:var(--mut)">${esc(u.setor)} · matrícula ${String(2024000+u.id*137)}</small></div></div>
+  <div class="prof"><div class="av" style="background:${u.cor}">${iniU(u)}</div><div class="sp"><b style="font-size:22px;line-height:1.2;display:block">${esc(u.nome)}</b><span>${esc(u.cargo)}</span><br><small style="color:var(--mut)">${esc(u.setor)} · Projeto Nova Fluxo</small>${u.resp?`<p style="margin:6px 0 0;font-size:14.5px">${esc(u.resp)}</p>`:''}</div></div>
   <p style="font-size:14px;color:var(--mut);margin:10px 2px 0">${DB?'Dados compartilhados: toda a equipe vê as mesmas informações, atualizadas em tempo real.':'Dados salvos neste aparelho: todos os perfis deste aparelho veem as mesmas informações.'}</p>
   <div class="dash2" style="margin-top:4px">
    <div><h3>Permissões</h3><div class="card" style="padding:4px 16px">${PERMS.map(([k,l])=>{const y=u.p.includes(k);return`<div class="perm"><span class="pic" style="background:${y?'rgb(20 137 90/.15)':'rgb(212 42 58/.12)'};color:${y?'var(--ok)':'var(--bad)'}">${y?'✓':'✕'}</span><span class="sp">${l}</span><small style="color:var(--mut)">${y?'Permitido':'Sem acesso'}</small></div>`}).join('')}</div>
-   ${can('usuarios')?`<h3>Equipe</h3><div class="card" style="padding:4px 16px">${USERS.map(x=>`<div class="perm"><div class="av" style="width:34px;height:34px;font-size:13px;background:${x.cor}">${ini(x.nome)}</div><span class="sp">${esc(x.nome)}<br><small style="color:var(--mut)">${esc(x.cargo)}</small></span><small>${x.p.length}/${PERMS.length}</small></div>`).join('')}</div>`:''}
+   ${can('usuarios')?`<h3>Equipe</h3><div class="card" style="padding:4px 16px">${USERS.map(x=>`<div class="perm"><div class="av" style="width:34px;height:34px;font-size:13px;background:${x.cor}">${iniU(x)}</div><span class="sp">${esc(x.nome)}<br><small style="color:var(--mut)">${esc(x.cargo)}</small></span><small>${x.p.length}/${PERMS.length}</small></div>`).join('')}</div>`:''}
    </div>
    <div><h3>Ações recentes</h3>${mine.length?`<ul class="tl">${mine.map(l=>`<li><div>${esc(l.txt)}<small>${ago(l.t)} · ${new Date(l.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small></div></li>`).join('')}</ul>`:'<div class="empty">Nenhuma ação registrada ainda.</div>'}</div>
   </div>
@@ -1047,8 +1072,8 @@ let AI=null,aiMsgs=[],aiBusy=false,aiAbort=null;
 const aiBox=$('#aimsgs');
 const fmtAI=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#{1,3} (.*)$/gm,'<b>$1</b>');
 const aiAdd=(cls,txt,html)=>{const d=document.createElement('div');d.className=cls;if(html)d.innerHTML=html;else d.textContent=txt;aiBox.appendChild(d);aiBox.scrollTop=aiBox.scrollHeight;return d};
-const SUG=['Crie uma rota do CD Maracanaú para Sobral com 20 fardos de arroz','Quais produtos estão críticos e quanto devo repor?','Cadastre 100 caixas de luvas nitrílicas na Rua D','Resuma as entregas atrasadas e o que fazer'];
-const aiIntro=()=>{aiBox.innerHTML='';const u=me();aiAdd('msg a',`Olá, ${u?u.nome.split(' ')[0]:''}! Sou a Nova IA, assistente da Nova Fluxo. Posso criar rotas de entrega, cadastrar produtos, ajustar o estoque, consultar alertas e tirar dúvidas de logística. O que você precisa?`);
+const SUG=['Crie uma rota do CD Maracanaú para Sobral com 20 caixas de estalinhos','Quais produtos estão críticos e quanto devo repor?','Cadastre 50 caixas de bombinhas no AM-02','Resuma as entregas atrasadas e o que fazer'];
+const aiIntro=()=>{aiBox.innerHTML='';const u=me();aiAdd('msg a',`Olá, ${u?nomeC(u):''}! Sou a Nova IA, assistente da Nova Fluxo. Posso criar rotas de entrega, cadastrar produtos, ajustar o estoque, consultar alertas e tirar dúvidas de logística. O que você precisa?`);
   const s=document.createElement('div');s.className='sug';s.innerHTML=SUG.map(x=>`<button type="button">${esc(x)}</button>`).join('');s.onclick=e=>{const b=e.target.closest('button');if(b)aiSend(b.textContent)};aiBox.appendChild(s)};
 const openAI=()=>{$('#aisub').textContent=AI?'Com Claude · rotas, produtos e logística':'Assistente próprio · funciona sem internet';$('#ai').hidden=false;if($('#aifab'))$('#aifab').hidden=true;if(!aiBox.children.length)aiIntro();setTimeout(()=>$('#aiin').focus(),50)};
 const closeAI=()=>{$('#ai').hidden=true;if($('#aifab'))$('#aifab').hidden=false};
@@ -1074,7 +1099,7 @@ const TOOLS=[
 {name:'historico_produto',description:'Últimas movimentações (kardex) de um produto pelo SKU ou nome.',inputSchema:{type:'object',required:['sku'],properties:{sku:{type:'string'},limite:{type:'integer'}}},
  execute:({sku,limite})=>{const p=bySku(sku)||matchProd(sku);if(!p)throw new Error('Produto não encontrado');return{produto:p.nome,saldo:p.qtd,movimentos:anal(p).l.slice(-(limite||15)).reverse().map(e=>({data:new Date(e.t).toLocaleString('pt-BR'),tipo:e.tp==='E'?'entrada':'saída',qtd:e.q,saldo:e.s,ref:e.r}))}}},
 {name:'criar_produto',description:'Cadastra um novo produto no estoque.',inputSchema:{type:'object',required:['nome','categoria','quantidade','minimo','unidade','localizacao'],properties:{nome:{type:'string'},categoria:{type:'string',enum:CATS},descricao:{type:'string'},quantidade:{type:'integer',minimum:0},minimo:{type:'integer',minimum:0},unidade:{type:'string',enum:UNS},localizacao:{type:'string'},nivel_perigo:{type:'integer',minimum:0,maximum:3,description:'0 Nenhum, 1 Baixo, 2 Médio, 3 Alto'},custo_unitario:{type:'number',minimum:0},prazo_reposicao_dias:{type:'integer',minimum:1}}},
- execute:i=>{deny('criarProduto');const id=1+Math.max(0,...S.prods.map(p=>p.id)),cat=CATS.includes(i.categoria)?i.categoria:'Embalagens';const p={id,sku:'SKU-'+(1000+id),nome:String(i.nome).slice(0,80),cat,desc:i.descricao||'',qtd:0,min:Math.max(0,i.minimo|0),un:UNS.includes(i.unidade)?i.unidade:'un',loc:i.localizacao||'A definir',perigo:Math.max(0,Math.min(3,i.nivel_perigo|0)),custo:Math.max(0,+i.custo_unitario||0),lt:Math.max(1,i.prazo_reposicao_dias|0||LT_CAT[cat]||7)};while(S.prods.some(x=>x.sku===p.sku))p.sku+='A';S.prods.push(p);kxOf(p);mov(p,Math.max(0,i.quantidade|0),'Cadastro (saldo inicial)');done(`Cadastrou o produto ${p.nome} (${p.sku})`);return{ok:true,sku:p.sku}}},
+ execute:i=>{deny('criarProduto');const id=1+Math.max(0,...S.prods.map(p=>p.id)),cat=CATS.includes(i.categoria)?i.categoria:'Apoio e embalagem';const p={id,sku:skuOf(id),nome:String(i.nome).slice(0,80),cat,desc:i.descricao||'',qtd:0,min:Math.max(0,i.minimo|0),un:UNS.includes(i.unidade)?i.unidade:'un',loc:i.localizacao||'A definir',perigo:Math.max(0,Math.min(3,i.nivel_perigo|0)),custo:Math.max(0,+i.custo_unitario||0),lt:Math.max(1,i.prazo_reposicao_dias|0||LT_CAT[cat]||7)};while(S.prods.some(x=>x.sku===p.sku))p.sku+='A';S.prods.push(p);kxOf(p);mov(p,Math.max(0,i.quantidade|0),'Cadastro (saldo inicial)');done(`Cadastrou o produto ${p.nome} (${p.sku})`);return{ok:true,sku:p.sku}}},
 {name:'ajustar_estoque',description:'Entrada (quantidade positiva) ou saída (negativa) de um produto pelo SKU. Fica registrada no histórico.',inputSchema:{type:'object',required:['sku','quantidade'],properties:{sku:{type:'string'},quantidade:{type:'integer'},motivo:{type:'string'}}},
  execute:({sku,quantidade,motivo})=>{deny('ajustarEstoque');const p=bySku(sku);if(!p)throw new Error('SKU não encontrado');if(p.qtd+quantidade<0)throw new Error(`Saldo insuficiente: ${p.qtd} ${p.un}`);mov(p,quantidade,motivo||(quantidade>0?'Entrada (assistente)':'Saída (assistente)'));done(`${quantidade>0?'Entrada':'Saída'} de ${Math.abs(quantidade)} ${p.un} em ${p.nome}`);return{ok:true,nova_quantidade:p.qtd}}},
 {name:'listar_entregas',description:'Lista entregas. status opcional: pendente|andamento|atrasada|entregue|cancelada.',inputSchema:{type:'object',properties:{status:{type:'string'}}},
@@ -1101,7 +1126,7 @@ Hoje: ${brD(hoje())} (${hoje()}). Usuário: ${u.nome}, ${u.cargo}. Permissões: 
 Use as ferramentas para consultar e alterar dados; nunca invente quantidades ou códigos. Se faltar permissão, diga que o cargo não permite.
 CDs (origens): ${DEPOTS.map(d=>`${d.nome} (${d.lat}, ${d.lon})`).join('; ')}.
 Motoristas: ${DRIVERS.map(d=>`${d.nome} – ${d.veic} ${d.placa}`).join('; ')}.
-Categorias: ${CATS.join(', ')}. Unidades: ${UNS.join(', ')}. Perigo: 0 Nenhum, 1 Baixo, 2 Médio, 3 Alto (inflamáveis/corrosivos = 3).
+Categorias: ${CATS.join(', ')}. Unidades: ${UNS.join(', ')}. Perigo: 0 Nenhum, 1 Baixo, 2 Médio, 3 Alto (produtos controlados da AEPC = 3). Endereços: AEPC PR-01 a PR-03 (controlados), Galpão Principal AM-01/AM-02 (varejo) e VD-01/VD-02 (kits), Porão Requalificado POR-01 a POR-03 (apoio e embalagem). Cada produto tem classe ABC e curva XYZ (X estável, Y variável, Z irregular).
 Rotas podem ter várias paradas (use o campo paradas): o app calcula a ordem de menor distância e a economia. Para criar rota: descubra coordenadas do destino (localizar_cidade ou seu conhecimento de coordenadas aproximadas) e os SKUs (buscar_produtos). Escolha o CD mais próximo se a origem não for dita. Se faltarem produtos ou quantidades, pergunte. Se faltar motorista ou prazo, escolha e informe. Depois de criar, diga código, distância e tempo estimado.
 Para cadastrar produto sem localização, sugira uma no padrão "Rua X · Prat. NN · Nív. N". Pode dar dicas de logística usando os dados reais: buscar_produtos traz consumo médio, estoque de segurança (Z=1,65, 95%), ponto de pedido, cobertura e sugestão de compra calculados pelo histórico de 30 dias; curva_abc traz a classificação ABC pelo valor consumido; historico_produto traz o kardex. Custo por km usado nas rotas: R$ 3,20.`};
 /* ---------- Nova IA: assistente próprio do app (funciona offline, sem Claude) ---------- */
@@ -1116,12 +1141,12 @@ const DEPOT_KEYS=[['maracanau',0],['fortaleza',0],['ceara',0],['recife',1],['per
 const findDepot=t=>{const n=NX(t);const k=DEPOT_KEYS.find(([w])=>n.includes(w));return k?DEPOTS[k[1]]:null};
 const matchProd=q=>{const qt=toks(q);if(!qt.length)return null;const sk=NX(q).match(/sku-?\s*(\d{3,})/);if(sk){const p=S.prods.find(p=>p.sku.endsWith(sk[1]));if(p)return p}
   let best=null,bs=0;for(const p of S.prods){const pt=toks(p.nome+' '+p.cat);let s=0;for(const w of qt)if(pt.some(x=>x===w))s+=2;else if(pt.some(x=>w.length>=4&&x.length>=4&&(x.startsWith(w.slice(0,4))||w.startsWith(x.slice(0,4)))))s+=1;if(s>bs){bs=s;best=p}}return bs>=1?best:null};
-const UNIT_MAP=[[/^(cx|caixas?)$/,'cx'],[/^(fardos?)$/,'fardo'],[/^(kg|quilos?|kilos?)$/,'kg'],[/^(l|litros?)$/,'L'],[/^(pallets?|paletes?)$/,'pallet'],[/^(un|unid|unidades?|pecas?|pacotes?|rolos?|latas?|galoes?)$/,'un']];
+const UNIT_MAP=[[/^(cx|caixas?)$/,'cx'],[/^(kits?)$/,'kit'],[/^(pct|pacotes?)$/,'pct'],[/^(rolos?|bobinas?)$/,'rolo'],[/^(pallets?)$/,'pallet'],[/^(un|unid|unidades?|pecas?|latas?)$/,'un']];
 const unitOf=w=>{for(const[r,u]of UNIT_MAP)if(r.test(NX(w)))return u;return null};
-const CAT_KEYS=[['Químicos',/alcool|soda|acido|solvente|tinta|thinner|gasolina|diesel|combustivel|cloro|inflamavel|corrosiv|quimic/],['Bebidas',/agua mineral|refri|suco|cerveja|bebida|energetico|cha gelado|agua de coco/],['Alimentos',/arroz|feijao|acucar|cafe|leite|farinha|macarrao|oleo de soja|biscoito|sal |carne|frango|alimento|milho|trigo/],['Limpeza',/detergente|sabao|desinfetante|sanitaria|limpeza|luva|vassoura|pano|esponja|alcool em gel|papel higienico/],['Eletrônicos',/bateria|leitor|cabo|celular|notebook|computador|impressora|scanner|tablet|eletronic|coletor|carregador/],['Embalagens',/caixa|filme|stretch|pallet|palete|fita|saco|embalage|plastico bolha|etiqueta/],['Peças',/rolamento|correia|parafuso|motor|peca|filtro|pneu|engrenagem|oleo hidraulico|mangueira|roda/]];
-const CAT_LOC={Alimentos:'Rua A',Bebidas:'Rua B',Limpeza:'Rua C',Embalagens:'Rua D',Químicos:'Área Q',Eletrônicos:'Sala E',Peças:'Sala P'};
-const guessCat=t=>{const n=' '+NX(t)+' ';const ex=CATS.find(c=>n.includes('categoria '+NX(c)));if(ex)return ex;const k=CAT_KEYS.find(([,r])=>r.test(n));return k?k[0]:'Embalagens'};
-const guessRisk=t=>{const n=NX(t);if(/perigo (alto|3)|inflamavel|corrosiv|alcool|gasolina|diesel|solvente|thinner|soda|acido/.test(n))return 3;if(/perigo (medio|2)|bateria|tinta|sanitaria|cloro|toxic/.test(n))return 2;if(/perigo (baixo|1)|oleo|detergente|aerossol/.test(n))return 1;return 0};
+const CAT_KEYS=[['Controlados',/torta|morteiro|bomba|girandola|espetaculo|alto impacto|controlad/],['Kits',/\bkits?\b/],['Varejo',/estalinho|biribinha|vela|foguete|vulcao|fonte|chuva de ouro|traque|bombinha|varejo/],['Apoio e embalagem',/caixa|fita|filme|stretch|bobina|etiqueta|palete|pallet|lacre|embalage/]];
+const CAT_LOC={Controlados:'AEPC · PR-0',Varejo:'Galpão Principal · AM-0',Kits:'Galpão Principal · VD-0','Apoio e embalagem':'Porão Requalificado · POR-0'};
+const guessCat=t=>{const n=' '+NX(t)+' ';const ex=CATS.find(c=>n.includes('categoria '+NX(c)));if(ex)return ex;const k=CAT_KEYS.find(([,r])=>r.test(n));return k?k[0]:'Apoio e embalagem'};
+const guessRisk=t=>{const n=NX(t);if(/torta|morteiro|bomba|girandola|espetaculo|alto impacto|controlad/.test(n))return 3;if(/foguete|vulcao|fonte|\bkits?\b/.test(n))return 2;if(/bombinha|traque/.test(n))return 2;if(/estalinho|biribinha|vela|chuva de ouro/.test(n))return 1;if(/perigo (alto|3)|inflamavel|corrosiv|alcool|gasolina|diesel|solvente|thinner|soda|acido/.test(n))return 3;if(/perigo (medio|2)|bateria|tinta|sanitaria|cloro|toxic/.test(n))return 2;if(/perigo (baixo|1)|oleo|detergente|aerossol/.test(n))return 1;return 0};
 const parseDate=t=>{const n=NX(t);if(/depois de amanha/.test(n))return addD(2);if(/amanha/.test(n))return addD(1);if(/\bhoje\b/.test(n))return hoje();let m=n.match(/em (\d+) dias?/);if(m)return addD(+m[1]);m=n.match(/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/);if(m){const y=m[3]?(m[3].length===2?'20'+m[3]:m[3]):String(new Date().getFullYear());return `${y}-${pad(+m[2])}-${pad(+m[1])}`}return null};
 const findDriver=t=>{const n=NX(t);return DRIVERS.find(d=>n.includes(NX(d.nome.split(' ')[0]))||n.includes(NX(d.nome)))};
 const freeDriver=()=>DRIVERS.slice().sort((a,b)=>S.dels.filter(d=>d.mot===a.id&&(d.status==='pendente'||d.status==='andamento')).length-S.dels.filter(d=>d.mot===b.id&&(d.status==='pendente'||d.status==='andamento')).length)[0];
@@ -1150,7 +1175,7 @@ function iaRota(text,prev){
   if(!d.itens||!d.itens.length){const w=n.indexOf(' com ');const it=parseItems(w>=0?n.slice(w+5):n);if(it.length)d.itens=it}
   const dr=findDriver(text);if(dr)d.mot=dr;const pz=parseDate(text);if(pz)d.prazo=pz;
   if(!d.ps){iaPend={k:'rota',d};return iaSay('Para onde vai a entrega? Diga uma ou mais <b>cidades</b> (ex.: "Sobral, Itapipoca e Caucaia") ou as <b>coordenadas</b> (ex.: -3.68, -40.34).')}
-  if(!d.itens){iaPend={k:'rota',d};return iaSay(`Paradas: <b>${d.ps.map(p=>esc(p.nome)).join(', ')}</b>. Quais <b>produtos e quantidades</b>? Ex.: "20 arroz e 10 água mineral".`)}
+  if(!d.itens){iaPend={k:'rota',d};return iaSay(`Paradas: <b>${d.ps.map(p=>esc(p.nome)).join(', ')}</b>. Quais <b>produtos e quantidades</b>? Ex.: "20 estalinhos e 10 velas faísca".`)}
   d.o=d.o||nearestDepot(d.ps[0]);d.mot=d.mot||freeDriver();d.prazo=d.prazo||addD(2);
   const ret=d.ps.length>1,opt=optRoute(d.o,d.ps,ret),k=pathKm(d.o,opt,ret),k0=pathKm(d.o,d.ps,ret),falta=d.itens.filter(i=>i.q>i.p.qtd);
   iaCard(`<b>Nova entrega</b><br>Origem: ${esc(d.o.nome)}<br>${opt.length>1?`Paradas na ordem otimizada:<br>${opt.map((p,i)=>`${i+1}. ${esc(p.nome)}`).join('<br>')}<br>Retorno ao CD no fim`:`Destino: ${esc(opt[0].nome)} (${opt[0].lat.toFixed(4)}, ${opt[0].lon.toFixed(4)})`}<br>Rota: ${fmt(Math.round(k))} km · ${durTxt(k)} · ${brl(k*CUSTO_KM)}${opt.length>1&&k0-k>.5?`<br><b style="color:var(--ok)">Economia: ${fmt(Math.round(k0-k))} km (${brl((k0-k)*CUSTO_KM)}) em relação à ordem que você falou</b>`:''}<br>Motorista: ${esc(d.mot.nome)} · ${esc(d.mot.veic)}<br>Prazo: ${brD(d.prazo)}<br>Produtos:<br>${d.itens.map(i=>`• ${fmt(i.q)} ${esc(i.p.un)} ${esc(i.p.nome)}${i.q>i.p.qtd?` <b style="color:var(--bad)">(saldo ${fmt(i.p.qtd)})</b>`:''}`).join('<br>')}${falta.length?'<br><small style="color:var(--bad)">Há produtos sem saldo suficiente.</small>':''}`,
@@ -1167,11 +1192,11 @@ function iaProduto(text,prev){
   if(m&&!d.nome){d.qtd=+m[1];d.un=m[2]?unitOf(m[2]):'un';let nm=m[3].replace(/^(o |a |os |as )/,'').trim();
     const orig=String(text).normalize('NFC');const k=NX(orig).indexOf(nm);if(k>=0)nm=orig.slice(k,k+nm.length);d.nome=nm.charAt(0).toUpperCase()+nm.slice(1)}
   if(!d.nome){const k=n.match(/(?:produto|cadastr\w*|adicion\w*)\s+(?:o |a )?(.+?)(?=[,.;]|$)/);if(k&&toks(k[1]).length){d.nome=k[1].charAt(0).toUpperCase()+k[1].slice(1);d.qtd=d.qtd??0;d.un=d.un||'un'}}
-  if(!d.nome){iaPend={k:'prod',d};return iaSay('Qual produto e quantidade? Ex.: "100 caixas de luvas nitrílicas na Rua C".')}
+  if(!d.nome){iaPend={k:'prod',d};return iaSay('Qual produto e quantidade? Ex.: "50 caixas de bombinhas no AM-02".')}
   const mi=n.match(/minimo\s*(?:de\s*)?(\d+)/);if(mi)d.min=+mi[1];
-  const lc=String(text).match(/\b(?:na|no|em)\s+((?:rua|corredor|area|área|sala|prateleira|prat\.?|gaiola|patio|pátio|box|doca)\s*[^,.;]*)/i);if(lc)d.loc=lc[1].trim().replace(/^./,c=>c.toUpperCase());
+  const lc=String(text).match(/\b(?:na|no|em)\s+((?:rua|corredor|area|área|sala|prateleira|prat\.?|gaiola|patio|pátio|box|doca|aepc|pr-?\d|am-?\d|vd-?\d|por-?\d)[^,.;]*)/i);if(lc){d.loc=lc[1].trim().replace(/^./,c=>c.toUpperCase());const cod=d.loc.match(/^(pr|am|vd|por)-?(\d+)$/i);if(cod){const e=cod[1].toUpperCase()+'-'+cod[2].padStart(2,'0');d.loc=AREA(e)+' · '+e}}
   d.cat=d.cat||guessCat(text+' '+d.nome);d.perigo=d.perigo??guessRisk(text+' '+d.nome);d.min=d.min??Math.max(1,Math.round(d.qtd*.3));
-  d.loc=d.loc||`${CAT_LOC[d.cat]} · Prat. ${pad(1+S.prods.filter(p=>p.cat===d.cat).length)} · Nív. 1`;
+  d.loc=d.loc||`${CAT_LOC[d.cat]}${1+S.prods.filter(p=>p.cat===d.cat).length%3}`;
   const dup=matchProd(d.nome);
   iaCard(`<b>Novo produto</b><br>Nome: ${esc(d.nome)}<br>Categoria: ${esc(d.cat)}<br>Quantidade: ${fmt(d.qtd)} ${esc(d.un)} · mínimo ${fmt(d.min)}<br>Localização: ${esc(d.loc)}<br>Perigo: ${DNG[d.perigo][0]}${dup&&toks(dup.nome).join()===toks(d.nome).join()?`<br><small style="color:var(--warn)">Já existe "${esc(dup.nome)}" (${esc(dup.sku)}). Para somar ao saldo, diga "entrada de ${d.qtd} ${esc(dup.nome)}".</small>`:''}`,
     ()=>{const r=TOOLS.find(t=>t.name==='criar_produto').execute({nome:d.nome,categoria:d.cat,descricao:'Cadastrado pela Nova IA',quantidade:d.qtd,minimo:d.min,unidade:d.un,localizacao:d.loc,nivel_perigo:d.perigo});return `Produto cadastrado com o código <b>${esc(r.sku)}</b>. A etiqueta QR já está disponível no Estoque.`},'Cadastrar');
@@ -1200,8 +1225,8 @@ function iaEntregas(f){const l=S.dels.filter(d=>f==='atrasada'?late(d):f?d.statu
 function localAI(text){
   const n=NX(text);
   if(iaPend){const p=iaPend;iaPend=null;if(/^(cancel|nao|deixa|esquece)/.test(n))return iaSay('Tudo bem, cancelei.');if(p.k==='rota')return iaRota(text,p.d);if(p.k==='prod')return iaProduto(text,p.d)}
-  if(/^(oi|ola|bom dia|boa tarde|boa noite|e ai|opa)\b/.test(n)&&n.length<25)return iaSay(`Olá, ${esc(me().nome.split(' ')[0])}! Sou a <b>Nova IA</b>. Posso criar rotas, cadastrar produtos, dar entrada e saída no estoque, atualizar entregas e explicar conceitos de logística.`);
-  if(/ajuda|o que (voce|vc) (faz|sabe)|comandos|como (te )?usar/.test(n))return iaSay('Exemplos do que posso fazer:<br>• "Crie uma rota do CD Maracanaú para Sobral com 20 arroz e 10 água mineral"<br>• "Cadastre 100 caixas de luvas nitrílicas na Rua C"<br>• "Entrada de 50 fardos de feijão" / "Saída de 5 soda cáustica"<br>• "Marque ENT-0003 como entregue"<br>• "Crie uma rota para Sobral, Itapipoca e Caucaia com 10 arroz" (várias paradas, ordem otimizada)<br>• "Quais produtos preciso repor?" · "Ponto de pedido do arroz" · "Curva ABC" · "Valor do estoque"<br>• "Entregas atrasadas" · "Resumo"<br>• "Onde fica o álcool 70%?" · "Distância de Fortaleza para Recife"<br>• "O que é ponto de pedido?"');
+  if(/^(oi|ola|bom dia|boa tarde|boa noite|e ai|opa)\b/.test(n)&&n.length<25)return iaSay(`Olá, ${esc(nomeC(me()))}! Sou a <b>Nova IA</b>. Posso criar rotas, cadastrar produtos, dar entrada e saída no estoque, atualizar entregas e explicar conceitos de logística.`);
+  if(/ajuda|o que (voce|vc) (faz|sabe)|comandos|como (te )?usar/.test(n))return iaSay('Exemplos do que posso fazer:<br>• "Crie uma rota do CD Maracanaú para Sobral com 20 estalinhos e 10 velas faísca"<br>• "Cadastre 50 caixas de bombinhas no AM-02"<br>• "Entrada de 40 kits réveillon" / "Saída de 5 tortas de morteiros 2.0"<br>• "Marque ENT-0003 como entregue"<br>• "Crie uma rota para Sobral, Itapipoca e Caucaia com 10 kits show de cores" (várias paradas, ordem otimizada)<br>• "Quais produtos preciso repor?" · "Ponto de pedido da vela faísca" · "Curva ABC" · "Valor do estoque"<br>• "Entregas atrasadas" · "Resumo"<br>• "Onde fica a torta de morteiros 1.5?" · "Distância de Fortaleza para Recife"<br>• "O que é ponto de pedido?"');
   const cod=n.match(/ent-?\s*0*(\d{1,5})/);
   if(cod&&/entregue|conclu|finaliz|chegou|inici|saiu|em rota|andamento|cancel/.test(n)){const st=/cancel/.test(n)?'cancelada':/entregue|conclu|finaliz|chegou/.test(n)?'entregue':'andamento';const c='ENT-'+String(+cod[1]).padStart(4,'0');const d=S.dels.find(x=>x.cod===c);if(!d)return iaSay(`Não encontrei a entrega ${c}.`);
     return iaCard(`<b>Atualizar ${esc(c)}</b><br>${esc(d.d.nome)}<br>${DST[dst(d)][0]} → <b>${DST[st][0]}</b>`,()=>{TOOLS.find(t=>t.name==='atualizar_entrega').execute({codigo:c,status:st});return `${esc(c)} agora está como ${DST[st][0].toLowerCase()}.`})}
