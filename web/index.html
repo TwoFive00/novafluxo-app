@@ -208,7 +208,8 @@ body:has(#login:not([hidden])){background:#0d0809}
 .lg-r3{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--lline);font-size:12.5px;color:var(--lm)}
 .lg-r3 span{display:flex;align-items:center;gap:6px}.lg-r3 svg{width:16px;height:16px;color:var(--lcyan)}
 .lg-go{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.06);color:var(--lt);transition:transform .22s,background .22s}
-.lg-go svg{width:18px;height:18px}
+.lg-r3 .lg-go{display:grid;place-items:center;gap:0;flex:none}
+.lg-r3 .lg-go svg{display:block;width:18px;height:18px;color:inherit}
 .lgc:hover .lg-go{transform:translateX(3px);background:color-mix(in srgb,var(--rc) 30%,transparent)}
 .lg-note{max-width:1200px;margin:12px auto 0;padding:0 max(4vw,16px);color:#8a7f83;font-size:13px}
 .lg-foot{max-width:1200px;margin:28px auto 0;padding:18px max(4vw,16px) max(22px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:24px;border-top:1px solid var(--lline)}
