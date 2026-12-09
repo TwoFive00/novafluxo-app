@@ -2,9 +2,9 @@
 <resources>
     <color name="ic_bg">#FFFFFF</color>
     <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:statusBarColor">#071226</item>
+        <item name="android:statusBarColor">#1C1215</item>
         <item name="android:navigationBarColor">#FFFFFF</item>
         <item name="android:windowBackground">@android:color/white</item>
-        <item name="android:colorAccent">#2F7BFF</item>
+        <item name="android:colorAccent">#8E1B33</item>
     </style>
 </resources>
