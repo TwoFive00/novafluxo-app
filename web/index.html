@@ -232,6 +232,9 @@ body:has(#login:not([hidden])){background:#04070d}
 .est-actions{display:flex;gap:8px;flex-wrap:wrap}
 .est-h{font-size:13px;font-weight:700;color:var(--mut);margin:18px 0 8px}
 .catg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.dcatg{grid-template-columns:repeat(7,minmax(0,1fr))}.dcatg .cn{font-size:14px}
+.fbar.dbar{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dright{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.dright small{color:var(--mut);font-size:12.5px;white-space:nowrap}
 .catb{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border-radius:14px;border:1.5px solid var(--ln);background:var(--bg);text-align:left;min-height:44px;transition:border-color .15s,background .15s}
 .catb:hover{border-color:color-mix(in srgb,var(--pri) 50%,var(--ln))}
 .catb[aria-pressed=true]{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 10%,var(--bg))}
@@ -244,7 +247,9 @@ body:has(#login:not([hidden])){background:#04070d}
 .fbar .in{background:var(--bg)}
 .fbar .seg{background:var(--bg);border:1px solid var(--ln)}
 .rhead{display:flex;align-items:center;gap:10px;margin:14px 0 8px;font-size:15px;color:var(--mut);flex-wrap:wrap}.rhead b{color:var(--ink)}
-@media(max-width:1000px){.catg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1150px){.dcatg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){.catg{grid-template-columns:repeat(3,minmax(0,1fr))}.dcatg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.dcatg{grid-template-columns:repeat(2,minmax(0,1fr))}.fbar.dbar{grid-template-columns:repeat(2,minmax(0,1fr))}.dbar>label:last-child{grid-column:1/-1}.est-actions #bnd{grid-column:1/-1}}
 @media(max-width:700px){.est-top{grid-template-columns:minmax(0,1fr)}.est-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.est-actions .btn{justify-content:center;white-space:nowrap}.est-actions #bnew{grid-column:1/-1;order:-1}.fbar{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}.fbar>div.f{grid-column:1/-1;order:3}}
 @media(min-width:701px) and (max-width:1000px){.fbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.catg{grid-template-columns:repeat(2,minmax(0,1fr))}.catb{flex-direction:row;align-items:center;gap:10px;padding:10px 12px}.cic{width:36px;height:36px;flex:none}.cn{font-size:14.5px}.cc{font-size:12.5px}.calert{top:8px;right:8px;min-width:19px;height:19px;font-size:11.5px}}
@@ -790,7 +795,7 @@ function vDash(){
 }
 const dng=n=>`<span class="danger" title="Perigo: ${DNG[n][0]}">${[0,1,2].map(i=>`<i style="${i<n?'background:'+DNG[n][1]:''}"></i>`).join('')}</span>`;
 const itemP=p=>{const s=PST[pst(p)],pc=Math.min(100,p.qtd/Math.max(1,p.min*2)*100);return`<button class="item" data-p="${p.id}"><div class="ico">${ic('box')}</div><div><b>${esc(p.nome)}</b><small>${esc(p.sku)} · ${esc(p.cat)} · ${esc(p.loc)}</small><small style="margin-top:3px"><span class="tag ${s[1]}">${s[0]}</span> ${clsTag(p)} ${p.xyz?`<span class="tag" title="Curva XYZ: ${XYZ_T[p.xyz]}">XYZ ${p.xyz}</span>`:''} ${belowPP(p)?'<span class="tag t-bad">Repor</span>':''} ${p.perigo?dng(p.perigo)+' <span style="font-size:12.5px">perigo '+DNG[p.perigo][0].toLowerCase()+'</span>':''}</small><div class="bar"><i style="width:${pc}%;background:${s[2]}"></i></div></div><div class="qty"><span class="num">${fmt(p.qtd)}</span><small>${esc(p.un)} · mín ${fmt(p.min)}</small></div></button>`};
-const itemD=d=>{const s=DST[dst(d)],m=drv(d.mot),ps=stops(d);return`<button class="item" data-d="${d.id}"><div class="ico">${ic('truck')}</div><div><b>${ps.length>1?`${ps.length} paradas · ${esc(ps[0].nome)}…`:esc(d.d.nome)}</b><small>${esc(d.cod)} · ${esc(d.o.nome)} → ${ps.length>1?'rota com '+ps.length+' paradas':'destino'}</small><small>${esc(m?.nome||'Sem motorista')} · prazo ${brD(d.prazo)}</small></div><div><span class="tag ${s[1]}">${s[0]}</span></div></button>`};
+const itemD=d=>{const s=DST[dst(d)],m=drv(d.mot),ps=stops(d);return`<button class="item" data-d="${d.id}"><div class="ico">${ic('truck')}</div><div><b>${ps.length>1?`${ps.length} paradas · ${esc(ps[0].nome)}…`:esc(d.d.nome)}</b><small>${esc(d.cod)} · ${esc(d.o.nome)} → ${ps.length>1?'rota com '+ps.length+' paradas':'destino'}</small><small>${esc(m?.nome||'Sem motorista')} · prazo ${brD(d.prazo)}</small></div><div class="dright"><span class="tag ${s[1]}">${s[0]}</span><small>${fmt(Math.round(pathKm(d.o,ps,d.ret)))} km</small></div></button>`};
 
 /* gráfico do saldo (dente de serra) com ponto de pedido e estoque de segurança */
 function kxChart(el,p,a){
@@ -970,14 +975,49 @@ function mScan(){
 }
 
 /* ---------- entregas ---------- */
+const DEL_IC={todas:I.truck,ativas:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',pendente:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',andamento:'<path d="M3 11l18-8-8 18-2-8z"/>',atrasada:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',entregue:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/>',cancelada:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>'};
+const DORD=[['urg','Atrasadas primeiro'],['prazo','Prazo mais próximo'],['rec','Mais recentes'],['km','Maior distância'],['dest','Destino (A–Z)']];
+const delKm=d=>pathKm(d.o,stops(d),d.ret);
 function vEnt(){
+  if(!F.dq)F.dq='';if(!F.dmot)F.dmot='todos';if(!F.dori)F.dori='todas';if(!F.dord)F.dord='urg';
   const C=[['todas','Todas'],['ativas','Ativas'],['pendente','Pendentes'],['andamento','Em andamento'],['atrasada','Atrasadas'],['entregue','Entregues'],['cancelada','Canceladas']];
   const match=(d,k)=>k==='todas'||(k==='ativas'?d.status==='pendente'||d.status==='andamento':dst(d)===k);
-  $('#view').innerHTML=`<div class="row"><button class="btn a" id="bnd" ${can('criarEntrega')?'':'disabled title="Seu cargo não tem permissão para criar entregas"'}>${ic('plus',20)} Nova entrega</button>${can('criarEntrega')?'':'<small style="color:var(--mut)">Apenas cargos com permissão podem criar entregas.</small>'}</div>
-  <div class="chips" style="margin-top:12px" id="dc">${C.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${F.dcat===k}">${l}<i>${S.dels.filter(d=>match(d,k)).length}</i></button>`).join('')}</div>
-  <div class="list" style="margin-top:6px">${S.dels.filter(d=>match(d,F.dcat)).sort((a,b)=>(late(b)-late(a))||a.prazo.localeCompare(b.prazo)).map(itemD).join('')||'<div class="empty">Nenhuma entrega nesta categoria.</div>'}</div>`;
-  bindLists();
-  $('#dc').onclick=e=>{const b=e.target.closest('[data-k]');if(b){F.dcat=b.dataset.k;vEnt()}};
+  const ORIS=[...new Set(S.dels.map(d=>d.o.nome))].sort();
+  $('#view').innerHTML=`<div class="est-top">
+    <div style="position:relative"><span style="position:absolute;left:12px;top:11px;color:var(--mut)">${ic('search',22)}</span><input class="in" id="dq" type="search" placeholder="Pesquisar por código, destino, cidade ou motorista" style="padding-left:44px" value="${esc(F.dq)}" aria-label="Pesquisar entregas"></div>
+    <div class="est-actions"><button class="btn a" id="bnd" ${can('criarEntrega')?'':'disabled title="Seu cargo não tem permissão para criar entregas"'}>${ic('plus',20)} Nova entrega</button></div>
+  </div>
+  ${can('criarEntrega')?'':'<small style="color:var(--mut);display:block;margin-top:6px">Apenas cargos com permissão podem criar entregas.</small>'}
+  <div class="est-h">Categorias</div>
+  <div class="catg dcatg" id="dc" role="group" aria-label="Categorias de entregas"></div>
+  <div class="est-h">Filtros</div>
+  <div class="fbar dbar">
+    <label class="f">Motorista<select class="in" id="fmot"><option value="todos">Todos</option>${DRIVERS.map(m=>`<option value="${m.id}">${esc(m.nome)} · ${m.veic}</option>`).join('')}</select></label>
+    <label class="f">Origem<select class="in" id="fori"><option value="todas">Todas</option>${ORIS.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>
+    <label class="f">Ordenar por<select class="in" id="fdord">${DORD.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label>
+  </div>
+  <div class="rhead"><span id="dcount"></span><span class="sp"></span><button class="btn" type="button" id="dclear" hidden>Limpar filtros</button></div>
+  <div class="list" id="dlist"></div>`;
+  $('#fmot').value=F.dmot;$('#fori').value=ORIS.includes(F.dori)?F.dori:(F.dori='todas');$('#fdord').value=F.dord;
+  const draw=()=>{
+    const q=NX(F.dq.trim());
+    const base=S.dels.filter(d=>(!q||NX([d.cod,d.d.nome,d.o.nome,...stops(d).map(p=>p.nome),drv(d.mot)?.nome||''].join(' ')).includes(q))&&(F.dmot==='todos'||d.mot===F.dmot)&&(F.dori==='todas'||d.o.nome===F.dori));
+    $('#dc').innerHTML=C.map(([k,l])=>{const ds=base.filter(d=>match(d,k)),al=k==='entregue'||k==='cancelada'||k==='atrasada'?0:ds.filter(late).length;
+      return`<button class="catb" data-k="${k}" aria-pressed="${F.dcat===k}"><span class="cic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${DEL_IC[k]}</svg></span><span class="ct"><span class="cn">${l}</span><span class="cc">${ds.length} ${ds.length===1?'entrega':'entregas'}</span></span>${al?`<span class="calert" title="${al} atrasada${al>1?'s':''}">${al}</span>`:''}</button>`}).join('');
+    const list=base.filter(d=>match(d,F.dcat));
+    const O={urg:(a,b)=>(late(b)-late(a))||a.prazo.localeCompare(b.prazo),prazo:(a,b)=>a.prazo.localeCompare(b.prazo),rec:(a,b)=>(b.criado||0)-(a.criado||0),km:(a,b)=>delKm(b)-delKm(a),dest:(a,b)=>a.d.nome.localeCompare(b.d.nome,'pt')}[F.dord];
+    list.sort(O);
+    $('#dlist').innerHTML=list.map(itemD).join('')||'<div class="empty">Nenhuma entrega com esses filtros.</div>';
+    $('#dcount').innerHTML=`<b>${list.length}</b> ${list.length===1?'entrega':'entregas'}`;
+    $('#dclear').hidden=!(F.dq||F.dmot!=='todos'||F.dori!=='todas'||F.dcat!=='todas'||F.dord!=='urg');
+    bindLists()};
+  draw();
+  $('#dq').oninput=e=>{F.dq=e.target.value;draw()};
+  $('#dc').onclick=e=>{const b=e.target.closest('[data-k]');if(b){F.dcat=b.dataset.k;draw()}};
+  $('#fmot').onchange=e=>{F.dmot=e.target.value;draw()};
+  $('#fori').onchange=e=>{F.dori=e.target.value;draw()};
+  $('#fdord').onchange=e=>{F.dord=e.target.value;draw()};
+  $('#dclear').onclick=()=>{Object.assign(F,{dq:'',dmot:'todos',dori:'todas',dcat:'todas',dord:'urg'});vEnt()};
   $('#bnd').onclick=mNewDel;
 }
 
