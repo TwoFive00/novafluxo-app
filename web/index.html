@@ -393,7 +393,7 @@ const USERS=[
 {id:5,nome:'Nathaly Cristine',curto:'Nathaly Cristine',ini:'NC',cargo:'Gestão da Qualidade',setor:'Qualidade',cor:'#ef4444',resp:'Gestão da qualidade, análise dos problemas identificados, aplicação das ferramentas da qualidade e estruturação do plano de ação 5W2H.',p:['verEstoque','relatorios']}];
 const nomeC=u=>u?.curto||u?.nome?.split(' ')[0]||'';
 const iniU=u=>u.ini||iniU(u);
-const DRIVERS=[{id:'m1',nome:'Lucas Pereira',placa:'PMX-4B21',veic:'VUC'},{id:'m2',nome:'Antônio Silva',placa:'OSK-7C90',veic:'Toco'},{id:'m3',nome:'Francisca Lima',placa:'HXN-2D45',veic:'Van'},{id:'m4',nome:'José Ribamar',placa:'NQZ-1A77',veic:'Truck'}];
+const DRIVERS=[{id:'m1',nome:'Lucas Pereira',placa:'PMX-4B21',veic:'VUC'},{id:'m2',nome:'Antônio Silva',placa:'OSK-7C90',veic:'Toco'},{id:'m3',nome:'Francisca Lima',placa:'HXN-2D45',veic:'Van'},{id:'m4',nome:'José Ribamar',placa:'NQZ-1A77',veic:'Truck'},{id:'m5',nome:'Raimundo Nonato',placa:'QRT-5E12',veic:'Carreta'},{id:'m6',nome:'Cícera Alves',placa:'PNB-8F33',veic:'Truck'}];
 const CATS=['Controlados','Varejo','Kits','Apoio e embalagem'];
 const UNS=['un','cx','kit','pct','rolo','pallet'];
 /* 27 SKUs do Projeto Nova Fluxo – DISTRIFOGOS LTDA.
@@ -439,19 +439,28 @@ const P=(n,lat,lon)=>({nome:n,lat,lon});
 const seedDeliveries=()=>[
 {id:1,cod:'ENT-0001',o:{...DEPOTS[0]},d:P('Supermercado Bom Preço – Aldeota, Fortaleza',-3.7365,-38.4967),mot:'m1',itens:[{pid:8,q:20},{pid:9,q:30}],prazo:addD(0),status:'andamento',criado:Date.now()-5*36e5},
 {id:2,cod:'ENT-0002',o:{...DEPOTS[0]},d:P('Atacadão Sobral',-3.6861,-40.3497),mot:'m2',itens:[{pid:12,q:20},{pid:14,q:15}],prazo:addD(-1),status:'andamento',criado:Date.now()-30*36e5},
-{id:3,cod:'ENT-0003',o:{...DEPOTS[1]},d:P('Mercadinho Central – Campina Grande',-7.2306,-35.8811),mot:'m3',itens:[{pid:15,q:20},{pid:10,q:6}],prazo:addD(2),status:'pendente',criado:Date.now()-2*36e5},
-{id:4,cod:'ENT-0004',o:{...DEPOTS[0]},d:P('Prefeitura de Juazeiro do Norte – Show de Réveillon',-7.2131,-39.3151),mot:'m4',itens:[{pid:3,q:1},{pid:1,q:12}],prazo:addD(-2),status:'pendente',criado:Date.now()-60*36e5},
-{id:5,cod:'ENT-0005',o:{...DEPOTS[2]},d:P('Loja Feira Center – Feira de Santana',-12.2664,-38.9663),mot:'m2',itens:[{pid:16,q:10}],prazo:addD(-3),status:'entregue',criado:Date.now()-90*36e5},
-{id:6,cod:'ENT-0006',o:{...DEPOTS[0]},d:P('Mossoró Eventos – Festa Junina',-5.1878,-37.3442),mot:'m1',itens:[{pid:17,q:8},{pid:22,q:10}],prazo:addD(1),status:'andamento',criado:Date.now()-8*36e5},
-{id:7,cod:'ENT-0007',o:{...DEPOTS[1]},d:P('Distribuidora Petrolina',-9.3891,-40.503),mot:'m3',itens:[{pid:2,q:10},{pid:5,q:30}],prazo:addD(3),status:'pendente',criado:Date.now()-1*36e5},
-{id:8,cod:'ENT-0008',o:{...DEPOTS[0]},d:P('Supermercado Tianguá',-3.7322,-40.9917),ps:[P('Atacarejo Caucaia',-3.7361,-38.6531),P('Mercantil Itapipoca',-3.4944,-39.5786),P('Distribuidora Sobral',-3.6861,-40.3497),P('Supermercado Tianguá',-3.7322,-40.9917)],psIn:[P('Distribuidora Sobral',-3.6861,-40.3497),P('Atacarejo Caucaia',-3.7361,-38.6531),P('Supermercado Tianguá',-3.7322,-40.9917),P('Mercantil Itapipoca',-3.4944,-39.5786)],ret:true,mot:'m2',itens:[{pid:8,q:30},{pid:9,q:20},{pid:16,q:5}],prazo:addD(1),status:'pendente',criado:Date.now()-3*36e5}];
+{id:3,cod:'ENT-0003',o:{...DEPOTS[0]},d:P('Prefeitura de Juazeiro do Norte – Show de Réveillon',-7.2131,-39.3151),mot:'m4',itens:[{pid:3,q:1},{pid:1,q:12},{pid:4,q:10}],prazo:addD(-2),status:'pendente',criado:Date.now()-60*36e5},
+{id:4,cod:'ENT-0004',o:{...DEPOTS[0]},d:P('Brasília Eventos – Réveillon na Esplanada (DF)',-15.7939,-47.8828),mot:'m5',itens:[{pid:7,q:2},{pid:2,q:8},{pid:5,q:40}],prazo:addD(4),status:'andamento',criado:Date.now()-20*36e5},
+{id:5,cod:'ENT-0005',o:{...DEPOTS[0]},d:P('Distribuidora Ver-o-Peso – Belém (PA)',-1.4558,-48.4902),mot:'m6',itens:[{pid:10,q:20},{pid:11,q:15},{pid:16,q:6}],prazo:addD(-4),status:'andamento',criado:Date.now()-140*36e5},
+{id:6,cod:'ENT-0006',o:{...DEPOTS[3]},d:P('Fogos Gaúcho – Porto Alegre (RS)',-30.0346,-51.2177),mot:'m4',itens:[{pid:18,q:6},{pid:12,q:30},{pid:13,q:20}],prazo:addD(6),status:'pendente',criado:Date.now()-4*36e5},
+{id:7,cod:'ENT-0007',o:{...DEPOTS[1]},d:P('Réveillon de Copacabana – Rio de Janeiro (RJ)',-22.9711,-43.1822),mot:'m5',itens:[{pid:1,q:15},{pid:6,q:10},{pid:19,q:1}],prazo:addD(-1),status:'pendente',criado:Date.now()-72*36e5},
+{id:8,cod:'ENT-0008',o:{...DEPOTS[0]},d:P('Supermercado Tianguá',-3.7322,-40.9917),ps:[P('Atacarejo Caucaia',-3.7361,-38.6531),P('Mercantil Itapipoca',-3.4944,-39.5786),P('Distribuidora Sobral',-3.6861,-40.3497),P('Supermercado Tianguá',-3.7322,-40.9917)],psIn:[P('Distribuidora Sobral',-3.6861,-40.3497),P('Atacarejo Caucaia',-3.7361,-38.6531),P('Supermercado Tianguá',-3.7322,-40.9917),P('Mercantil Itapipoca',-3.4944,-39.5786)],ret:true,mot:'m2',itens:[{pid:8,q:30},{pid:9,q:20},{pid:16,q:5}],prazo:addD(1),status:'pendente',criado:Date.now()-3*36e5},
+{id:9,cod:'ENT-0009',o:{...DEPOTS[2]},d:P('Loja Feira Center – Feira de Santana (BA)',-12.2664,-38.9663),mot:'m2',itens:[{pid:16,q:10}],prazo:addD(-3),status:'entregue',criado:Date.now()-90*36e5},
+{id:10,cod:'ENT-0010',o:{...DEPOTS[1]},d:P('Mercadinho Central – Campina Grande (PB)',-7.2306,-35.8811),mot:'m3',itens:[{pid:15,q:20},{pid:10,q:6}],prazo:addD(-5),status:'entregue',criado:Date.now()-150*36e5},
+{id:11,cod:'ENT-0011',o:{...DEPOTS[0]},d:P('Goiás Festas – Goiânia (GO)',-16.6869,-49.2648),mot:'m6',itens:[{pid:8,q:40},{pid:9,q:30},{pid:18,q:5}],prazo:addD(-8),status:'entregue',criado:Date.now()-260*36e5},
+{id:12,cod:'ENT-0012',o:{...DEPOTS[3]},d:P('Festas Paraná – Curitiba (PR)',-25.4284,-49.2733),mot:'m4',itens:[{pid:16,q:8},{pid:13,q:20}],prazo:addD(-6),status:'entregue',criado:Date.now()-190*36e5},
+{id:13,cod:'ENT-0013',o:{...DEPOTS[0]},d:P('Mossoró Eventos – Festa Junina (RN)',-5.1878,-37.3442),mot:'m1',itens:[{pid:17,q:8},{pid:22,q:10}],prazo:addD(2),status:'pendente',criado:Date.now()-6*36e5},
+{id:14,cod:'ENT-0014',o:{...DEPOTS[1]},d:P('Distribuidora Petrolina (PE)',-9.3891,-40.503),mot:'m3',itens:[{pid:2,q:10},{pid:5,q:30}],prazo:addD(-2),status:'cancelada',criado:Date.now()-100*36e5},
+{id:15,cod:'ENT-0015',o:{...DEPOTS[2]},d:P('Casamentos Minas – Belo Horizonte (MG)',-19.9167,-43.9345),mot:'m3',itens:[{pid:20,q:1},{pid:14,q:12}],prazo:addD(3),status:'andamento',criado:Date.now()-26*36e5}];
 const seedLog=()=>[
 {uid:3,txt:'Cadastrou o produto Lacre de Segurança para Expedição de Cargas (SKU-027)',t:Date.now()-26*36e5},
-{uid:1,txt:'Criou a entrega ENT-0007 para Distribuidora Petrolina',t:Date.now()-1*36e5},
+{uid:1,txt:'Criou a entrega ENT-0006 para Fogos Gaúcho – Porto Alegre (RS)',t:Date.now()-4*36e5},
 {uid:2,txt:'Conferiu o endereço PR-01 da Área Exclusiva para Produtos Controlados',t:Date.now()-4*36e5},
 {uid:3,txt:'Iniciou a rota da entrega ENT-0001',t:Date.now()-3*36e5},
 {uid:1,txt:'Concluiu a revisão do inventário mensal',t:Date.now()-50*36e5},
-{uid:2,txt:'Marcou ENT-0005 como entregue',t:Date.now()-40*36e5},
+{uid:2,txt:'Marcou ENT-0009 como entregue',t:Date.now()-40*36e5},
+{uid:1,txt:'Cancelou a entrega ENT-0014 a pedido do cliente',t:Date.now()-30*36e5},
+{uid:3,txt:'Iniciou a rota da entrega ENT-0004 para Brasília (DF)',t:Date.now()-18*36e5},
 {uid:4,txt:'Ajustou o saldo do SKU-006 após contagem cíclica',t:Date.now()-6*36e5},
 {uid:5,txt:'Gerou o relatório de inspeção de recebimento (qualidade)',t:Date.now()-8*36e5}];
 
