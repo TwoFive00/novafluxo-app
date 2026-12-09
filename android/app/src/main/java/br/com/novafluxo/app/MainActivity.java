@@ -65,6 +65,10 @@ public class MainActivity extends Activity {
     private String pendingApkUrl;
     private boolean waitingInstallPermission;
     private boolean downloading;
+    /** Verifica de novo ao voltar para o app se a última verificação tiver mais de 5 minutos. */
+    private static final long RECHECK_MS = 5 * 60 * 1000;
+    private long lastUpdateCheck = 0;
+    private AlertDialog updateDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -135,7 +139,6 @@ public class MainActivity extends Activity {
             web.restoreState(savedInstanceState);
         } else {
             web.loadUrl(HOME);
-            web.postDelayed(() -> checkUpdate(false), 1500);
         }
     }
 
@@ -252,6 +255,7 @@ public class MainActivity extends Activity {
 
     /** Consulta a última versão publicada no GitHub e avisa se for mais nova. */
     private void checkUpdate(final boolean manual) {
+        lastUpdateCheck = System.currentTimeMillis();
         if (manual) toast("Verificando atualizações…");
         new Thread(() -> {
             try {
@@ -280,6 +284,7 @@ public class MainActivity extends Activity {
                 runOnUiThread(() -> {
                     if (isFinishing()) return;
                     if (latest > BuildConfig.VERSION_CODE && apkUrl != null) {
+                        if (updateDialog != null && updateDialog.isShowing()) return;
                         showUpdateDialog(latest, notes, apkUrl);
                     } else if (manual) {
                         toast("Você já está na versão mais recente (" + BuildConfig.VERSION_NAME + ").");
@@ -295,7 +300,7 @@ public class MainActivity extends Activity {
         String msg = "A versão 1." + latest + " do Nova Fluxo está disponível."
                 + "\nVocê está na versão " + BuildConfig.VERSION_NAME + "."
                 + (notes.isEmpty() ? "" : "\n\nNovidades:\n" + notes);
-        new AlertDialog.Builder(this)
+        updateDialog = new AlertDialog.Builder(this)
                 .setTitle("Atualização disponível")
                 .setMessage(msg)
                 .setPositiveButton("Atualizar agora", (d, w) -> startUpdate(apkUrl))
@@ -318,6 +323,13 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        // Toda vez que o app é aberto ou volta para a tela, confere se há versão nova
+        // (no máximo uma consulta a cada 5 minutos, para não repetir o aviso sem parar).
+        if (!waitingInstallPermission && !downloading
+                && System.currentTimeMillis() - lastUpdateCheck > RECHECK_MS) {
+            lastUpdateCheck = System.currentTimeMillis();
+            web.postDelayed(() -> { if (!isFinishing()) checkUpdate(false); }, 1500);
+        }
         if (waitingInstallPermission) {
             waitingInstallPermission = false;
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || getPackageManager().canRequestPackageInstalls()) {
