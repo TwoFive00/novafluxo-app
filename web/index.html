@@ -872,6 +872,7 @@ const OB_IC={emp:'<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6M9 
 const obSvg=k=>lgSvg(OB_IC[k]);
 /* níveis de acesso prontos (dá para ajustar marcando as permissões) */
 const NIVEIS=[['adm','Administrador (todas)',PERMS.map(p=>p[0])],['est','Gestão de estoque',['verEstoque','criarProduto','ajustarEstoque','relatorios']],['ent','Gestão de entregas',['verEstoque','criarEntrega','atualizarEntrega','relatorios']],['op','Operador',['verEstoque','ajustarEstoque','atualizarEntrega']],['cons','Somente consulta',['verEstoque','relatorios']]];
+const CARGOS_SUG=['Gerente Geral','Coordenação Geral','Supervisor de Armazém','Coordenador de Expedição','Gestão Logística / Processos','Tecnologia e Indicadores','Gestão de Custos e Resultados','Gestão da Qualidade','Analista Financeiro','Conferente de Mercadorias','Operador de Empilhadeira','Auxiliar de Estoque','Motorista'];
 const CORES=['#8e1b33','#22c55e','#a855f7','#f97316','#0ea5e9','#eab308','#ef4444','#14b8a6','#ec4899','#6366f1'];
 /* DISTRIFOGOS já registrada (dados e nomes fictícios para a apresentação). Código: DISTRI-2026 */
 const empPadrao=()=>({emp:{nome:'DISTRIFOGOS LTDA',cnpj:'45.871.236/0001-31',resp:'Ana Beatriz Moura',email:'contato@distrifogos.com.br',tel:'(88) 3511-2040',cod:'DISTRI-2026',t:1797436800000},
@@ -927,7 +928,9 @@ function renderOnb(){
     v.innerHTML=`${obSteps(2)}<h1>Membros e <span>cargos</span></h1><p class="ob-lead">Cadastre quem vai usar o Nova Fluxo na <b>${esc(OB.emp.nome)}</b>, com o cargo e o que cada um pode fazer. Pelo menos uma pessoa precisa ser administradora.</p>
     <div class="ob-card"><h2>${OB.edit>=0?'Editar membro':'Novo membro'}</h2><div class="ob-grid">
       ${obField('obm_nome','Nome',f.nome,{ph:'Ex.: Maria Clara',max:60})}
-      ${obField('obm_cargo','Cargo',f.cargo,{ph:'Ex.: Coordenação Geral',max:60})}
+      ${obField('obm_cargo','Cargo',f.cargo,{ph:'Ex.: Coordenação Geral',max:60}).replace('<input','<input list="obm_cargos"')}
+      <datalist id="obm_cargos">${CARGOS_SUG.filter(c=>!OB.mem.some((m,i)=>i!==OB.edit&&m.cargo.toLowerCase()===c.toLowerCase())).map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+      ${OB.mem.filter((m,i)=>i!==OB.edit).length?`<p class="full" style="margin:-4px 0 0;font-size:13px;color:var(--lm)">Cargos já escolhidos: ${OB.mem.filter((m,i)=>i!==OB.edit).map(m=>esc(m.cargo)).join(', ')}</p>`:''}
       <label class="ob-f full">Nível de acesso<select class="ob-in" id="obm_nivel">${NIVEIS.map(([k,l])=>`<option value="${k}" ${f.nivel===k?'selected':''}>${l}</option>`).join('')}<option value="custom" ${f.nivel==='custom'?'selected':''}>Personalizado</option></select></label>
       <div class="ob-f full">Permissões<div class="ob-perms" id="obm_perms">${PERMS.map(([k,l])=>`<label><input type="checkbox" value="${k}" ${f.p.includes(k)?'checked':''}>${l}</label>`).join('')}</div></div>
     </div>
@@ -946,6 +949,9 @@ function renderOnb(){
       if(cargo.length<2){$('#obm_cargo').setAttribute('aria-invalid','true');$('#oberr').textContent='Informe o cargo.';$('#obm_cargo').focus();return}
       if(!f.p.length){$('#oberr').textContent='Marque pelo menos uma permissão.';return}
       if(OB.mem.some((m,i)=>i!==OB.edit&&m.nome.toLowerCase()===nome.toLowerCase())){$('#oberr').textContent='Já existe um membro com esse nome.';return}
+      const nc=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+      const dono=OB.mem.find((m,i)=>i!==OB.edit&&nc(m.cargo)===nc(cargo));
+      if(dono){$('#obm_cargo').setAttribute('aria-invalid','true');$('#oberr').textContent=`O cargo “${cargo}” já foi escolhido para ${dono.nome}. Cada cargo só pode ser usado uma vez.`;$('#obm_cargo').focus();return}
       const m={nome,cargo,p:PERMS.map(x=>x[0]).filter(k=>f.p.includes(k))};if(OB.edit>=0)OB.mem[OB.edit]=m;else OB.mem.push(m);
       OB.edit=-1;OB.err='';OB.form={nome:'',cargo:'',nivel:OB.mem.some(x=>x.p.includes('usuarios'))?'cons':'adm',p:[]};OB.form.p=[...NIVEIS.find(x=>x[0]===OB.form.nivel)[2]];renderOnb();$('#obm_nome').focus()};
     $('#obmcancel')&&($('#obmcancel').onclick=()=>{OB.edit=-1;OB.err='';OB.form={nome:'',cargo:'',nivel:'cons',p:[...NIVEIS[4][2]]};renderOnb()});
