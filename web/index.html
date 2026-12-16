@@ -872,7 +872,8 @@ const obSvg=k=>lgSvg(OB_IC[k]);
 /* níveis de acesso prontos (dá para ajustar marcando as permissões) */
 const NIVEIS=[['adm','Administrador (todas)',PERMS.map(p=>p[0])],['est','Gestão de estoque',['verEstoque','criarProduto','ajustarEstoque','relatorios']],['ent','Gestão de entregas',['verEstoque','criarEntrega','atualizarEntrega','relatorios']],['op','Operador',['verEstoque','ajustarEstoque','atualizarEntrega']],['cons','Somente consulta',['verEstoque','relatorios']]];
 const CORES=['#8e1b33','#22c55e','#a855f7','#f97316','#0ea5e9','#eab308','#ef4444','#14b8a6','#ec4899','#6366f1'];
-const OB={step:'inicio',tipo:'',emp:{nome:'',cnpj:'',resp:'',email:'',tel:''},mem:[],edit:-1,form:{nome:'',cargo:'',nivel:'adm',p:PERMS.map(p=>p[0])},err:'',join:null,busy:false};
+/* a DISTRIFOGOS já vem registrada: o primeiro acesso abre direto em Membros e cargos (Voltar leva aos dados da empresa) */
+const OB={step:'membros',tipo:'emp',emp:{nome:'DISTRIFOGOS LTDA',cnpj:'',resp:'',email:'',tel:''},mem:[],edit:-1,form:{nome:'',cargo:'',nivel:'adm',p:PERMS.map(p=>p[0])},err:'',join:null,busy:false};
 const soDig=v=>String(v||'').replace(/\D/g,'');
 const fmtCNPJ=v=>{const d=soDig(v).slice(0,14);return d.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2')};
 const fmtTel=v=>{const d=soDig(v).slice(0,11);return d.length<=10?d.replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{4})(\d)/,'$1-$2'):d.replace(/^(\d{2})(\d{5})(\d)/,'($1) $2-$3')};
@@ -953,7 +954,7 @@ function renderOnb(){
     v.innerHTML=`<span class="ob-kicker">Cadastro concluído</span><h1><span>${esc(e.nome)}</span> está no Nova Fluxo</h1>
     <p class="ob-lead">Passe o código abaixo para a equipe. Cada funcionário escolhe “Sou funcionário” no primeiro acesso e digita esse código.</p>
     <div class="ob-card"><small style="color:var(--lm);font-weight:600">Código da empresa</small><div class="ob-code"><b id="obcod">${esc(e.cod)}</b><button type="button" class="ob-btn" id="obcopy">${obSvg('copy')} Copiar</button></div>
-      <div class="ob-sum"><div><small>CNPJ</small><span>${esc(e.cnpj)}</span></div><div><small>Responsável</small><span>${esc(e.resp)}</span></div><div><small>Membros</small><span>${S.users.length}</span></div><div><small>Estoque e entregas</small><span>Começam vazios</span></div></div>
+      <div class="ob-sum"><div><small>CNPJ</small><span>${esc(e.cnpj||'Não informado')}</span></div><div><small>Responsável</small><span>${esc(e.resp||'Não informado')}</span></div><div><small>Membros</small><span>${S.users.length}</span></div><div><small>Estoque e entregas</small><span>Começam vazios</span></div></div>
       ${DB?'':`<p class="ob-err" style="color:var(--lm)">Neste aparelho o banco da equipe não está disponível: o código só funciona aqui. Para outros aparelhos entrarem com o código, use a versão publicada do app.</p>`}</div>
     <div class="ob-act"><button type="button" class="ob-btn pri" id="oblogin">Ir para a tela de entrada ${obSvg('next')}</button></div>`;
     $('#obcopy').onclick=()=>{navigator.clipboard?.writeText(e.cod).then(()=>toast('Código copiado'),()=>toast(e.cod))};
@@ -980,7 +981,7 @@ async function concluirEmpresa(){
   let cod=novoCodigo(OB.emp.nome);
   if(DB){for(let i=0;i<5;i++){try{const d=await DB.collection('nf_empresas').doc(cod).get();if(!(d?.exists??d?.data?.()))break}catch(e){break}cod=novoCodigo(OB.emp.nome)}}
   const users=OB.mem.map((m,i)=>({id:i+1,nome:m.nome,curto:curtoDe(m.nome),ini:iniDe(m.nome),cargo:m.cargo,setor:m.cargo,cor:CORES[i%CORES.length],p:[...m.p]}));
-  const emp={nome:OB.emp.nome.trim(),cnpj:fmtCNPJ(OB.emp.cnpj),resp:OB.emp.resp.trim(),email:OB.emp.email.trim(),tel:OB.emp.tel.trim(),cod,t:Date.now()};
+  const emp={nome:OB.emp.nome.trim(),cnpj:OB.emp.cnpj?fmtCNPJ(OB.emp.cnpj):'',resp:OB.emp.resp.trim(),email:OB.emp.email.trim(),tel:OB.emp.tel.trim(),cod,t:Date.now()};
   stopSync();
   Object.assign(S,{empresa:emp,users,prods:[],dels:[],log:[],kx:[],uid:null});
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
